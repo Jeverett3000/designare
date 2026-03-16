@@ -501,6 +501,20 @@ body.light-mode .geo-realcheck-anim {
 }
 
 /* ── Responsive ── */
+
+/* ── GEO-VS: Mobile Label Override ── */
+@media (max-width: 991px) {
+    .geo-vs td:first-child::before {
+        content: "SEO: " !important;
+        color: #ff6b6b !important;
+    }
+
+    .geo-vs td:last-child::before {
+        content: "GEO: " !important;
+        color: #51cf66 !important;
+    }
+}
+
 @media (max-width: 991px) {
     .geo-live-query {
         max-width: 100%;
