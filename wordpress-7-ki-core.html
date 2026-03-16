@@ -247,7 +247,7 @@
             <section aria-labelledby="intro-heading">
                 <h2 id="intro-heading" class="visually-hidden">Einleitung</h2>
                 
-                <p>WordPress – das Fundament von über 40 % aller Websites weltweit – integriert KI nun direkt in das Kernsystem. Damit wird ein Großteil des bisher florierenden KI-Plugin-Marktes auf einen Schlag überflüssig. Bisher glich die KI-Nutzung in WordPress einem Flickenteppich: SEO-Texte von Plugin A, Bilder von Plugin B, Chat-Assistenz von Plugin C. Die Folge waren überladene Backends, Sicherheitsrisiken und unübersichtliche Abo-Kosten.</p>
+                <p>WordPress – das Fundament von über 40 % aller Websites weltweit – integriert KI nun direkt in das Kernsystem. Damit wird ein Großteil des bisher florierenden KI-Plugin-Marktes auf einen Schlag überflüssig. Bisher glich die KI-Nutzung in WordPress einem <a href="https://designare.at/wordpress-diaet-guide" title="WordPress auf Diät: Plugin-Burnout vermeiden">Flickenteppich</a>: SEO-Texte von Plugin A, Bilder von Plugin B, Chat-Assistenz von Plugin C. Die Folge waren überladene Backends, Sicherheitsrisiken und unübersichtliche <a href="https://designare.at/wordpress-website-kosten-2026" title="WordPress Website Kosten 2026: Der ehrliche Überblick">Abo-Kosten</a>.</p>
 
                 <p>Das ändert sich in zwei Stufen. <strong>WordPress 6.9 (Dezember 2025)</strong> hat mit der Abilities API bereits das Agenten-Interface in den Core gebracht – das Vorgänger-Repository (<a href="https://github.com/Automattic/wp-feature-api" rel="noopener" target="_blank">Automattic/wp-feature-api</a>) wurde archiviert, weil die Abilities API als offizielle Nachfolge-Implementierung in den WordPress Core übernommen wurde. Mit dem geplanten Release von <strong>WordPress 7.0 (April 2026)</strong> soll der WP AI Client SDK folgen – die standardisierte PHP-Abstraktionsschicht zu Sprachmodellen. Zusammen bilden sie das Fundament für native KI-Automatisierung direkt in WordPress.</p>
 
@@ -408,7 +408,7 @@ if ( $prompt-&gt;is_supported_for_text_generation() ) {
 
                 <dl class="feature-list">
                     <dt><i aria-hidden="true" class="fa-solid fa-puzzle-piece"></i> Bisher – Das Insel-Problem</dt>
-                    <dd>Wenn du 5 verschiedene KI-Plugins nutzt, bringt jedes seinen eigenen Code, seinen eigenen API-Client und seine eigene Datenbankstruktur mit. Jedes Plugin kocht sein eigenes Süppchen – ohne gemeinsamen Standard. Das Ergebnis: inkonsistente Fehlerbehandlung, mehrfache API-Keys, aufgeblähte Datenbank.</dd>
+                    <dd>Wenn du 5 verschiedene KI-Plugins nutzt, bringt jedes seinen eigenen Code, seinen eigenen API-Client und seine eigene Datenbankstruktur mit. Jedes Plugin kocht sein eigenes Süppchen – ohne gemeinsamen Standard. Das Ergebnis: inkonsistente Fehlerbehandlung, mehrfache API-Keys, <a href="https://designare.at/wordpress-pagebuilder-ressourcenverbrauch-2026" title="Die 512MB-Falle: PageBuilder und Ressourcen-Hunger">aufgeblähte Datenbank</a>.</dd>
 
                     <dt><i aria-hidden="true" class="fa-solid fa-arrows-to-circle"></i> Neu – Der Hub-Ansatz</dt>
                     <dd>WordPress standardisiert nur den „Postboten" (den AI Client). Es sagt: <em>„Egal, wer von außen mit mir reden will (n8n, KI-Agenten via MCP) oder mit wem ich nach außen reden soll (OpenAI, Gemini, Anthropic) – wir nutzen alle dieselbe genormte Tür."</em> Die eigentliche Rechenarbeit – das Durchrechnen neuronaler Netze, das Generieren von Bildern – passiert vollständig auf den Servern der KI-Anbieter.</dd>
@@ -506,7 +506,7 @@ if ( $prompt-&gt;is_supported_for_text_generation() ) {
                     <details name="faq-group">
                         <summary>Was passiert mit meinen alten KI-Plugins?</summary>
                         <div class="faq-content">
-                            <p>Gute Plugin-Entwickler werden ihre Architektur anpassen: Statt eigener HTTP-Clients nutzen sie den nativen <code>AI_Client</code> SDK, statt proprietärer APIs registrieren sie Abilities. Das macht ihre Plugins schlanker und interoperabler. Reine „Wrapper"-Plugins, die nur eine ChatGPT-Schnittstelle in den Editor brachten, werden durch die nativen Funktionen strukturell überflüssig.</p>
+                            <p>Gute Plugin-Entwickler werden ihre Architektur anpassen: Statt eigener HTTP-Clients nutzen sie den nativen <code>AI_Client</code> SDK, statt proprietärer APIs registrieren sie Abilities. Das macht ihre Plugins schlanker und interoperabler. Reine „Wrapper"-Plugins, die nur eine ChatGPT-Schnittstelle in den Editor brachten, werden durch die nativen Funktionen strukturell überflüssig. Schlanke, modulare Plugins wie die <a href="https://designare.at/seo-wunderkiste" title="SEO Wunderkiste: 17 Module, Null Ballast">SEO Wunderkiste</a> zeigen, wie das Prinzip „nur laden, was du brauchst" schon heute funktioniert.</p>
                         </div>
                     </details>
 
@@ -543,8 +543,9 @@ if ( $prompt-&gt;is_supported_for_text_generation() ) {
                     <ul>
                         <li><strong>Abilities API (WP 6.9):</strong> Serverseitig bereits im Core. Macht WordPress-Funktionen maschinenlesbar und entdeckbar für KI-Agenten, MCP-Clients und Automatisierungstools. WordPress 7.0 ergänzt die Client-Side Abilities API für Browser-basierte Workflows.</li>
                         <li><strong>WP AI Client SDK (WP 7.0, vorgeschlagen):</strong> Standardisierter PHP-Zugang zu allen großen KI-Anbietern über eine einheitliche Klasse – ohne Vendor-Lock-in. Laut AI-Contributor-Meetings ist ein Aufschub auf 7.1 möglich, falls mehr Iterationszeit nötig ist.</li>
-                        <li><strong>Kein LLM auf dem Server:</strong> WordPress ist der Router, die KI-Rechenarbeit bleibt bei den Anbietern.</li>
+                        <li><strong>Kein LLM auf dem Server:</strong> WordPress ist der Router, die KI-Rechenarbeit bleibt bei den Anbietern. Wie eine <a href="https://designare.at/KI-Integration-auf-Webseiten" title="Serverless vs. Plugin: Der Performance-Vergleich">Serverless-Architektur</a> im Vergleich abschneidet, zeigt der Tech-Vergleich.</li>
                         <li><strong>Sicherheit &amp; DSGVO nicht vergessen:</strong> <code>permission_callback</code> ist Pflicht. Drittlandübermittlungen müssen rechtlich abgesichert sein.</li>
+                        <li><strong>Praxis-Beispiel:</strong> Wie ein KI-Assistent mit RAG, Memory und Function Calling heute schon funktioniert, zeigt <a href="https://designare.at/evita-ki-assistentin" title="Evita: KI-Assistentin mit Gedächtnis & RAG">Evita</a>. Konkrete Anwendungsfälle für Unternehmen gibt es im <a href="https://designare.at/ki-fuer-unternehmenswebseiten" title="KI für KMU: Chatbots, Personalisierung und echter Mehrwert">KI-Webseiten-Guide</a>.</li>
                     </ul>
                 </div>
 
