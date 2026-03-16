@@ -535,6 +535,20 @@ body.light-mode .eorbit-label {
 }
 
 
+/* ── Evita-VS: Mobile Label Override ── */
+@media (max-width: 991px) {
+    .evita-vs td:first-child::before {
+        content: "Chatbot: " !important;
+        color: #ff6b6b !important;
+    }
+
+    .evita-vs td:last-child::before {
+        content: "Evita: " !important;
+        color: #51cf66 !important;
+    }
+}
+
+
 /* ============================================ */
 /* RESPONSIVE                                    */
 /* ============================================ */
