@@ -309,6 +309,19 @@ body.light-mode .wpc-toggle-btn.is-active {
     border-color: #3858e9;
 }
 
+/* ── WPKI-VS: Mobile Label Override ── */
+@media (max-width: 991px) {
+    .wpki-vs td:first-child::before {
+        content: "WP 6.8: " !important;
+        color: #ff6b6b !important;
+    }
+
+    .wpki-vs td:last-child::before {
+        content: "WP 7.0: " !important;
+        color: #51cf66 !important;
+    }
+}
+
 /* ── Responsive ── */
 @media (max-width: 991px) {
     .wp-chaos-core {
