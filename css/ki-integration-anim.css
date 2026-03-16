@@ -228,6 +228,19 @@ body.light-mode .rt-replay-btn {
     color: var(--accent-color, #c4a35a);
 }
 
+/* ── KI-Int-VS: Mobile Label Override ── */
+@media (max-width: 991px) {
+    .ki-int-vs td:first-child::before {
+        content: "Plugin: " !important;
+        color: #ff6b6b !important;
+    }
+
+    .ki-int-vs td:last-child::before {
+        content: "Serverless: " !important;
+        color: #51cf66 !important;
+    }
+}
+
 /* ── Responsive ── */
 @media (max-width: 991px) {
     .ki-race-track {
