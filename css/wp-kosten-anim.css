@@ -707,6 +707,19 @@
    RESPONSIVE
    =================== */
 
+/* ── Kosten-VS: Mobile Label Override ── */
+@media (max-width: 768px) {
+    .kosten-vs td:first-child::before {
+        content: "KI-Baukasten: " !important;
+        color: #ff6b6b !important;
+    }
+
+    .kosten-vs td:last-child::before {
+        content: "WordPress: " !important;
+        color: #51cf66 !important;
+    }
+}
+
 /* ── Mobile fix für summary-image ── */
 .summary-image:has(.kosten-kompass) {
     width: 100%;
