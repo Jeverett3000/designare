@@ -24,17 +24,17 @@ const RSS_FEEDS = [
   {
     name: 'Search Engine Roundtable',
     url: 'https://www.seroundtable.com/index.xml',
-    category: 'seo',
+    category: 'seo-geo',
   },
   {
     name: 'Search Engine Land',
     url: 'https://searchengineland.com/feed',
-    category: 'seo',
+    category: 'seo-geo',
   },
   {
     name: 'SEO Südwest',
     url: 'https://www.seo-suedwest.de/?format=feed&type=rss',
-    category: 'seo-de',
+    category: 'seo-de-geo',
   },
   // ── WordPress ──
   {
@@ -134,10 +134,10 @@ async function generateAndSaveBriefing(items, feedSummary) {
 
 REGELN:
 - Maximal 600 Zeichen
-- Gruppiere nach Themen (SEO, Tech, WordPress)
+- Gruppiere nach Themen (SEO/Local-SEO, Tech, WordPress)
 - Nenne die wichtigsten 3-5 Neuigkeiten in Stichpunkten
 - Keine Einleitung, direkt die News
-- Wenn SEO/Google-News dabei sind, priorisiere diese
+- Wenn SEO, Google-News oder lokale Suchthemen (GEO) dabei sind, priorisiere diese
 
 ARTIKEL:
 ${articleList}`;
