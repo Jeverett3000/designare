@@ -46,6 +46,7 @@ const articleFiles = [
     'css/ki-integration-anim.css',
     'css/wp-diaet-anim.css',
     'css/wp-kosten-anim.css',
+    'css/datapeak-anim.css',
     'css/ai-visibility.css'
 ];
 
