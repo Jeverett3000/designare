@@ -22,7 +22,7 @@ const roastRedis = Redis.fromEnv();
 // ===================================================================
 // TOPIC KEYWORDS
 // ===================================================================
-const TOPIC_REGEX = /(?:wordpress|seo|performance|ki|api|website|plugin|theme|speed|hosting|security|schema|css|html|javascript|react|php|python|datapeak|silas|evita|kuchen|rezept|blog|shop|woocommerce|dsgvo|daten|backup|ssl|domain|analytics|tracking|caching|cdn|responsive|mobile|design|ux|ui|server|deployment|git|docker|nginx|apache|core web vitals|pagespeed|lighthouse|sitemap|robots|meta|snippet|featured|backlinks?|keywords?|ranking|indexierung|crawl|search console|email|e-mail|brevo|newsletter|wetter|weather)/g;
+const TOPIC_REGEX = /(?:wordpress|seo|geo|aeo|performance|ki|api|website|plugin|theme|speed|hosting|security|schema|css|html|javascript|react|php|python|datapeak|silas|evita|kuchen|rezept|blog|shop|woocommerce|dsgvo|daten|backup|ssl|domain|analytics|tracking|caching|cdn|responsive|mobile|design|ux|ui|server|deployment|git|docker|nginx|apache|core web vitals|pagespeed|lighthouse|sitemap|robots|meta|snippet|featured|backlinks?|keywords?|ranking|indexierung|crawl|search console|email|e-mail|brevo|newsletter|wetter|weather|ai.?overviews?|ki.?suche)/g;
 
 // ===================================================================
 // MAIN HANDLER
@@ -82,7 +82,7 @@ export default async function handler(req, res) {
 
     // ── Kontexte parallel laden (RAG + Wetter + News) ──
     // RAG wird NUR geladen wenn der Intent es erfordert
-    const newsRegex = /news|nachrichten|neuigkeiten|neues\b|was gibt.{0,10}neu|tech.?welt|wordpress.?news|seo.?news|google.?update|such.?update/i;
+    const newsRegex = /news|nachrichten|neuigkeiten|neues\b|was gibt.{0,10}neu|tech.?welt|wordpress.?news|seo.?news|geo.?news|google.?update|such.?update|ki.?suche|ai.?overviews?/i;
     const recentHistory = (history || []).slice(-4).map(h => h.content || h.text || '').join(' ');
     const wantsNews = newsRegex.test(userMessage) || newsRegex.test(recentHistory);
 
