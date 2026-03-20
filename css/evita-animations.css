@@ -423,6 +423,7 @@
 .eorbit-label[data-feature="email"]   { top: 50%; right: -4px; transform: translateY(-50%); }
 .eorbit-label[data-feature="gemini"]  { top: 6%;  left: 15%; }
 .eorbit-label[data-feature="tools"]   { bottom: 6%; right: 12%; }
+.eorbit-label[data-feature="news"]    { bottom: 30%; left: 2%; }
 
 .eorbit-container:hover .eorbit-label[data-feature="email"] {
     transform: translateY(-50%);
