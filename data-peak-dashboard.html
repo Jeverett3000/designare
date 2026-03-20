@@ -160,7 +160,7 @@
 
                     <div class="summary-image">
                         <a href="#lb-datamax" aria-label="DataMax KI-Assistent vergrößern">
-                            <img src="images/datamax-chatbot.webp" alt="DataMax: KI-Assistent für SEO- und Analytics-Dateninterpretation" loading="lazy" width="400" height="500" decoding="async" style="border-radius:8px;">
+                            <img src="images/datamax-chatbot.webp" alt="DataMax: KI-Assistent für SEO- und Analytics-Dateninterpretation" loading="lazy" width="400" height="500" decoding="async" style="border-radius:8px;max-height:340px;width:auto;">
                         </a>
                     </div>
                 </div>
@@ -200,21 +200,21 @@
 
                 <section class="screenshot-gallery" aria-labelledby="gallery-dashboard">
                     <h3 id="gallery-dashboard" class="visually-hidden">Dashboard Screenshots</h3>
-                    <div class="gallery-grid">
+                    <div class="gallery-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
                         <!-- Screenshot: Traffic, Reichweite & Qualität -->
-                        <div class="gallery-item">
+                        <div class="gallery-item" style="width:100%;">
                             <a href="#lb-dashboard" aria-label="Dashboard-Übersicht vergrößern">
                                 <figure>
-                                    <img src="images/traffic-reichweite.webp" alt="DataPeak Dashboard: KPIs, Traffic-Metriken und Qualitätsindikatoren" title="Dashboard — Alle KPIs auf einen Blick" loading="lazy" width="800" height="500" decoding="async" class="gallery-thumb">
+                                    <img src="images/traffic-reichweite.webp" alt="DataPeak Dashboard: KPIs, Traffic-Metriken und Qualitätsindikatoren" title="Dashboard — Alle KPIs auf einen Blick" loading="lazy" width="800" height="500" decoding="async" class="gallery-thumb" style="width:100%;height:auto;object-fit:cover;">
                                     <figcaption><i aria-hidden="true" class="fa-solid fa-gauge-high"></i> Traffic, Reichweite & Qualität</figcaption>
                                 </figure>
                             </a>
                         </div>
                         <!-- Screenshot: Verlauf & Analyse -->
-                        <div class="gallery-item">
+                        <div class="gallery-item" style="width:100%;">
                             <a href="#lb-verlauf" aria-label="Verlauf & Analyse vergrößern">
                                 <figure>
-                                    <img src="images/verlauf-analyse.webp" alt="Verlauf & Analyse: Impressionen und neue Besucher im Zeitverlauf" title="Verlauf — Impressionen vs. Neue Besucher" loading="lazy" width="800" height="300" decoding="async" class="gallery-thumb">
+                                    <img src="images/verlauf-analyse.webp" alt="Verlauf & Analyse: Impressionen und neue Besucher im Zeitverlauf" title="Verlauf — Impressionen vs. Neue Besucher" loading="lazy" width="800" height="300" decoding="async" class="gallery-thumb" style="width:100%;height:auto;object-fit:cover;">
                                     <figcaption><i aria-hidden="true" class="fa-solid fa-chart-area"></i> Verlauf & Trend-Analyse</figcaption>
                                 </figure>
                             </a>
@@ -233,21 +233,21 @@
 
                 <section class="screenshot-gallery" aria-labelledby="gallery-search">
                     <h3 id="gallery-search" class="visually-hidden">Suchanfragen Screenshots</h3>
-                    <div class="gallery-grid">
+                    <div class="gallery-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
                         <!-- Screenshot: Top 100 Suchanfragen -->
-                        <div class="gallery-item">
+                        <div class="gallery-item" style="width:100%;">
                             <a href="#lb-top100" aria-label="Top 100 Suchanfragen vergrößern">
                                 <figure>
-                                    <img src="images/suchanfragen.webp" alt="Top 100 Suchanfragen: Ranking mit Klicks, Impressionen, CTR und Position" title="Top 100 Suchanfragen" loading="lazy" width="800" height="500" decoding="async" class="gallery-thumb">
+                                    <img src="images/suchanfragen.webp" alt="Top 100 Suchanfragen: Ranking mit Klicks, Impressionen, CTR und Position" title="Top 100 Suchanfragen" loading="lazy" width="800" height="500" decoding="async" class="gallery-thumb" style="width:100%;height:auto;object-fit:cover;">
                                     <figcaption><i aria-hidden="true" class="fa-solid fa-ranking-star"></i> Top 100 Suchanfragen</figcaption>
                                 </figure>
                             </a>
                         </div>
                         <!-- Screenshot: Top Landingpages -->
-                        <div class="gallery-item">
+                        <div class="gallery-item" style="width:100%;">
                             <a href="#lb-landingpages" aria-label="Top Landingpages vergrößern">
                                 <figure>
-                                    <img src="images/top-landingpages.webp" alt="Top Landingpages mit zugeordneten Suchbegriffen und Metriken" title="Top Landingpages mit Suchbegriffen" loading="lazy" width="800" height="500" decoding="async" class="gallery-thumb">
+                                    <img src="images/top-landingpages.webp" alt="Top Landingpages mit zugeordneten Suchbegriffen und Metriken" title="Top Landingpages mit Suchbegriffen" loading="lazy" width="800" height="500" decoding="async" class="gallery-thumb" style="width:100%;height:auto;object-fit:cover;">
                                     <figcaption><i aria-hidden="true" class="fa-solid fa-file-lines"></i> Top Landingpages & Suchbegriffe</figcaption>
                                 </figure>
                             </a>
@@ -280,28 +280,16 @@
                 
                 <p>Ein völlig neuer Kanal, den die meisten Webseitenbetreiber noch nicht einmal messen: Besucher, die über KI-Suchmaschinen auf deine Website kommen. DataPeak erkennt automatisch Traffic von ChatGPT, Claude, Perplexity und Google Gemini und zeigt dir Sitzungen, Nutzer und den zeitlichen Verlauf. Das ist kein Zukunftsthema — es passiert jetzt. Und die Frage ist, ob du es siehst oder nicht.</p>
 
-                <figure style="margin:2rem 0;">
+                <div style="display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;align-items:start;margin:2rem 0;">
                     <a href="#lb-ki-traffic" aria-label="KI-Traffic vergrößern">
-                        <img src="images/ki-traffic.webp" alt="KI-Traffic: Sitzungen, Nutzer und Top KI-Quellen (ChatGPT, Gemini, Perplexity)" title="KI-Traffic — Sitzungen und Quellen" loading="lazy" width="500" height="600" decoding="async" style="width:100%;max-width:500px;height:auto;border-radius:8px;display:block;margin:0 auto;cursor:pointer;">
+                        <img src="images/ki-traffic.webp" alt="KI-Traffic: Sitzungen, Nutzer und Top KI-Quellen (ChatGPT, Gemini, Perplexity)" title="KI-Traffic — Sitzungen und Quellen" loading="lazy" width="500" height="600" decoding="async" style="width:100%;height:auto;border-radius:8px;cursor:pointer;">
                     </a>
-                </figure>
+                    <a href="#lb-ki-journey" aria-label="KI-Traffic Analyse vergrößern">
+                        <img src="images/ki-traffic-analyse.webp" alt="KI-Traffic Analyse: Intent-Kategorisierung und User-Journey" title="KI-Traffic — User-Journey Analyse" loading="lazy" width="800" height="500" decoding="async" style="width:100%;height:auto;border-radius:8px;cursor:pointer;">
+                    </a>
+                </div>
 
                 <p>Wer wissen will, wie man für KI-Suchmaschinen optimiert, findet im <a href="https://designare.at/geo-maschinenlesbarkeit-guide" title="Maschinenlesbarkeit: Der Praxis-Guide">Maschinenlesbarkeits-Guide</a> die technische Anleitung. Der <a href="https://designare.at/ki-sichtbarkeit" title="KI-Sichtbarkeits-Check: Wirst du empfohlen?">KI-Sichtbarkeits-Check</a> zeigt dir kostenlos, ob deine Website bereits zitiert wird.</p>
-
-                <!-- KI-Traffic Analyse Screenshot -->
-                <section class="screenshot-gallery" aria-labelledby="gallery-ki">
-                    <h3 id="gallery-ki" class="visually-hidden">KI-Traffic Screenshots</h3>
-                    <div class="gallery-grid">
-                        <div class="gallery-item">
-                            <a href="#lb-ki-journey" aria-label="KI-Traffic Analyse vergrößern">
-                                <figure>
-                                    <img src="images/ki-traffic-analyse.webp" alt="KI-Traffic Analyse: Intent-Kategorisierung und User-Journey" title="KI-Traffic — User-Journey Analyse" loading="lazy" width="800" height="500" decoding="async" class="gallery-thumb">
-                                    <figcaption><i aria-hidden="true" class="fa-solid fa-route"></i> KI-Traffic: Intent & User-Journey</figcaption>
-                                </figure>
-                            </a>
-                        </div>
-                    </div>
-                </section>
             </section>
 
             <!-- ══════════════════════════════════════════ -->
