@@ -44,7 +44,7 @@
         "url": "https://designare.at/images/michael-evita-ai.webp"
       },
       "datePublished": "2026-02-21",
-      "dateModified": "2026-03-07",
+      "dateModified": "2026-03-20",
       "url": "https://designare.at/evita-ki-assistentin",
       "inLanguage": "de",
       "author": { "@id": "https://designare.at/#michael" },
@@ -60,7 +60,9 @@
         "E-Mail Whitelist",
         "Knowledge-Base",
         "Embedding-Pipeline",
-        "Serverless"
+        "Serverless",
+        "RSS News-Briefing",
+        "Tech-News Cron-Job"
       ],
       "about": {
         "@id": "https://designare.at/evita-ki-assistentin#app"
@@ -73,7 +75,7 @@
       "applicationCategory": "AIApplication",
       "operatingSystem": "Web",
       "author": { "@id": "https://designare.at/#michael" },
-      "description": "RAG-basierte KI-Assistentin mit Upstash Vector, Redis-Gedächtnis, Function Calling und eigener Knowledge-Base."
+      "description": "RAG-basierte KI-Assistentin mit Upstash Vector, Redis-Gedächtnis, Function Calling, eigener Knowledge-Base und täglichem News-Briefing via RSS."
     },
     {
       "@type": "FAQPage",
@@ -129,6 +131,14 @@
             "@type": "Answer",
             "text": "Über zwei Wege: Erstens durchsucht eine zweistufige Cron-Pipeline jede Nacht die komplette Website – um 3:00 Uhr wird die knowledge.json gebaut, um 3:10 Uhr werden daraus Vektoren erzeugt und in die Datenbank geladen. Zweitens können über ein Dashboard eigene Wissens-Chunks hinterlegt werden, die beim nächsten Rebuild automatisch mit vektorisiert werden."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Woher kennt Evita aktuelle Tech-News?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein täglicher Cron-Job liest kuratierte RSS-Feeds aus den Bereichen SEO, GEO und KI-Technologie. Die Artikel werden per Gemini API zu einem kompakten Briefing zusammengefasst und in Redis zwischengespeichert. Beim nächsten Chat-Start fließt dieses Briefing automatisch in Evitas System-Prompt ein – so kann sie über aktuelle Google-Updates oder KI-Entwicklungen sprechen, ohne zu halluzinieren."
+          }
         }
       ]
     }
@@ -176,6 +186,7 @@
                             <li><strong>RAG + Knowledge-Base:</strong> Durch eine Vektordatenbank und manuell hinterlegtes Wissen kennt Evita alles über die Website und manuell hinterlegtes Wissen.</li>
                             <li><strong>Function Calling:</strong> Evita ist nicht nur passiv. Sie nutzt aktiv Tools (Kalender öffnen, Link-Chips vorschlagen, E-Mails versenden).</li>
                             <li><strong>Langzeitgedächtnis:</strong> Über Redis merkt sie sich Namen ("Guten Morgen, Alfred!") und Lieblingsthemen von wiederkehrenden Besuchern – tageszeitabhängig.</li>
+                            <li><strong>Tägliches News-Briefing:</strong> Ein Cron-Job liest RSS-Feeds zu SEO, GEO und KI-Tech – so kann Evita über aktuelle Branchenentwicklungen sprechen.</li>
                         </ul>
                     </div>
 
@@ -235,7 +246,7 @@
                     <i aria-hidden="true" class="fa-solid fa-microchip"></i>
                     <div>
                         <strong>Was hier läuft:</strong>
-                        <p>Ein selbstgebauter KI-Assistent mit RAG, Vektor-Datenbank, Session-Memory, E-Mail-Versand, Whitelist-System, proaktiver Greeting-Bubble, Dashboard mit eigener Knowledge-Base, Cron-Jobs und Embedding-Pipeline – kein Plugin, kein SaaS, alles handgemacht.</p>
+                        <p>Ein selbstgebauter KI-Assistent mit RAG, Vektor-Datenbank, Session-Memory, E-Mail-Versand, Whitelist-System, proaktiver Greeting-Bubble, täglichem News-Briefing via RSS, Dashboard mit eigener Knowledge-Base, Cron-Jobs und Embedding-Pipeline – kein Plugin, kein SaaS, alles handgemacht.</p>
                     </div>
                 </div>
 
@@ -276,6 +287,7 @@
                             <span class="eorbit-label" data-feature="email">E-Mail</span>
                             <span class="eorbit-label" data-feature="gemini">Gemini</span>
                             <span class="eorbit-label" data-feature="tools">Tools</span>
+                            <span class="eorbit-label" data-feature="news">News</span>
 
                             <span class="eorbit-cta">&#9656; Hover für Details</span>
                         </div>
@@ -314,6 +326,9 @@
                     
                     <dt><i aria-hidden="true" class="fa-solid fa-sliders"></i> Chat-Toolbar</dt>
                     <dd>Im Chat-Fenster gibt es eine dezente Toolbar: Vollbild-Modus für längere Gespräche und eine Schriftgrößen-Einstellung (Aa +/−), die sich per localStorage merkt. Barrierefreiheit war hier kein Nachgedanke, sondern Pflicht.</dd>
+                    
+                    <dt><i aria-hidden="true" class="fa-solid fa-rss"></i> Tägliches Tech-News-Briefing</dt>
+                    <dd>Evita weiß nicht nur, was auf meiner Website steht – sie kennt auch aktuelle Entwicklungen in der Branche. Ein täglicher Cron-Job liest kuratierte RSS-Feeds zu SEO, GEO und KI-Technologie, fasst die Artikel per KI zusammen und speichert das Briefing in Redis. Fragst du sie nach dem neuesten Google-Update oder einem KI-Trend, antwortet sie mit aktuellem Wissen statt veralteten Trainings-Daten.</dd>
                 </dl>
             </section>
 
@@ -324,11 +339,11 @@
                     <i aria-hidden="true" class="fa-solid fa-server"></i>
                     <div>
                         <strong>Architektur:</strong>
-                        <p>Das System läuft komplett <a href="https://designare.at/KI-Integration-auf-Webseiten" title="Serverless vs. Plugin: Der Performance-Vergleich">Serverless</a>. Es basiert auf <strong>Google Gemini (2.5-flash)</strong> als "Gehirn", gekoppelt mit <strong>Upstash Redis</strong> (als Kurzzeitgedächtnis) und <strong>Upstash Vector</strong> (für RAG).</p>
+                        <p>Das System läuft komplett <a href="https://designare.at/KI-Integration-auf-Webseiten" title="Serverless vs. Plugin: Der Performance-Vergleich">Serverless</a>. Es basiert auf <strong>Google Gemini (2.5-flash)</strong> als "Gehirn", gekoppelt mit <strong>Upstash Redis</strong> (als Kurzzeitgedächtnis und News-Cache) und <strong>Upstash Vector</strong> (für RAG). Ein tägliches RSS-Briefing liefert zusätzlich aktuelle Branchennews.</p>
                     </div>
                 </div>
 
-                <p>Wie macht man ein Large Language Model (LLM) zu einer zuverlässigen Agentur-Mitarbeiterin? Hier sind die drei technischen Säulen:</p>
+                <p>Wie macht man ein Large Language Model (LLM) zu einer zuverlässigen Agentur-Mitarbeiterin? Hier sind die vier technischen Säulen:</p>
 
                 <div class="step-guide">
                     <h3>1. RAG (Retrieval-Augmented Generation)</h3>
@@ -358,6 +373,17 @@
                         <li>Sie weiß, wie spät es in Wien ist. Um 23:00 Uhr begrüßt sie dich mit "Na, noch wach?" statt "Guten Morgen" – und dieser Ton zieht sich nur durch die erste Nachricht, danach antwortet sie direkt.</li>
                         <li>Sie kennt die aktuelle URL. Bist du gerade auf der SEO-Seite, wird sie dir diesen Link nicht mehr als Chip vorschlagen.</li>
                         <li>Sie kennt deine Historie. Warst du schon mehrfach im Chat, begrüßt sie dich beim Namen und steigt direkt locker ein, statt nach deinem Anliegen zu fragen.</li>
+                    </ul>
+                </div>
+
+                <div class="step-guide">
+                    <h3>4. RSS News-Pipeline</h3>
+                    <p>Ein LLM kennt nur das, was in seinen Trainingsdaten steckt – und die sind immer veraltet. Damit Evita auch über aktuelle Branchenentwicklungen Bescheid weiß, habe ich eine tägliche News-Pipeline gebaut:</p>
+                    <ul>
+                        <li><strong>RSS-Feeds:</strong> Ein Cron-Job liest täglich kuratierte Feeds aus den Bereichen SEO, GEO, KI-Technologie und Webentwicklung. Die Quellen sind manuell ausgewählt, kein Scraped-Rauschen.</li>
+                        <li><strong>KI-Zusammenfassung:</strong> Die gesammelten Artikel werden per Gemini API in ein kompaktes Briefing verdichtet – kurz genug für den System-Prompt, informativ genug für fundierte Antworten.</li>
+                        <li><strong>Redis-Cache:</strong> Das fertige Briefing wird in Upstash Redis zwischengespeichert (TTL: 28 Stunden). Beim nächsten Chat-Start prüft der <code>news-service</code>, ob ein aktuelles Briefing vorliegt und injiziert es in den System-Prompt.</li>
+                        <li><strong>Der Effekt:</strong> Frag Evita nach dem neuesten Google-Update oder einem KI-Trend – sie antwortet mit tagesaktuellem Wissen, nicht mit veralteten Trainingsdaten. Und wenn das Briefing älter als 26 Stunden ist, wird es automatisch verworfen, damit sie nichts Falsches erzählt.</li>
                     </ul>
                 </div>
 
@@ -398,6 +424,10 @@
                         <tr>
                             <td>Gibt oft tote Links oder Textwüsten aus</td>
                             <td>Bietet smarte Aktionen via Function Calling (Kalender, E-Mail-Versand an freigegebene Empfänger)</td>
+                        </tr>
+                        <tr>
+                            <td>Kennt nur statisch einprogrammierte Inhalte</td>
+                            <td>Liest täglich RSS-Feeds und kann über aktuelle Branchenentwicklungen sprechen</td>
                         </tr>
                     </tbody>
                 </table>
@@ -448,6 +478,13 @@
                             <p>Über zwei Wege: Erstens durchsucht eine zweistufige Cron-Pipeline jede Nacht meine komplette Website – um 3:00 Uhr wird die Wissensbasis gebaut, um 3:10 Uhr werden daraus Vektoren erzeugt und hochgeladen. Zweitens kann ich über ein Dashboard eigene Wissens-Chunks hinterlegen, die beim nächsten Rebuild automatisch mit vektorisiert werden. Am nächsten Morgen ist Evita auf dem aktuellsten Stand.</p>
                         </div>
                     </details>
+
+                    <details name="faq-group">
+                        <summary>Woher kennt Evita aktuelle Tech-News?</summary>
+                        <div class="faq-content">
+                            <p>Ein täglicher Cron-Job liest kuratierte RSS-Feeds aus den Bereichen SEO, GEO und KI-Technologie. Die Artikel werden per Gemini API zu einem kompakten Briefing zusammengefasst und in Redis zwischengespeichert (max. 28 Stunden gültig). Beim nächsten Chat-Start fließt dieses Briefing automatisch in Evitas System-Prompt ein – so kann sie über aktuelle Google-Updates oder KI-Entwicklungen sprechen, ohne zu halluzinieren. Ist das Briefing älter als 26 Stunden, wird es verworfen.</p>
+                        </div>
+                    </details>
                 </div>
             </section>
 
@@ -461,7 +498,7 @@
                     <ul>
                         <li><strong>Gesteigerte UX:</strong> Ein charmanter Agent mit proaktiver Begrüßung und tageszeitabhängigem Ton hält Besucher länger auf der Seite.</li>
                         <li><strong>Automatisierung:</strong> Termine und E-Mails werden direkt im Chat abgewickelt – datenschutzkonform durch eine Empfänger-Whitelist abgesichert.</li>
-                        <li><strong>Zwei Wissensquellen:</strong> Die automatische Nacht-Pipeline hält Evita aktuell, die manuelle Knowledge-Base erlaubt Wissen ohne eigene Seite.</li>
+                        <li><strong>Drei Wissensquellen:</strong> Die automatische Nacht-Pipeline hält Evita über Website-Änderungen aktuell, die manuelle Knowledge-Base erlaubt Wissen ohne eigene Seite, und das tägliche RSS-Briefing liefert aktuelle Branchennews.</li>
                         <li><strong>GEO-Readiness:</strong> Das RAG-System basiert auf <a href="https://designare.at/semantisches-markup" title="Sauberer Code als Fundament für SEO und KI">semantischem Markup</a> und <a href="https://designare.at/schema-org-meta-description" title="Schema.org für KI-Suche optimieren">strukturierten Daten</a> – die Grundlage dafür, dass Evita präzise Fakten statt Halluzinationen liefert.</li>
                     </ul>
                 </div>
