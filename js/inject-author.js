@@ -21,8 +21,8 @@ const EXCLUDED = ['node_modules', '.git', 'dist', 'js', 'css', 'font', 'images',
 const AUTHORS = {
     'michael-kanda': {
         name: 'Michael Kanda',
-        role: 'Web-Purist & SEO-Stratege',
-        bio: 'Michael zähmt WordPress seit Jahren für maximale Performance und verbindet klassisches Webhandwerk mit KI-Lösungen. Wenn er nicht gerade Code optimiert, erklärt er Unternehmen, warum weniger Plugins mehr sind.',
+        role: 'Komplize für Web & KI',
+        bio: 'WordPress ohne Ballast, Code ohne Kompromisse, KI mit Verstand. Macht Webseiten sichtbar\u00a0– bei Google und in der KI-Suche.',
         url: 'https://designare.at/',
         urlLabel: 'Über Michael',
         image: 'images/michael-kanda.webp',
