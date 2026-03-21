@@ -25,7 +25,7 @@
         grid-template-columns: 1fr 1fr;
         gap: 1.5rem;
         margin: 2rem 0;
-        align-items: start;
+        align-items: stretch;
     }
     .dp-img-grid > figure {
         margin: 0;
@@ -33,9 +33,16 @@
         border-radius: 2px;
         overflow: hidden;
         transition: border-color 0.3s;
+        display: flex;
+        flex-direction: column;
     }
     .dp-img-grid > figure:hover { border-color: var(--accent-color, #c4a35a); }
-    .dp-img-grid img { width: 100%; height: auto; display: block; cursor: pointer; }
+    .dp-img-grid > figure > a {
+        flex: 1;
+        display: block;
+        overflow: hidden;
+    }
+    .dp-img-grid img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
     .dp-img-grid figcaption {
         padding: 0.7rem 1rem;
         font-size: 0.82rem;
@@ -43,15 +50,16 @@
         border-top: 1px solid var(--border-color, #222);
         background: rgba(0,0,0,0.15);
         display: flex; align-items: center; gap: 0.5rem;
+        flex-shrink: 0;
     }
     .dp-img-grid figcaption i { color: var(--accent-color, #c4a35a); font-size: 0.78rem; }
 
     .dp-img-grid--ki {
         display: grid;
-        grid-template-columns: 40% 1fr;
+        grid-template-columns: 1fr 3fr;
         gap: 1.5rem;
         margin: 2rem 0;
-        align-items: start;
+        align-items: stretch;
     }
     .dp-img-grid--ki a {
         display: block;
@@ -61,7 +69,7 @@
         transition: border-color 0.3s;
     }
     .dp-img-grid--ki a:hover { border-color: var(--accent-color, #c4a35a); }
-    .dp-img-grid--ki img { width: 100%; height: auto; display: block; cursor: pointer; }
+    .dp-img-grid--ki img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
 
     .dp-img-full { margin: 2rem 0; }
     .dp-img-full a {
@@ -76,6 +84,7 @@
     }
     @media (max-width: 768px) {
         .dp-img-grid, .dp-img-grid--ki { grid-template-columns: 1fr; }
+        .dp-img-grid img, .dp-img-grid--ki img { height: auto; object-fit: contain; }
     }
     </style>
     
