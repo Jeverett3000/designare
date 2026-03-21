@@ -25,41 +25,24 @@
         grid-template-columns: 1fr 1fr;
         gap: 1.5rem;
         margin: 2rem 0;
+        align-items: start;
     }
     .dp-img-grid > figure {
         margin: 0;
         border: 1px solid var(--border-color, #222);
         border-radius: 2px;
         overflow: hidden;
-        display: flex;
-        flex-direction: column;
         transition: border-color 0.3s;
     }
     .dp-img-grid > figure:hover { border-color: var(--accent-color, #c4a35a); }
-    .dp-img-grid a {
-        flex: 1;
-        display: block;
-        overflow: hidden;
-        min-height: 280px;
-    }
-    .dp-img-grid img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top left;
-        display: block;
-        cursor: pointer;
-    }
+    .dp-img-grid img { width: 100%; height: auto; display: block; cursor: pointer; }
     .dp-img-grid figcaption {
         padding: 0.7rem 1rem;
         font-size: 0.82rem;
         color: var(--text-color-muted, #949494);
         border-top: 1px solid var(--border-color, #222);
         background: rgba(0,0,0,0.15);
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        flex-shrink: 0;
+        display: flex; align-items: center; gap: 0.5rem;
     }
     .dp-img-grid figcaption i { color: var(--accent-color, #c4a35a); font-size: 0.78rem; }
 
@@ -68,46 +51,31 @@
         grid-template-columns: 40% 1fr;
         gap: 1.5rem;
         margin: 2rem 0;
+        align-items: start;
     }
     .dp-img-grid--ki a {
         display: block;
-        overflow: hidden;
         border: 1px solid var(--border-color, #222);
         border-radius: 2px;
+        overflow: hidden;
         transition: border-color 0.3s;
-        min-height: 280px;
     }
     .dp-img-grid--ki a:hover { border-color: var(--accent-color, #c4a35a); }
-    .dp-img-grid--ki img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top left;
-        display: block;
-        cursor: pointer;
-    }
+    .dp-img-grid--ki img { width: 100%; height: auto; display: block; cursor: pointer; }
 
     .dp-img-full { margin: 2rem 0; }
     .dp-img-full a {
-        display: block;
-        border: 1px solid var(--border-color, #222);
-        border-radius: 2px;
-        overflow: hidden;
-        transition: border-color 0.3s;
+        display: block; border: 1px solid var(--border-color, #222);
+        border-radius: 2px; overflow: hidden; transition: border-color 0.3s;
     }
     .dp-img-full a:hover { border-color: var(--accent-color, #c4a35a); }
     .dp-img-full img { width: 100%; height: auto; display: block; cursor: pointer; }
     .dp-img-full figcaption {
-        padding: 0.6rem 1rem;
-        font-size: 0.8rem;
-        color: var(--text-color-muted, #949494);
-        border-top: 1px solid var(--border-color, #222);
-        background: rgba(0,0,0,0.15);
-        text-align: center;
+        padding: 0.6rem 1rem; font-size: 0.8rem; color: var(--text-color-muted, #949494);
+        border-top: 1px solid var(--border-color, #222); background: rgba(0,0,0,0.15); text-align: center;
     }
     @media (max-width: 768px) {
         .dp-img-grid, .dp-img-grid--ki { grid-template-columns: 1fr; }
-        .dp-img-grid a, .dp-img-grid--ki a { min-height: 220px; }
     }
     </style>
     
