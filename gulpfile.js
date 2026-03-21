@@ -48,6 +48,7 @@ const articleFiles = [
     'css/wp-kosten-anim.css',
     'css/datapeak-anim.css',
     'css/archiv-anim.css',
+    'css/author-box.css',
     'css/ai-visibility.css'
 ];
 
