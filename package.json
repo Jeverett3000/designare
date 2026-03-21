@@ -38,6 +38,7 @@
     "inject-ratings": "node js/inject-ratings.js",
     "inject-breadcrumb": "node js/inject-breadcrumb.js",
     "inject-related": "node js/inject-related.js",
+    "inject-author": "node js/inject-author.js",
     "inject-blog": "node js/inject-blog-articles.js",
     "inject-lazy": "node js/inject-lazy-loading.js",
     "inject-consent": "node js/inject-consent.js",
