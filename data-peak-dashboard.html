@@ -20,49 +20,106 @@
     <link rel="stylesheet" href="css/article.min.css">
 
     <style>
-    /* ── DP Image Grids: gleiche Höhe, mobil untereinander ── */
+    /* ── DP Image Grids: Masonry-Cards, kein Crop ── */
     .dp-img-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 1.5rem;
         margin: 2rem 0;
+        align-items: start;
     }
     .dp-img-grid > figure {
         margin: 0;
+        border: 1px solid var(--border-color, #222);
+        border-radius: 2px;
+        background: rgba(255,255,255,0.02);
+        overflow: hidden;
+        transition: border-color 0.3s, transform 0.3s;
+    }
+    .dp-img-grid > figure:hover {
+        border-color: var(--accent-color, #c4a35a);
+        transform: translateY(-2px);
     }
     .dp-img-grid a {
         display: block;
-        overflow: hidden;
-        border-radius: 8px;
-        aspect-ratio: 16 / 9;
     }
     .dp-img-grid img {
         width: 100%;
-        height: 100%;
-        object-fit: cover;
+        height: auto;
         display: block;
-        border-radius: 8px;
         cursor: pointer;
     }
     .dp-img-grid figcaption {
-        padding-top: 0.6rem;
+        padding: 0.7rem 1rem;
+        font-size: 0.82rem;
+        color: var(--text-color-muted, #949494);
+        border-top: 1px solid var(--border-color, #222);
+        background: rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
     }
-    /* KI-Traffic: 1/3 + 2/3 */
+    .dp-img-grid figcaption i {
+        color: var(--accent-color, #c4a35a);
+        font-size: 0.78rem;
+    }
+    /* KI-Traffic: 2 Bilder als Cards */
     .dp-img-grid--ki {
-        grid-template-columns: 1fr 2fr;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin: 2rem 0;
+        align-items: start;
     }
     .dp-img-grid--ki a {
-        aspect-ratio: auto;
-        height: 100%;
+        display: block;
+        border: 1px solid var(--border-color, #222);
+        border-radius: 2px;
+        overflow: hidden;
+        transition: border-color 0.3s, transform 0.3s;
+    }
+    .dp-img-grid--ki a:hover {
+        border-color: var(--accent-color, #c4a35a);
+        transform: translateY(-2px);
+    }
+    .dp-img-grid--ki img {
+        width: 100%;
+        height: auto;
+        display: block;
+        cursor: pointer;
+    }
+    /* Zugriffe: Full-Width Card */
+    .dp-img-full {
+        margin: 2rem 0;
+    }
+    .dp-img-full a {
+        display: block;
+        border: 1px solid var(--border-color, #222);
+        border-radius: 2px;
+        overflow: hidden;
+        transition: border-color 0.3s;
+    }
+    .dp-img-full a:hover {
+        border-color: var(--accent-color, #c4a35a);
+    }
+    .dp-img-full img {
+        width: 100%;
+        height: auto;
+        display: block;
+        cursor: pointer;
+    }
+    .dp-img-full figcaption {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+        color: var(--text-color-muted, #949494);
+        border-top: 1px solid var(--border-color, #222);
+        background: rgba(0,0,0,0.15);
+        text-align: center;
     }
     @media (max-width: 768px) {
         .dp-img-grid,
         .dp-img-grid--ki {
             grid-template-columns: 1fr;
-        }
-        .dp-img-grid--ki a {
-            aspect-ratio: auto;
-            height: auto;
         }
     }
     </style>
@@ -300,11 +357,11 @@
                 
                 <p>Nicht jeder Besucher ist gleich. DataPeak segmentiert deinen Traffic automatisch nach drei Dimensionen: Über welchen Kanal kommen die Nutzer (Google, Direkteingabe, Social Media)? Aus welchem Land? Und auf welchem Gerät? So erkennst du sofort, ob deine Website vor allem mobil genutzt wird, ob du regional stark bist — oder ob es ungenutzte Potenziale gibt.</p>
 
-                <figure style="margin:2rem 0;">
+                <figure class="dp-img-full">
                     <a href="#lb-zugriffe" aria-label="Zugriffe vergrößern">
-                        <img src="images/zugriffe.webp" alt="DataPeak Zugriffe: Traffic-Segmentierung nach Channel, Land und Endgerät" title="Zugriffe nach Channel, Land und Endgerät" loading="lazy" width="1200" height="400" decoding="async" style="width:100%;height:auto;border-radius:8px;cursor:pointer;">
+                        <img src="images/zugriffe.webp" alt="DataPeak Zugriffe: Traffic-Segmentierung nach Channel, Land und Endgerät" title="Zugriffe nach Channel, Land und Endgerät" loading="lazy" width="1200" height="400" decoding="async">
                     </a>
-                    <figcaption style="font-size:0.8rem;color:var(--text-color-muted,#949494);margin-top:0.5rem;text-align:center;">Traffic-Segmentierung nach Channel, Land und Endgerät</figcaption>
+                    <figcaption>Traffic-Segmentierung nach Channel, Land und Endgerät</figcaption>
                 </figure>
             </section>
 
@@ -325,7 +382,13 @@
                     </a>
                 </div>
 
-                <p>Wer wissen will, wie man für KI-Suchmaschinen optimiert, findet im <a href="https://designare.at/geo-maschinenlesbarkeit-guide" title="Maschinenlesbarkeit: Der Praxis-Guide">Maschinenlesbarkeits-Guide</a> die technische Anleitung. Der <a href="https://designare.at/ki-sichtbarkeit" title="KI-Sichtbarkeits-Check: Wirst du empfohlen?">KI-Sichtbarkeits-Check</a> zeigt dir kostenlos, ob deine Website bereits zitiert wird.</p>
+                <aside class="expert-tip">
+                    <i aria-hidden="true" class="fa-solid fa-lightbulb"></i>
+                    <div>
+                        <strong>Tipp: So wirst du für KI-Suchmaschinen sichtbar</strong>
+                        <p>Wer wissen will, wie man für KI-Suchmaschinen optimiert, findet im <a href="https://designare.at/geo-maschinenlesbarkeit-guide" title="Maschinenlesbarkeit: Der Praxis-Guide">Maschinenlesbarkeits-Guide</a> die technische Anleitung. Der <a href="https://designare.at/ki-sichtbarkeit" title="KI-Sichtbarkeits-Check: Wirst du empfohlen?">KI-Sichtbarkeits-Check</a> zeigt dir kostenlos, ob deine Website bereits zitiert wird.</p>
+                    </div>
+                </aside>
             </section>
 
             <!-- ══════════════════════════════════════════ -->
