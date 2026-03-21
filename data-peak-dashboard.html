@@ -24,7 +24,7 @@
     /* ══ LIVE WIDGET: KPI GRID ══ */
     .dp-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
     .dp-kpi-card {
-        background: var(--card-bg, #0f0f0f); border: 1px solid var(--border-color, #222);
+        background: var(--card-bg, #131315); border: 1px solid var(--border-color, #2a2a2e);
         border-radius: 6px; padding: 1.1rem 1.2rem; position: relative; overflow: hidden;
         transition: border-color 0.3s, box-shadow 0.3s;
     }
@@ -68,7 +68,7 @@
     /* ══ LIVE WIDGET: DONUT CHARTS ══ */
     .dp-donut-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: 2rem 0; }
     .dp-donut-card {
-        background: var(--card-bg, #0f0f0f); border: 1px solid var(--border-color, #222);
+        background: var(--card-bg, #131315); border: 1px solid var(--border-color, #2a2a2e);
         border-radius: 6px; padding: 1.2rem; text-align: center; transition: border-color 0.3s, box-shadow 0.3s;
     }
     .dp-donut-card:hover { border-color: #333; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
@@ -85,12 +85,12 @@
     /* ══ LIVE WIDGET: KI-TRAFFIC ══ */
     .dp-ki-layout { display: grid; grid-template-columns: 1fr 2.2fr; gap: 1.5rem; margin: 2rem 0; align-items: stretch; }
     .dp-ki-card {
-        background: var(--card-bg, #0f0f0f); border: 1px solid var(--border-color, #222);
+        background: var(--card-bg, #131315); border: 1px solid var(--border-color, #2a2a2e);
         border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;
     }
     .dp-ki-card__head {
         padding: 0.9rem 1.1rem; display: flex; align-items: center; justify-content: space-between;
-        border-bottom: 1px solid var(--border-color, #222);
+        border-bottom: 1px solid var(--border-color, #2a2a2e);
     }
     .dp-ki-card__title { font-size: 0.82rem; font-weight: 700; color: var(--text-color, #e4e4e4); display: flex; align-items: center; gap: 0.45rem; }
     .dp-ki-card__title i { color: #7c5cfc; }
@@ -116,10 +116,10 @@
 
     /* KI detail panel (right side) */
     .dp-ki-detail {
-        background: var(--card-bg, #0f0f0f); border: 1px solid var(--border-color, #222);
+        background: var(--card-bg, #131315); border: 1px solid var(--border-color, #2a2a2e);
         border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;
     }
-    .dp-ki-detail__head { padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--border-color, #222); display: flex; align-items: center; justify-content: space-between; }
+    .dp-ki-detail__head { padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--border-color, #2a2a2e); display: flex; align-items: center; justify-content: space-between; }
     .dp-ki-detail__title { font-size: 0.82rem; font-weight: 700; color: var(--text-color, #e4e4e4); display: flex; align-items: center; gap: 0.45rem; }
     .dp-ki-detail__title i { color: #7c5cfc; }
     .dp-ki-detail__meta { font-size: 0.6rem; color: var(--text-color-subtle, #555); display: flex; align-items: center; gap: 0.5rem; }
@@ -159,9 +159,9 @@
     .dp-ki-detail__foot { padding: 0.5rem 1.1rem; border-top: 1px solid var(--border-color, #222); font-size: 0.55rem; color: var(--text-color-subtle, #3a3a3a); font-style: italic; }
 
     /* ══ SEARCH TABLE WIDGET ══ */
-    .dp-search-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem; margin: 2rem 0; align-items: stretch; }
+    .dp-search-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; margin: 2rem 0; align-items: stretch; }
     .dp-search-card {
-        background: var(--card-bg, #0f0f0f); border: 1px solid var(--border-color, #222);
+        background: var(--card-bg, #131315); border: 1px solid var(--border-color, #2a2a2e);
         border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;
     }
     .dp-search-card__head {
@@ -576,7 +576,34 @@
                 <section class="screenshot-gallery" aria-labelledby="gallery-search">
                     <h3 id="gallery-search" class="visually-hidden">Suchanfragen & Landingpages</h3>
                     <div class="dp-search-layout">
-                        <!-- Top Suchanfragen -->
+                        <!-- Top Landingpages (LINKS) -->
+                        <div class="dp-search-card">
+                            <div class="dp-search-card__head">
+                                <div class="dp-search-card__title"><i aria-hidden="true" class="fa-solid fa-file-lines"></i> Top Landingpages</div>
+                                <div class="dp-search-card__meta">
+                                    <span class="dp-search-card__meta-badge">Quelle: GA4 + GSC</span>
+                                </div>
+                            </div>
+                            <div style="padding:0;">
+                                <div class="dp-lp-row" style="border-bottom:1px solid var(--border-color,#2a2a2e);padding:0.4rem 0.7rem;">
+                                    <span style="flex:1;font-size:0.6rem;color:var(--text-color-subtle,#555);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Seite</span>
+                                    <span class="dp-lp-metrics" style="gap:0.4rem;">
+                                        <span style="font-size:0.55rem;color:var(--text-color-subtle,#555);min-width:52px;text-align:center;text-transform:uppercase;letter-spacing:0.04em;font-weight:700">Besucher</span>
+                                        <span style="font-size:0.55rem;color:var(--text-color-subtle,#555);min-width:42px;text-align:center;text-transform:uppercase;letter-spacing:0.04em;font-weight:700">Klicks</span>
+                                        <span style="font-size:0.55rem;color:var(--text-color-subtle,#555);min-width:38px;text-align:center;text-transform:uppercase;letter-spacing:0.04em;font-weight:700">Conv.</span>
+                                    </span>
+                                </div>
+                                <div class="dp-lp-row"><span class="dp-lp-path">/anstatz-waffen-weg-wann-ist-ein-waffenverbot-gerechtfertigt/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">443</span><span class="dp-lp-metric green">312</span><span class="dp-lp-metric purple">8</span></span></div>
+                                <div class="dp-lp-row"><span class="dp-lp-path">/honor-anwaltskosten-oesterreich/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">391</span><span class="dp-lp-metric green">267</span><span class="dp-lp-metric purple">12</span></span></div>
+                                <div class="dp-lp-row"><span class="dp-lp-path">/immissionen-also-laerm-abwasser-rauch-gase-waerme-geruch-erschuetterung/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">305</span><span class="dp-lp-metric green">198</span><span class="dp-lp-metric purple">5</span></span></div>
+                                <div class="dp-lp-row"><span class="dp-lp-path">/fuehrerscheinentzug-oesterreich/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">249</span><span class="dp-lp-metric green">181</span><span class="dp-lp-metric purple">6</span></span></div>
+                                <div class="dp-lp-row"><span class="dp-lp-path">/waffenpass-beantragen-aber-wie/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">212</span><span class="dp-lp-metric green">172</span><span class="dp-lp-metric purple">9</span></span></div>
+                                <div class="dp-lp-row"><span class="dp-lp-path">/ersatzmaut-oesterreich-einspruch/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">197</span><span class="dp-lp-metric green">141</span><span class="dp-lp-metric purple">4</span></span></div>
+                                <div class="dp-lp-row"><span class="dp-lp-path">/lenkerauskunft/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">163</span><span class="dp-lp-metric green">98</span><span class="dp-lp-metric purple">3</span></span></div>
+                            </div>
+                            <div class="dp-search-card__foot"><i aria-hidden="true" class="fa-solid fa-file-lines" style="color:#c4a35a"></i> Automatische Zuordnung: GSC-Keywords → GA4-Landingpages</div>
+                        </div>
+                        <!-- Top 100 Suchanfragen (RECHTS) -->
                         <div class="dp-search-card">
                             <div class="dp-search-card__head">
                                 <div class="dp-search-card__title"><i aria-hidden="true" class="fa-solid fa-clock-rotate-left"></i> Top 100 Suchanfragen (Quelle: GSC)</div>
@@ -600,33 +627,6 @@
                                 </table>
                             </div>
                             <div class="dp-search-card__foot"><i aria-hidden="true" class="fa-solid fa-chart-column" style="color:#c4a35a"></i> Klicks: <strong>3.647</strong> &nbsp;·&nbsp; Impressionen: <strong>137.703</strong></div>
-                        </div>
-                        <!-- Top Landingpages -->
-                        <div class="dp-search-card">
-                            <div class="dp-search-card__head">
-                                <div class="dp-search-card__title"><i aria-hidden="true" class="fa-solid fa-file-lines"></i> Top Landingpages</div>
-                                <div class="dp-search-card__meta">
-                                    <span class="dp-search-card__meta-badge">Quelle: GA4 + GSC</span>
-                                </div>
-                            </div>
-                            <div style="padding:0;">
-                                <div class="dp-lp-row" style="border-bottom:1px solid var(--border-color,#222);padding:0.4rem 0.7rem;">
-                                    <span style="flex:1;font-size:0.6rem;color:var(--text-color-subtle,#555);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Seite</span>
-                                    <span class="dp-lp-metrics" style="gap:0.4rem;">
-                                        <span style="font-size:0.55rem;color:var(--text-color-subtle,#555);min-width:52px;text-align:center;text-transform:uppercase;letter-spacing:0.04em;font-weight:700">Besucher</span>
-                                        <span style="font-size:0.55rem;color:var(--text-color-subtle,#555);min-width:42px;text-align:center;text-transform:uppercase;letter-spacing:0.04em;font-weight:700">Klicks</span>
-                                        <span style="font-size:0.55rem;color:var(--text-color-subtle,#555);min-width:38px;text-align:center;text-transform:uppercase;letter-spacing:0.04em;font-weight:700">Conv.</span>
-                                    </span>
-                                </div>
-                                <div class="dp-lp-row"><span class="dp-lp-path">/anstatz-waffen-weg-wann-ist-ein-waffenverbot-gerechtfertigt/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">443</span><span class="dp-lp-metric green">312</span><span class="dp-lp-metric purple">8</span></span></div>
-                                <div class="dp-lp-row"><span class="dp-lp-path">/honor-anwaltskosten-oesterreich/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">391</span><span class="dp-lp-metric green">267</span><span class="dp-lp-metric purple">12</span></span></div>
-                                <div class="dp-lp-row"><span class="dp-lp-path">/immissionen-also-laerm-abwasser-rauch-gase-waerme-geruch-erschuetterung/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">305</span><span class="dp-lp-metric green">198</span><span class="dp-lp-metric purple">5</span></span></div>
-                                <div class="dp-lp-row"><span class="dp-lp-path">/fuehrerscheinentzug-oesterreich/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">249</span><span class="dp-lp-metric green">181</span><span class="dp-lp-metric purple">6</span></span></div>
-                                <div class="dp-lp-row"><span class="dp-lp-path">/waffenpass-beantragen-aber-wie/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">212</span><span class="dp-lp-metric green">172</span><span class="dp-lp-metric purple">9</span></span></div>
-                                <div class="dp-lp-row"><span class="dp-lp-path">/ersatzmaut-oesterreich-einspruch/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">197</span><span class="dp-lp-metric green">141</span><span class="dp-lp-metric purple">4</span></span></div>
-                                <div class="dp-lp-row"><span class="dp-lp-path">/lenkerauskunft/</span><span class="dp-lp-metrics"><span class="dp-lp-metric blue">163</span><span class="dp-lp-metric green">98</span><span class="dp-lp-metric purple">3</span></span></div>
-                            </div>
-                            <div class="dp-search-card__foot"><i aria-hidden="true" class="fa-solid fa-file-lines" style="color:#c4a35a"></i> Automatische Zuordnung: GSC-Keywords → GA4-Landingpages</div>
                         </div>
                     </div>
                 </section>
