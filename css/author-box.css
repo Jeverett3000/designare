@@ -89,7 +89,8 @@
 .author-name {
     font-size: 1.15rem;
     font-weight: 700;
-    margin: 0 0 .15rem;
+    margin: 0 0 .15rem !important;
+    padding: 0;
     line-height: 1.3;
 }
 
