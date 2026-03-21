@@ -20,32 +20,35 @@
     <link rel="stylesheet" href="css/article.min.css">
 
     <style>
-    /* ── DP Image Grids: Masonry-Cards, kein Crop ── */
     .dp-img-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 1fr;
         gap: 1.5rem;
         margin: 2rem 0;
-        align-items: start;
     }
     .dp-img-grid > figure {
         margin: 0;
         border: 1px solid var(--border-color, #222);
         border-radius: 2px;
-        background: rgba(255,255,255,0.02);
         overflow: hidden;
-        transition: border-color 0.3s, transform 0.3s;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 0.3s;
     }
-    .dp-img-grid > figure:hover {
-        border-color: var(--accent-color, #c4a35a);
-        transform: translateY(-2px);
-    }
+    .dp-img-grid > figure:hover { border-color: var(--accent-color, #c4a35a); }
     .dp-img-grid a {
         display: block;
+        flex: 1;
+        background: rgba(0,0,0,0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
     .dp-img-grid img {
         width: 100%;
-        height: auto;
+        height: 100%;
+        object-fit: contain;
         display: block;
         cursor: pointer;
     }
@@ -58,40 +61,40 @@
         display: flex;
         align-items: center;
         gap: 0.5rem;
+        flex-shrink: 0;
     }
     .dp-img-grid figcaption i {
         color: var(--accent-color, #c4a35a);
         font-size: 0.78rem;
     }
-    /* KI-Traffic: 2 Bilder als Cards */
+    /* KI-Traffic: links schmal (40%), rechts breit (60%) */
     .dp-img-grid--ki {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 40% 1fr;
+        grid-auto-rows: 1fr;
         gap: 1.5rem;
         margin: 2rem 0;
-        align-items: start;
     }
     .dp-img-grid--ki a {
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         border: 1px solid var(--border-color, #222);
         border-radius: 2px;
         overflow: hidden;
-        transition: border-color 0.3s, transform 0.3s;
+        background: rgba(0,0,0,0.25);
+        transition: border-color 0.3s;
     }
-    .dp-img-grid--ki a:hover {
-        border-color: var(--accent-color, #c4a35a);
-        transform: translateY(-2px);
-    }
+    .dp-img-grid--ki a:hover { border-color: var(--accent-color, #c4a35a); }
     .dp-img-grid--ki img {
         width: 100%;
-        height: auto;
+        height: 100%;
+        object-fit: contain;
         display: block;
         cursor: pointer;
     }
-    /* Zugriffe: Full-Width Card */
-    .dp-img-full {
-        margin: 2rem 0;
-    }
+    /* Zugriffe: Full-Width */
+    .dp-img-full { margin: 2rem 0; }
     .dp-img-full a {
         display: block;
         border: 1px solid var(--border-color, #222);
@@ -99,15 +102,8 @@
         overflow: hidden;
         transition: border-color 0.3s;
     }
-    .dp-img-full a:hover {
-        border-color: var(--accent-color, #c4a35a);
-    }
-    .dp-img-full img {
-        width: 100%;
-        height: auto;
-        display: block;
-        cursor: pointer;
-    }
+    .dp-img-full a:hover { border-color: var(--accent-color, #c4a35a); }
+    .dp-img-full img { width: 100%; height: auto; display: block; cursor: pointer; }
     .dp-img-full figcaption {
         padding: 0.6rem 1rem;
         font-size: 0.8rem;
@@ -117,10 +113,7 @@
         text-align: center;
     }
     @media (max-width: 768px) {
-        .dp-img-grid,
-        .dp-img-grid--ki {
-            grid-template-columns: 1fr;
-        }
+        .dp-img-grid, .dp-img-grid--ki { grid-template-columns: 1fr; grid-auto-rows: auto; }
     }
     </style>
     
