@@ -192,3 +192,20 @@ body.light-mode .asf-line {
     .asf-ping { font-size: 9px; right: -60px; }
     .asf-connector { height: 24px; }
 }
+
+/* ── Checklist-Table: Mobile Label Fix ── */
+/* Overrides the hardcoded "Falsch:"/"Richtig:" ::before
+   from .comparison-table with correct labels for the
+   Situation/Aktion checklist.                            */
+
+@media (max-width: 768px) {
+    .checklist-table td:first-child::before {
+        content: "Situation: " !important;
+        color: var(--accent-color, #c4a35a) !important;
+    }
+
+    .checklist-table td:last-child::before {
+        content: "Aktion: " !important;
+        color: var(--accent-color, #c4a35a) !important;
+    }
+}
