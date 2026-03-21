@@ -35,6 +35,7 @@ const steps = [
   { name: 'Side-Menu injizieren',     cmd: 'node js/inject-side-menu.js' },
   { name: 'Breadcrumb injizieren',    cmd: 'node js/inject-breadcrumb.js' },
   { name: 'Related injizieren',       cmd: 'node js/inject-related.js' },
+  { name: 'Autor-Box injizieren',     cmd: 'node js/inject-author.js' },
   { name: 'Blog-Artikel injizieren',  cmd: 'node js/inject-blog-articles.js' },
   { name: 'Lazy-Loading injizieren',  cmd: 'node js/inject-lazy-loading.js' },
   { name: 'Consent injizieren',       cmd: 'node js/inject-consent.js' },
