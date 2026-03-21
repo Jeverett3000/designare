@@ -47,6 +47,7 @@ const articleFiles = [
     'css/wp-diaet-anim.css',
     'css/wp-kosten-anim.css',
     'css/datapeak-anim.css',
+    'css/archiv-anim.css',
     'css/ai-visibility.css'
 ];
 
