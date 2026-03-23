@@ -2,6 +2,22 @@
 /* EVITA TOOLBAR – Fullscreen & Font-Size       */
 /* ============================================ */
 
+.evita-tb-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 4px;
+}
+
+.evita-tb-avatar img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--accent-color);
+    box-shadow: 0 0 8px rgba(196, 163, 90, 0.2);
+}
+
 /* ── Custom Property Default ────────────────── */
 #ai-response-modal .modal-content {
     --evita-chat-font-size: 14px;
