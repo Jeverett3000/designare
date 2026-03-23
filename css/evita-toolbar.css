@@ -10,8 +10,8 @@
 }
 
 .evita-tb-avatar img {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     object-fit: cover;
     border: 1.5px solid var(--accent-color);
@@ -146,6 +146,11 @@
     .evita-tb-btn svg {
         width: 16px;
         height: 16px;
+    }
+
+    .evita-tb-avatar img {
+        width: 34px;
+        height: 34px;
     }
 }
 
