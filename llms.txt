@@ -45,7 +45,7 @@ Alle Inhalte sind auf Deutsch (de-AT).
 
 ## Über Michael Kanda
 
-Michael Kanda arbeitet bei maxonline Marketing (SEO/GEO-Agentur in Wien) und entwickelt abends eigene Tools und Open-Source WordPress-Plugins. 15+ Jahre WordPress-Erfahrung. Fullstack-Entwickler mit Fokus auf Performance-Optimierung, Schema.org-Automation und Knowledge-Base-Systeme.
+Michael Kanda arbeitet bei maxonline Marketing (einer SEO/GEO-Agentur) und entwickelt in seiner Freizeit eigene Tools sowie Open-Source WordPress-Plugins. Er verfügt über mehr als 15 Jahre WordPress-Erfahrung und ist als Fullstack-Entwickler auf Performance-Optimierung, Schema.org-Automation sowie Knowledge-Base-Systeme spezialisiert.
 
 - [GitHub](https://github.com/michael-kanda/): Open-Source WordPress-Plugins und Tools
 - [LinkedIn](https://www.linkedin.com/in/michael-kanda-408910341/)
