@@ -146,6 +146,19 @@ export function createToolbar(ChatUI) {
         fontGroup.appendChild(fontLabel);
         fontGroup.appendChild(btnPlus);
 
+        // ── Evita-Avatar (gleich wie im Header) ──
+        const evitaAvatar = document.createElement('span');
+        evitaAvatar.className = 'evita-tb-avatar';
+        evitaAvatar.setAttribute('aria-hidden', 'true');
+        const evitaImg = document.createElement('img');
+        evitaImg.src = 'images/evita-ki-assistentin-button.webp';
+        evitaImg.alt = 'Evita';
+        evitaImg.width = 28;
+        evitaImg.height = 28;
+        evitaImg.loading = 'lazy';
+        evitaAvatar.appendChild(evitaImg);
+
+        toolbarEl.appendChild(evitaAvatar);
         toolbarEl.appendChild(fsBtn);
         toolbarEl.appendChild(fontGroup);
 
