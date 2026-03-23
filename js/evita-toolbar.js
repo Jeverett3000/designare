@@ -153,8 +153,8 @@ export function createToolbar(ChatUI) {
         const evitaImg = document.createElement('img');
         evitaImg.src = 'images/evita-ki-assistentin-button.webp';
         evitaImg.alt = 'Evita';
-        evitaImg.width = 28;
-        evitaImg.height = 28;
+        evitaImg.width = 32;
+        evitaImg.height = 32;
         evitaImg.loading = 'lazy';
         evitaAvatar.appendChild(evitaImg);
 
