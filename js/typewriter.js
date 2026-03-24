@@ -9,7 +9,7 @@ function initH1Typewriter() {
     if (seoFallback) seoFallback.remove();
 
     const H1_TYPING_SPEED = 120, H1_DELETING_SPEED = 70, H1_DELAY_BETWEEN_TEXTS = 2200;
-    const textsToType = ["Michael Kanda", "Web-Purist", "KI-Komplize"];
+    const textsToType = ["Michael Kanda", "Web-Handwerker", "KI-Komplize"];
     let textIndex = 0, charIndex = 0, isDeleting = false;
 
     function typeWriter() {
