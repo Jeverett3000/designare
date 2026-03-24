@@ -51,7 +51,7 @@
 
 .article-header h1 {
     font-size: 2.3rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.2;
     margin-bottom: 1rem;
     color: var(--accent-color);
@@ -207,7 +207,7 @@ html {
 
 .blog-article h2 {
     font-size: 1.8rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.03em;
     margin: 2.5rem 0 1.2rem;
     padding-top: 40px;
@@ -218,7 +218,7 @@ html {
 
 .blog-article h3 {
     font-size: 1.4rem;
-    font-weight: 600;
+    font-weight: 700;
     margin: 2rem 0 1rem;
     color: var(--text-color);
 }
