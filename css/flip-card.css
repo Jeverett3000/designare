@@ -400,7 +400,7 @@
         padding: 10px 1.5rem 40px 1.5rem;
     }
 
-    .flip-panel h2 { font-size: 1.6rem; margin-bottom: 15px; }
+    .flip-panel h2 { font-size: 1.35rem; margin-bottom: 15px; white-space: nowrap; }
 }
 
 /* ===================
@@ -409,7 +409,7 @@
 
 @media (max-width: 400px) {
     .flip-panel-content { padding: 12px 1rem; }
-    .flip-panel h2 { font-size: 1.5rem; }
+    .flip-panel h2 { font-size: 1.2rem; }
     .evita-image-block img { width: 50%; max-width: 150px; }
 }
 
@@ -916,5 +916,3 @@ blockquote.pull-quote::after {
         font-size: 1rem;
     }
 }
-
-
