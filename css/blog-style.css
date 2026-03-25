@@ -606,7 +606,10 @@ color: var(--text-color);
     }
 
     .article-header h1 { font-size: 1.8rem; }
-    .article-meta { gap: 1rem; font-size: 0.85rem; }
+    .article-meta { gap: 0.4rem 1rem; font-size: 0.82rem; }
+    .article-meta time,
+    .article-meta .reading-time,
+    .article-meta .author { white-space: nowrap; }
     .blog-article h2 { font-size: 1.5rem; margin: 2rem 0 1rem; padding-top: 30px; }
     .blog-article h3 { font-size: 1.2rem; }
 
