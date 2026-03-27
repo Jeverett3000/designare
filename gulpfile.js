@@ -49,7 +49,8 @@ const articleFiles = [
     'css/datapeak-anim.css',
     'css/archiv-anim.css',
     'css/author-box.css',
-    'css/ai-visibility.css'
+    'css/ai-visibility.css',
+    'css/ki-traffic-anim.css'
 ];
 
 // --- TASKS ---
