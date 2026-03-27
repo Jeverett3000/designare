@@ -1,11 +1,17 @@
-// js/analytics-proxy.js – Version 3.2 (Hybrid)
+// js/analytics-proxy.js – Version 3.3 (Hybrid, Fixed)
 // Cookieless Custom Event Tracking via Measurement Protocol
 //
 // Standard-Metriken (Nutzer, Traffic, Device) → gtag.js (mit Consent)
 // Custom Events (Scroll, Clicks, Conversions) → dieser Proxy (ohne Cookies)
 //
-// DSGVO: Kein localStorage, keine Cookies, keine persistenten IDs.
-// Jeder Pageload erzeugt eine neue anonyme Session.
+// DSGVO: Keine Cookies, keine persistenten IDs über Besuche hinweg.
+// sessionStorage für Tab-persistente IDs (wird bei Tab-Close gelöscht).
+//
+// v3.3 Fixes:
+// - page_view Event bei Init (GA4 braucht das für Session-Erzeugung)
+// - client_id + session_id per sessionStorage (statt pro Pageload neu)
+// - sendBeacon mit Blob + JSON Content-Type (statt text/plain)
+// - Kein Doppel-Tracking bei Conversions (Proxy ODER gtag, nicht beides)
 
 const Analytics = {
   startTime: Date.now(),
@@ -15,26 +21,41 @@ const Analytics = {
   isEngaged: false,
   debugMode: false,
 
-  // Anonyme IDs – nur im RAM, werden bei Pageload neu erzeugt
+  // Anonyme IDs – per sessionStorage Tab-persistent, bei Tab-Close gelöscht
   _sessionId: null,
   _clientId: null,
 
   // ─────────────────────────────────────────────
-  // ANONYMOUS IDs (kein Cookie, kein localStorage)
+  // ANONYMOUS IDs (sessionStorage = Tab-persistent, kein Cross-Session-Tracking)
+  // DSGVO-konform: Wird automatisch gelöscht wenn der Tab geschlossen wird.
+  // Kein Cookie, keine persistente ID über Besuche hinweg.
   // ─────────────────────────────────────────────
 
   getClientId() {
     if (!this._clientId) {
-      const ts = Math.floor(Date.now() / 1000);
-      const rnd = Math.floor(Math.random() * 1000000000);
-      this._clientId = `${ts}.${rnd}`;
+      try {
+        this._clientId = sessionStorage.getItem('_ap_cid');
+      } catch { /* private mode */ }
+      if (!this._clientId) {
+        const ts = Math.floor(Date.now() / 1000);
+        const rnd = Math.floor(Math.random() * 1000000000);
+        this._clientId = `${ts}.${rnd}`;
+        try { sessionStorage.setItem('_ap_cid', this._clientId); } catch { /* ok */ }
+      }
     }
     return this._clientId;
   },
 
   getSessionId() {
     if (!this._sessionId) {
-      this._sessionId = Math.floor(Date.now() / 1000);
+      try {
+        const stored = sessionStorage.getItem('_ap_sid');
+        if (stored) { this._sessionId = parseInt(stored, 10); }
+      } catch { /* private mode */ }
+      if (!this._sessionId) {
+        this._sessionId = Math.floor(Date.now() / 1000);
+        try { sessionStorage.setItem('_ap_sid', String(this._sessionId)); } catch { /* ok */ }
+      }
     }
     return this._sessionId;
   },
@@ -96,7 +117,9 @@ const Analytics = {
           }
         }]
       };
-      navigator.sendBeacon('/api/metrics', JSON.stringify(payload));
+      // FIX: Blob mit explizitem Content-Type, da sendBeacon(string) als text/plain sendet
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      navigator.sendBeacon('/api/metrics', blob);
     } catch (err) {
       if (this.debugMode) console.warn('Beacon error:', err.message);
     }
@@ -151,11 +174,13 @@ const Analytics = {
   trackConversion(type, value = null, currency = 'EUR') {
     const params = { conversion_type: type };
     if (value !== null) { params.value = value; params.currency = currency; }
-    this.track('conversion', params);
 
-    // Auch an gtag senden wenn Consent vorhanden
+    // FIX: Nicht doppelt tracken. Wenn gtag aktiv (Consent) → nur gtag nutzen
+    // (bessere Attribution, echte GA4-Session). Sonst → Proxy als Fallback.
     if (this.hasConsent() && typeof gtag === 'function') {
       gtag('event', 'generate_lead', { event_category: 'conversion', event_label: type, value: value });
+    } else {
+      this.track('conversion', params);
     }
   },
 
@@ -233,6 +258,15 @@ const Analytics = {
     if (window.__analyticsProxyInit) return;
     window.__analyticsProxyInit = true;
 
+    // FIX: page_view senden – KRITISCH für GA4 Session-Erzeugung via Measurement Protocol.
+    // Ohne page_view hängen alle Custom Events (scroll, clicks) ohne Session in der Luft.
+    this.track('page_view', {
+      page_location: window.location.href,
+      page_title: document.title,
+      page_path: window.location.pathname,
+      page_referrer: document.referrer || '(direct)'
+    });
+
     // Scroll (throttled)
     let st = null;
     window.addEventListener('scroll', () => {
@@ -250,7 +284,7 @@ const Analytics = {
     document.addEventListener('click', (e) => this.handleClick(e), { capture: true });
     document.addEventListener('submit', (e) => this.handleFormSubmit(e), { capture: true });
 
-    if (this.debugMode) console.log('📊 Analytics Proxy v3.2 (cookieless) initialized');
+    if (this.debugMode) console.log('📊 Analytics Proxy v3.3 (cookieless) initialized');
   },
 
   // Public
