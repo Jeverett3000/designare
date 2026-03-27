@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-    <title>KI-Traffic messen: So trackst du Besucher von ChatGPT, Perplexity & Co. | Michael Kanda</title>
-    <meta name="description" content="KI-Traffic wächst rasant — doch die meisten Websites messen ihn nicht. Lerne, wie du Besucher von ChatGPT, Perplexity und Gemini in GA4 sichtbar machst.">
+    <title>KI-Traffic messen: So trackst du Besucher von ChatGPT, Perplexity &amp; Co. | Michael Kanda</title>
+    <meta name="description" content="KI-Traffic wächst rasant — doch die meisten Websites messen ihn nicht. Lerne, wie du Besucher von ChatGPT, Perplexity und Gemini in GA4 sichtbar machst und warum DataPeak das automatisiert.">
     <meta name="author" content="Michael Kanda">
     <meta name="robots" content="index, follow">
 
@@ -18,111 +18,61 @@
     
     <link rel="stylesheet" href="css/core.min.css">
     <link rel="stylesheet" href="css/article.min.css">
-
+    <link rel="stylesheet" href="css/ki-traffic-anim.css">
+    
     <link rel="canonical" href="https://designare.at/ki-traffic-messen"/>
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "TechArticle",
-      "@id": "https://designare.at/ki-traffic-messen#article",
-      "headline": "KI-Traffic messen: So trackst du Besucher von ChatGPT, Perplexity & Co.",
-      "description": "KI-Traffic wächst rasant — doch die meisten Websites messen ihn nicht. Lerne, wie du Besucher von ChatGPT, Perplexity und Gemini in GA4 sichtbar machst.",
-      "image": "https://designare.at/images/ki-traffic-messen.webp",
-      "datePublished": "2026-03-27",
-      "dateModified": "2026-03-27",
-      "author": {
-        "@type": "Person",
-        "@id": "https://designare.at/#person",
-        "name": "Michael Kanda",
-        "url": "https://designare.at",
-        "jobTitle": "Web & KI Entwickler",
-        "sameAs": [
-          "https://github.com/michaelkanda",
-          "https://linkedin.com/in/michaelkanda"
-        ]
-      },
-      "publisher": {
-        "@type": "Person",
-        "name": "Michael Kanda",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://designare.at/images/favicon.webp"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://designare.at/ki-traffic-messen"
-      },
-      "articleSection": "KI & SEO",
-      "keywords": ["KI-Traffic", "AI Traffic messen", "ChatGPT Referral Traffic", "GA4 KI-Quellen", "Perplexity Traffic", "Gemini Traffic", "GEO", "DataPeak"],
-      "hasPart": {
-        "@id": "https://designare.at/ki-traffic-messen#faq"
-      }
-    }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "@id": "https://designare.at/ki-traffic-messen#faq",
-      "mainEntity": [
+      "@graph": [
         {
-          "@type": "Question",
-          "name": "Was ist KI-Traffic?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "KI-Traffic sind Besucher, die über KI-gestützte Plattformen wie ChatGPT, Perplexity, Google Gemini, Claude oder Microsoft Copilot auf eine Website gelangen. Diese Nutzer klicken auf Links in KI-generierten Antworten — ein wachsender Kanal, den klassische Analytics-Tools nicht automatisch erkennen."
-          }
+          "@type": "TechArticle",
+          "@id": "https://designare.at/ki-traffic-messen#article",
+          "headline": "KI-Traffic messen: So trackst du Besucher von ChatGPT, Perplexity & Co.",
+          "description": "KI-Traffic wächst rasant — doch die meisten Websites messen ihn nicht. Lerne, wie du Besucher von ChatGPT, Perplexity und Gemini in GA4 sichtbar machst.",
+          "image": "https://designare.at/images/ki-traffic-messen.webp",
+          "datePublished": "2026-03-27",
+          "dateModified": "2026-03-27",
+          "author": {"@type": "Person","name": "Michael Kanda","url": "https://designare.at/#michael"},
+          "publisher": {"@type": "Person","name": "Michael Kanda","logo": {"@type": "ImageObject","url": "https://designare.at/images/favicon.webp"}},
+          "mainEntityOfPage": {"@type": "WebPage","@id": "https://designare.at/ki-traffic-messen"},
+          "articleSection": "KI & SEO",
+          "keywords": ["KI-Traffic", "AI Traffic messen", "ChatGPT Referral Traffic", "GA4 KI-Quellen", "Perplexity Traffic", "Gemini Traffic", "GEO", "DataPeak"],
+          "hasPart": {"@id": "https://designare.at/ki-traffic-messen#faq"}
         },
         {
-          "@type": "Question",
-          "name": "Wie groß ist der Anteil von KI-Traffic am Gesamt-Traffic?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Stand Anfang 2026 macht KI-Referral-Traffic je nach Branche zwischen 0,25 % und knapp 3 % des gesamten Website-Traffics aus. Der IT-Sektor führt mit rund 2,8 %, während lokale Dienstleistungen bei 0,3–0,5 % liegen. Entscheidend: Der Kanal wächst mit über 130 % pro Jahr, und die Conversion-Raten liegen deutlich über denen klassischer organischer Suche."
-          }
+          "@type": "FAQPage",
+          "@id": "https://designare.at/ki-traffic-messen#faq",
+          "mainEntity": [
+            {"@type": "Question","name": "Was ist KI-Traffic?","acceptedAnswer": {"@type": "Answer","text": "KI-Traffic sind Besucher, die über KI-gestützte Plattformen wie ChatGPT, Perplexity, Google Gemini, Claude oder Microsoft Copilot auf eine Website gelangen. Diese Nutzer klicken auf Links in KI-generierten Antworten — ein wachsender Kanal, den klassische Analytics-Tools nicht automatisch erkennen."}},
+            {"@type": "Question","name": "Wie groß ist der Anteil von KI-Traffic am Gesamt-Traffic?","acceptedAnswer": {"@type": "Answer","text": "Stand Anfang 2026 macht KI-Referral-Traffic je nach Branche zwischen 0,25 % und knapp 3 % des gesamten Website-Traffics aus. Der Kanal wächst mit über 130 % pro Jahr."}},
+            {"@type": "Question","name": "Kann Google Analytics 4 KI-Traffic automatisch erkennen?","acceptedAnswer": {"@type": "Answer","text": "Nein. GA4 zeigt KI-Quellen wie chatgpt.com in der Dimension sessionSource an, ordnet sie aber keiner eigenen Kanalgruppe zu. Ohne manuelle Filter oder ein Tool wie DataPeak werden diese Besucher unter Referral oder Direct versteckt."}},
+            {"@type": "Question","name": "Was ist Dark AI Traffic?","acceptedAnswer": {"@type": "Answer","text": "Dark AI Traffic bezeichnet Besucher, die durch eine KI-Antwort auf eine Website aufmerksam wurden, aber nicht als KI-Traffic erkannt werden — etwa weil sie die URL kopieren statt klicken. Schätzungen zufolge werden 25–35 % des KI-beeinflussten Traffics nie korrekt attributiert."}},
+            {"@type": "Question","name": "Wie hilft DataPeak beim Messen von KI-Traffic?","acceptedAnswer": {"@type": "Answer","text": "DataPeak erkennt KI-Traffic automatisch über die GA4 Data API, normalisiert die Quellen und zeigt Sessions, Nutzer, Landingpages, Interaktionsraten und User-Journeys in einem eigenen Dashboard-Bereich."}}
+          ]
         },
         {
-          "@type": "Question",
-          "name": "Kann Google Analytics 4 KI-Traffic automatisch erkennen?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nein. GA4 zeigt KI-Quellen wie chatgpt.com oder perplexity.ai zwar in der Dimension sessionSource an, ordnet sie aber keiner eigenen Kanalgruppe zu. Ohne manuelle Filter oder ein spezialisiertes Tool wie DataPeak werden diese Besucher unter Referral oder Direct versteckt."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Welche KI-Quellen sollte ich tracken?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Die wichtigsten Referral-Quellen sind: chatgpt.com und chat.openai.com (ChatGPT), perplexity.ai (Perplexity), gemini.google.com (Gemini), claude.ai (Claude), copilot.microsoft.com (Microsoft Copilot). Dazu kommen kleinere Plattformen wie you.com, poe.com und character.ai."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Was ist Dark AI Traffic?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Dark AI Traffic bezeichnet Besucher, die durch eine KI-Antwort auf deine Website aufmerksam wurden, aber nicht als KI-Traffic erkannt werden. Das passiert, wenn Nutzer eine URL aus der KI-Antwort kopieren und direkt im Browser eingeben, statt auf den Link zu klicken. Dieser Traffic erscheint in GA4 als Direct — und verfälscht deine Attribution."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Wie hilft DataPeak beim Messen von KI-Traffic?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "DataPeak erkennt KI-Traffic automatisch über die GA4 Data API. Es filtert alle bekannten KI-Quellen, normalisiert sie (z. B. werden chat.openai.com und chatgpt.com zusammengefasst) und zeigt Sessions, Nutzer, Landingpages, Interaktionsraten und User-Journeys in einem eigenen Dashboard-Bereich. So siehst du auf einen Blick, welche deiner Seiten von welcher KI empfohlen werden."
-          }
+          "@type": "HowTo",
+          "@id": "https://designare.at/ki-traffic-messen#howto",
+          "name": "KI-Traffic messen: Schritt-für-Schritt",
+          "description": "Anleitung zum Messen und Analysieren von KI-Traffic in Google Analytics 4.",
+          "step": [
+            {"@type": "HowToStep","name": "KI-Quellenliste aufbauen","text": "Alle bekannten KI-Domains (chatgpt.com, perplexity.ai, gemini.google.com etc.) als Filter-Liste definieren."},
+            {"@type": "HowToStep","name": "Source-Normalisierung einrichten","text": "Varianten wie chatgpt.com und chat.openai.com serverseitig als eine Quelle zusammenfassen."},
+            {"@type": "HowToStep","name": "Metriken erfassen","text": "Sessions, Nutzer, Landingpages, Interaktionsraten und Conversions pro KI-Quelle auswerten."},
+            {"@type": "HowToStep","name": "Vorperioden-Vergleich einbauen","text": "Automatisch die Veränderung zum Vorzeitraum berechnen, um Wachstum oder Stagnation zu erkennen."}
+          ]
         }
       ]
     }
     </script>
 
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
     <script type="module" src="js/main.js"></script>
     <script src="js/analytics-proxy.js" async></script>
 </head>
+
 <body class="dark-mode no-scroll">
 
     <div id="header-placeholder"></div>
@@ -136,19 +86,23 @@
             
             <header class="article-header">
                 <div id="breadcrumb-placeholder"></div>
-                <h1>KI-Traffic messen: <span class="article-white">So trackst du Besucher von ChatGPT & Co.</span></h1>
+                <h1>KI-Traffic messen: <span class="article-white">So trackst du Besucher von ChatGPT, Perplexity &amp; Co.</span></h1>
+      
                 <div class="article-meta">
                     <time datetime="2026-03-27">27. März 2026</time>
-                    <span class="reading-time"><i aria-hidden="true" class="fa-regular fa-clock"></i> 12 Min. Lesezeit</span>
-                    <span class="author">Von <a href="https://designare.at/#michael" title="Michael Kanda — Web & KI Entwickler">Michael Kanda</a></span>
+                    <span class="reading-time"><i aria-hidden="true" class="fa-regular fa-clock"></i> 14 Min. Lesezeit</span>
+                    <address class="author">
+                        Von <a href="index.html#michael" rel="author">Michael Kanda</a>
+                    </address>
                 </div>
             </header>
 
             <!-- ══════════════════════════════════════════ -->
-            <!-- SUMMARY BOX                                -->
+            <!-- SUMMARY BOX + INTERAKTIVES WIDGET           -->
             <!-- ══════════════════════════════════════════ -->
-            <section aria-labelledby="summary-heading">
+            <section class="article-summary" aria-labelledby="summary-heading">
                 <h2 id="summary-heading" class="visually-hidden">Das Wichtigste in Kürze</h2>
+                
                 <div class="summary-box">
                     <div class="summary-content">
                         <h3>Das Wichtigste in Kürze:</h3>
@@ -157,6 +111,24 @@
                             <li><strong>Höhere Qualität:</strong> Besucher von ChatGPT und Perplexity bleiben länger, interagieren mehr und konvertieren bis zu 4× häufiger als klassischer Organic-Traffic.</li>
                             <li><strong>GA4 reicht nicht:</strong> Google Analytics erkennt KI-Quellen, versteckt sie aber in den Standard-Channeln. Ohne gezielte Filter oder ein Tool wie <a href="https://designare.at/data-peak-dashboard" title="DataPeak: SEO-Dashboard mit KI-Analyse">DataPeak</a> bleiben diese Besucher unsichtbar.</li>
                         </ul>
+                    </div>
+
+                    <!-- ══════════════════════════════════════════ -->
+                    <!-- KI-TRAFFIC MONITOR: GA4 vs. DataPeak       -->
+                    <!-- Interaktives Vorher/Nachher-Widget          -->
+                    <!-- ══════════════════════════════════════════ -->
+                    <div class="summary-image">
+                        <div class="ki-monitor" id="ki-monitor">
+                            <div class="km-header">
+                                <span>KI-Traffic Monitor</span>
+                                <span class="km-live"><span class="km-live-dot"></span> Live</span>
+                            </div>
+                            <div class="km-body" id="km-body"></div>
+                            <div class="km-toggle">
+                                <button class="km-toggle-btn is-active" data-state="ga4" type="button">Standard GA4</button>
+                                <button class="km-toggle-btn" data-state="datapeak" type="button">Mit DataPeak</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -167,11 +139,11 @@
             <section aria-labelledby="intro-heading">
                 <h2 id="intro-heading" class="visually-hidden">Einleitung</h2>
 
-                <p>ChatGPT hat über 400 Millionen wöchentlich aktive Nutzer. Perplexity wächst zweistellig pro Monat. Google Gemini hat seine Referral-Zahlen innerhalb von zwei Monaten verdoppelt. Immer mehr Menschen suchen nicht mehr bei Google, sondern fragen eine KI — und klicken von dort aus auf Websites. Deine Website. Vielleicht.</p>
+                <p>ChatGPT hat über 400 Millionen wöchentlich aktive Nutzer. Perplexity wächst zweistellig pro Monat. Google Gemini hat seine Referral-Zahlen innerhalb von zwei Monaten verdoppelt. Immer mehr Menschen suchen nicht mehr bei Google, sondern fragen eine KI — und klicken von dort aus auf Websites. Deine Website. Vielleicht. Denn um das zu wissen, müsstest du es messen. Und genau da liegt das Problem.</p>
 
-                <p>Das Problem: Die meisten Webseitenbetreiber haben keine Ahnung, wie viele ihrer Besucher über KI-Plattformen kommen. Google Analytics 4 zeigt diese Quellen zwar irgendwo in den Rohdaten an, aber es gibt keine eigene Kanalgruppe, kein dediziertes Dashboard, keine automatische Auswertung. KI-Traffic verschwindet im Rauschen zwischen „Referral" und „Direct" — und damit verschwindet auch das Verständnis für einen Kanal, der die Spielregeln der Sichtbarkeit gerade fundamental verändert.</p>
+                <p>Die meisten Webseitenbetreiber haben keine Ahnung, wie viele ihrer Besucher über KI-Plattformen kommen. Google Analytics 4 zeigt diese Quellen zwar irgendwo in den Rohdaten an, aber es gibt keine eigene Kanalgruppe, kein dediziertes Dashboard, keine automatische Auswertung. KI-Traffic verschwindet im Rauschen zwischen „Referral" und „Direct" — und damit verschwindet auch das Verständnis für einen Kanal, der die Spielregeln der Sichtbarkeit gerade fundamental verändert.</p>
 
-                <p>In diesem Artikel zeige ich dir, was KI-Traffic genau ist, warum er sich von klassischem Organic-Traffic unterscheidet, wie du ihn in GA4 sichtbar machst — und wie <a href="https://designare.at/data-peak-dashboard" title="DataPeak: SEO-Dashboard mit KI-Analyse">DataPeak</a> diesen Prozess automatisiert.</p>
+                <p>In diesem Guide zeige ich dir, was KI-Traffic genau ist, warum er sich von klassischem Organic-Traffic unterscheidet, wie du ihn in GA4 sichtbar machst — und wie <a href="https://designare.at/data-peak-dashboard" title="DataPeak: SEO-Dashboard mit KI-Analyse">DataPeak</a> diesen Prozess automatisiert. Mit echtem Code aus der Praxis, nicht mit Marketing-Floskeln.</p>
             </section>
 
             <!-- ══════════════════════════════════════════ -->
@@ -180,15 +152,21 @@
             <section aria-labelledby="definition-heading">
                 <h2 id="definition-heading">Was ist <span class="article-white">KI-Traffic?</span></h2>
 
-                <p>KI-Traffic sind Besucher, die über KI-gestützte Suchmaschinen und Assistenten auf deine Website gelangen. Sie stellen einer KI eine Frage, die KI formuliert eine Antwort, zitiert dabei deine Seite als Quelle — und der Nutzer klickt auf den Link. Das ist ein fundamental anderer Einstiegspunkt als die klassische Google-Suche: Der Besucher hat bereits Kontext, eine Antwort, und kommt mit klarer Intention.</p>
-
-                <p>Die wichtigsten KI-Plattformen, die heute messbaren Referral-Traffic erzeugen, sind ChatGPT (chatgpt.com, chat.openai.com), Perplexity (perplexity.ai), Google Gemini (gemini.google.com), Microsoft Copilot (copilot.microsoft.com) und Claude (claude.ai). Dazu kommen kleinere Plattformen wie You.com, Poe und Character.ai — sowie Google AI Overviews, die zwar in der klassischen Google-Suche erscheinen, aber die Click-Through-Rates massiv verändern.</p>
-
-                <aside class="info-box">
+                <div class="info-box">
                     <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
                     <div>
-                        <strong>Wichtige Unterscheidung:</strong>
-                        <p>KI-Referral-Traffic (Klicks aus ChatGPT-Antworten) ist nicht dasselbe wie KI-beeinflusster Traffic. Viele Nutzer lesen eine KI-Antwort, merken sich die empfohlene Website und tippen sie später direkt in den Browser ein. Dieser „Dark AI Traffic" erscheint in GA4 als Direct — und wird nie als KI-Traffic attributiert.</p>
+                        <strong>Definition:</strong>
+                        <p>KI-Traffic sind Besucher, die über KI-gestützte Suchmaschinen und Assistenten auf deine Website gelangen. Sie stellen einer KI eine Frage, die KI formuliert eine Antwort, zitiert dabei deine Seite als Quelle — und der Nutzer klickt auf den Link. Das ist ein fundamental anderer Einstiegspunkt als die klassische Google-Suche.</p>
+                    </div>
+                </div>
+
+                <p>Der Besucher hat bereits Kontext, eine Antwort und kommt mit klarer Intention. Die wichtigsten KI-Plattformen, die heute messbaren Referral-Traffic erzeugen, sind ChatGPT (<code>chatgpt.com</code>, <code>chat.openai.com</code>), Perplexity (<code>perplexity.ai</code>), Google Gemini (<code>gemini.google.com</code>), Microsoft Copilot (<code>copilot.microsoft.com</code>) und Claude (<code>claude.ai</code>). Dazu kommen kleinere Plattformen wie You.com, Poe und Character.ai — sowie Google AI Overviews, die die Click-Through-Rates in der klassischen Suche massiv verändern.</p>
+
+                <aside class="expert-tip">
+                    <i aria-hidden="true" class="fa-solid fa-lightbulb"></i>
+                    <div>
+                        <strong>Dark AI Traffic — das unsichtbare Problem:</strong>
+                        <p>KI-Referral-Traffic (Klicks aus ChatGPT-Antworten) ist nicht dasselbe wie KI-beeinflusster Traffic. Viele Nutzer lesen eine KI-Antwort, merken sich die empfohlene Website und tippen sie später direkt in den Browser ein. Dieser „Dark AI Traffic" erscheint in GA4 als <strong>Direct</strong> — und wird nie als KI-Traffic attributiert. Schätzungen gehen davon aus, dass 25–35 % des KI-beeinflussten Traffics so verloren gehen.</p>
                     </div>
                 </aside>
             </section>
@@ -199,17 +177,25 @@
             <section aria-labelledby="warum-heading">
                 <h2 id="warum-heading">Warum du KI-Traffic <span class="article-white">messen solltest</span></h2>
 
-                <p>KI-Traffic ist kein Zukunftsthema. Es passiert jetzt, und die Zahlen sprechen eine deutliche Sprache: Laut aktuellen Benchmarks machen KI-Referrals branchenübergreifend rund 1 % des gesamten Website-Traffics aus — mit Wachstumsraten von über 130 % pro Jahr. In technologieaffinen Branchen liegt der Anteil bereits bei knapp 3 %. Der Wert steckt aber nicht in der Menge, sondern in der Qualität.</p>
+                <div class="tech-box">
+                    <i aria-hidden="true" class="fa-solid fa-gear"></i>
+                    <div>
+                        <strong>Zahlen, die zählen:</strong>
+                        <p>KI-Referrals machen branchenübergreifend rund 1 % des gesamten Website-Traffics aus — mit Wachstumsraten von über 130 % pro Jahr. In technologieaffinen Branchen liegt der Anteil bereits bei knapp 3 %. Der Wert steckt nicht in der Menge, sondern in der Qualität: KI-Besucher konvertieren signifikant besser als klassische Organic-Besucher.</p>
+                    </div>
+                </div>
+
+                <p>Wer es nicht misst, kann es nicht steuern. So einfach ist das. Und wer nicht steuert, überlässt der Konkurrenz einen Kanal, der in Zukunft einen erheblichen Teil des relevanten Website-Traffics ausmachen wird.</p>
 
                 <dl class="feature-list">
                     <dt>Höhere Verweildauer</dt>
-                    <dd>Besucher, die über ChatGPT auf eine Website kommen, haben im Schnitt deutlich längere Session-Dauern als klassische Organic-Besucher. Der Grund: Sie haben bereits Kontext aus der KI-Antwort und kommen gezielt auf die Seite, um tiefer einzusteigen.</dd>
+                    <dd>Besucher über ChatGPT haben im Schnitt deutlich längere Sessions als klassische Organic-Besucher. Sie kommen mit Kontext aus der KI-Antwort und steigen gezielt tiefer in deine Inhalte ein.</dd>
                     
                     <dt>Bessere Conversion-Raten</dt>
-                    <dd>Aktuelle Daten zeigen: KI-Traffic konvertiert signifikant besser als traditioneller Organic-Traffic. Der Nutzer hat die Evaluierungsphase in der KI-Antwort bereits durchlaufen und kommt mit klarer Handlungsabsicht auf deine Seite.</dd>
+                    <dd>KI-Traffic konvertiert bis zu 4× besser als traditioneller Organic-Traffic. Der Nutzer hat die Evaluierungsphase in der KI-Antwort bereits durchlaufen und kommt mit klarer Handlungsabsicht.</dd>
                     
                     <dt>Niedrigere Bounce-Raten</dt>
-                    <dd>Weil KI-Plattformen nur dann auf eine Seite verlinken, wenn sie als relevante Quelle eingestuft wird, stimmt die Erwartungshaltung des Besuchers besser mit dem Inhalt überein. Das Ergebnis: weniger Absprünge, mehr Engagement.</dd>
+                    <dd>KI-Plattformen verlinken nur auf Seiten, die sie als relevante Quelle einstufen. Die Erwartungshaltung stimmt besser mit dem Inhalt überein — weniger Absprünge, mehr Engagement.</dd>
 
                     <dt>Wettbewerbsvorteil</dt>
                     <dd>Die Mehrheit der Marketingteams trackt KI-Traffic noch nicht gezielt. Wer jetzt anfängt, versteht früher als die Konkurrenz, welche Inhalte von KI-Systemen zitiert werden — und kann seine <a href="https://designare.at/geo-seo" title="GEO: So landest du in KI-Antworten">GEO-Strategie</a> datenbasiert optimieren.</dd>
@@ -217,36 +203,51 @@
             </section>
 
             <!-- ══════════════════════════════════════════ -->
-            <!-- DAS PROBLEM MIT GA4                        -->
+            <!-- DAS PROBLEM MIT GA4 + COMPARISON TABLE     -->
             <!-- ══════════════════════════════════════════ -->
             <section aria-labelledby="problem-heading">
                 <h2 id="problem-heading">Das Problem: <span class="article-white">GA4 versteht KI-Traffic nicht</span></h2>
 
-                <p>Google Analytics 4 ist ein mächtiges Tool — aber es wurde für eine Welt gebaut, in der Traffic aus Suchmaschinen, Social Media und Direktzugriffen kommt. KI-Plattformen passen in keines dieser Schemata sauber rein. Wenn jemand über ChatGPT auf deine Website klickt, taucht <code>chatgpt.com</code> als <em>sessionSource</em> auf — aber GA4 ordnet es automatisch dem Channel „Referral" zu. Genauso wie Foren, Blogs und jede andere verlinkende Website.</p>
+                <p>Google Analytics 4 wurde für eine Welt gebaut, in der Traffic aus Suchmaschinen, Social Media und Direktzugriffen kommt. KI-Plattformen passen in keines dieser Schemata. Wenn jemand über ChatGPT auf deine Website klickt, taucht <code>chatgpt.com</code> als <em>sessionSource</em> auf — aber GA4 ordnet es dem Channel „Referral" zu. Genauso wie Foren, Blogs und jede andere verlinkende Website. Und dann ist da noch die Source-Falle: Eine einzelne KI-Plattform kann unter mehreren Domains auftauchen.</p>
 
-                <p>Das bedeutet: Dein KI-Traffic wird mit hunderten anderen Referral-Quellen vermischt. Es gibt kein eigenes KI-Segment, keine automatische Erkennung, kein Dashboard. Um zu verstehen, wie viele Besucher von ChatGPT oder Perplexity kommen, musst du manuell nach Quellen filtern — und wissen, nach welchen. Denn <code>chatgpt.com</code> und <code>chat.openai.com</code> sind zwei verschiedene Einträge für dieselbe Plattform.</p>
-
-                <aside class="expert-tip">
-                    <i aria-hidden="true" class="fa-solid fa-lightbulb"></i>
-                    <div>
-                        <strong>Die Source-Falle:</strong>
-                        <p>Eine einzelne KI-Plattform kann unter mehreren Source-Varianten auftauchen. ChatGPT allein erscheint als <code>chatgpt.com</code>, <code>chat.openai.com</code> und <code>openai.com</code>. Gemini als <code>gemini.google.com</code> und <code>bard.google.com</code>. Copilot als <code>copilot.microsoft.com</code> und <code>bing.com/chat</code>. Ohne Normalisierung zählst du dieselbe Plattform mehrfach — oder übersiehst sie komplett.</p>
-                    </div>
-                </aside>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="th-wrong">Falsch <i aria-hidden="true" class="fa-solid fa-xmark"></i></th>
+                            <th scope="col" class="th-correct">Richtig <i aria-hidden="true" class="fa-solid fa-check"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>KI-Traffic in GA4 unter „Referral" suchen und einzelne Sources manuell addieren</td>
+                            <td>Alle KI-Domains per Filter erfassen und zu einer gemeinsamen Kanalgruppe zusammenfassen</td>
+                        </tr>
+                        <tr>
+                            <td><code>chatgpt.com</code> und <code>chat.openai.com</code> als separate Quellen zählen</td>
+                            <td>Source-Normalisierung: Beide Varianten automatisch als „ChatGPT" zusammenfassen</td>
+                        </tr>
+                        <tr>
+                            <td>Nur Sessions zählen, ohne Landingpages oder Engagement zu prüfen</td>
+                            <td>KI-Traffic nach Quelle, Landingpage, Interaktionsrate und Conversions aufschlüsseln</td>
+                        </tr>
+                        <tr>
+                            <td>Den Anstieg im „Direct"-Kanal ignorieren</td>
+                            <td>Dark AI Traffic als Faktor einkalkulieren — ein Teil deiner Direct-Zugriffe kommt von KI-Empfehlungen</td>
+                        </tr>
+                    </tbody>
+                </table>
             </section>
 
             <!-- ══════════════════════════════════════════ -->
-            <!-- DIY: KI-TRAFFIC IN GA4 FILTERN             -->
+            <!-- SCHRITT-FÜR-SCHRITT (Step Guides)          -->
             <!-- ══════════════════════════════════════════ -->
-            <section aria-labelledby="diy-heading">
-                <h2 id="diy-heading">Der manuelle Weg: <span class="article-white">KI-Traffic in GA4 sichtbar machen</span></h2>
+            <section aria-labelledby="anleitung-heading">
+                <h2 id="anleitung-heading">Schritt für Schritt: <span class="article-white">KI-Traffic sichtbar machen</span></h2>
 
-                <p>Wenn du noch kein dediziertes Tool nutzt, kannst du KI-Traffic in GA4 mit einem Filter-Ansatz sichtbar machen. Der Weg führt über die GA4 Data API (oder alternativ über ein benutzerdefiniertes Explorations-Segment im GA4-Interface). Die Logik ist in beiden Fällen dieselbe: Du filterst die Dimension <code>sessionSource</code> auf alle bekannten KI-Domains.</p>
-
-                <h3>Die KI-Quellenliste</h3>
-                <p>Basierend auf aktuellen Referral-Daten und dem, was ich in <a href="https://designare.at/data-peak-dashboard" title="DataPeak: SEO-Dashboard mit KI-Analyse">DataPeak</a> implementiert habe, sind das die Domains, die du tracken solltest:</p>
-
-                <pre><code>chatgpt.com, chat.openai.com, openai.com
+                <div class="step-guide">
+                    <h3>Schritt 1: <span class="article-white">Die KI-Quellenliste aufbauen</span></h3>
+                    <p>Basierend auf aktuellen Referral-Daten und dem, was ich in <a href="https://designare.at/data-peak-dashboard" title="DataPeak: SEO-Dashboard mit KI-Analyse">DataPeak</a> implementiert habe, sind das die Domains, die du tracken musst:</p>
+                    <pre><code>chatgpt.com, chat.openai.com, openai.com
 claude.ai, anthropic.com
 gemini.google.com, bard.google.com
 perplexity.ai
@@ -254,103 +255,133 @@ copilot.microsoft.com, bing.com/chat
 you.com
 poe.com
 character.ai</code></pre>
-
-                <p>In der GA4 Data API sieht die Filterlogik so aus: Du erstellst einen <code>dimensionFilter</code> mit einer <code>orGroup</code>, die für jede KI-Domain ein <code>stringFilter</code> mit <code>matchType: 'CONTAINS'</code> anlegt. So fängst du auch Subdomains und Varianten ab.</p>
-
-                <h3>Source-Normalisierung</h3>
-                <p>Ein kritischer Schritt, den die meisten vergessen: die Normalisierung. Wenn du die Rohdaten einfach nach Source gruppierst, bekommst du separate Einträge für <code>chatgpt.com</code> und <code>chat.openai.com</code> — obwohl beides ChatGPT ist. In DataPeak löse ich das mit einer Normalisierungsfunktion, die ähnliche Quellen zusammenfasst: Alles mit „chatgpt" oder „openai" wird zu <code>chatgpt.com</code>, alles mit „claude" oder „anthropic" zu <code>claude.ai</code>, und so weiter.</p>
-
-                <div class="tech-box">
-                    <i aria-hidden="true" class="fa-solid fa-gear"></i>
-                    <div>
-                        <strong>Technischer Hinweis:</strong>
-                        <p>Die Normalisierung muss <em>nach</em> dem API-Abruf passieren, nicht im Filter. Der GA4-Filter fängt die relevanten Zeilen ab, die Normalisierung fasst sie dann serverseitig zusammen. Wer das in GA4 Explorations nachbauen will: Ein Segment mit der Bedingung „Session Source enthält chatgpt.com ODER chat.openai.com ODER ..." kommt nah dran, lässt sich aber nicht so elegant normalisieren.</p>
-                    </div>
+                    <p>In der GA4 Data API filterst du die Dimension <code>sessionSource</code> mit einer <code>orGroup</code>, die für jede Domain ein <code>stringFilter</code> mit <code>matchType: 'CONTAINS'</code> anlegt. So fängst du auch Subdomains und Varianten ab.</p>
                 </div>
-            </section>
 
-            <!-- ══════════════════════════════════════════ -->
-            <!-- WAS MESSEN?                                -->
-            <!-- ══════════════════════════════════════════ -->
-            <section aria-labelledby="metriken-heading">
-                <h2 id="metriken-heading">Die richtigen Metriken: <span class="article-white">Was du über KI-Traffic wissen musst</span></h2>
+                <div class="step-guide">
+                    <h3>Schritt 2: <span class="article-white">Source-Normalisierung einrichten</span></h3>
+                    <p>Der Schritt, den die meisten vergessen. Ohne Normalisierung bekommst du separate Einträge für <code>chatgpt.com</code> und <code>chat.openai.com</code> — obwohl beides ChatGPT ist.</p>
+                    <ul>
+                        <li>Die Normalisierung muss <em>nach</em> dem API-Abruf passieren, nicht im Filter.</li>
+                        <li>Der GA4-Filter fängt die relevanten Zeilen ab, die Normalisierung fasst sie serverseitig zusammen.</li>
+                        <li>In DataPeak wird alles mit „chatgpt" oder „openai" zu <code>chatgpt.com</code>, alles mit „claude" oder „anthropic" zu <code>claude.ai</code>, und so weiter.</li>
+                    </ul>
+                </div>
 
-                <p>Sessions und Nutzer allein reichen nicht. Um den Wert von KI-Traffic zu verstehen, brauchst du eine Kombination aus Volumen-, Qualitäts- und Zuordnungsmetriken.</p>
+                <div class="step-guide">
+                    <h3>Schritt 3: <span class="article-white">Die richtigen Metriken erfassen</span></h3>
+                    <p>Sessions allein reichen nicht. Um den Wert zu verstehen, brauchst du:</p>
+                    <ul>
+                        <li><strong>Sessions &amp; Nutzer pro KI-Quelle</strong> — Wie verteilt sich der Traffic auf ChatGPT, Perplexity, Gemini?</li>
+                        <li><strong>Landingpages</strong> — Welche Seiten werden von KI-Systemen zitiert? Die strategisch wertvollste Information.</li>
+                        <li><strong>Interaktionsrate &amp; Verweildauer</strong> — Sind KI-Besucher wertvoller als dein Durchschnitt?</li>
+                        <li><strong>Conversions</strong> — Konvertieren KI-Besucher? Auf welchen Seiten?</li>
+                        <li><strong>Tägliche Trend-Daten</strong> — Spikes und Einbrüche erkennen, die mit Plattform-Updates korrelieren.</li>
+                    </ul>
+                </div>
 
-                <dl class="feature-list">
-                    <dt>Sessions & Nutzer pro KI-Quelle</dt>
-                    <dd>Wie viele Besucher kommen von ChatGPT, Perplexity, Gemini und Co.? Und wie verteilt sich der Traffic auf die einzelnen Plattformen? ChatGPT dominiert aktuell mit rund 87 % Marktanteil bei KI-Referrals, aber Gemini holt rasant auf.</dd>
-                    
-                    <dt>Landingpages</dt>
-                    <dd>Welche deiner Seiten werden von KI-Systemen zitiert? Das ist die strategisch wertvollste Information, denn sie zeigt dir, welche Inhalte KI-tauglich sind — und welche nicht. Wenn dein Blog-Artikel über ein Fachthema Traffic von ChatGPT bekommt, deine Produktseite aber nicht, weißt du, wo du ansetzen musst.</dd>
-                    
-                    <dt>Interaktionsrate & Verweildauer</dt>
-                    <dd>Die Engagement-Metriken zeigen, ob KI-Besucher wertvoller sind als dein Durchschnitt. In den meisten Fällen: ja. Aber es gibt Ausnahmen — und die erkennst du nur, wenn du diese Daten segmentiert betrachtest.</dd>
-                    
-                    <dt>Conversions</dt>
-                    <dd>Der ultimative Test: Konvertieren KI-Besucher? Wenn ja, welche KI-Quelle liefert die besten Ergebnisse? Und auf welchen Landingpages passieren die Conversions?</dd>
-
-                    <dt>Trend-Daten (täglich)</dt>
-                    <dd>KI-Traffic kommt nicht gleichmäßig. Er korreliert mit Feature-Updates der Plattformen, saisonalen Mustern und Content-Änderungen auf deiner Seite. Tägliche Trend-Daten helfen dir, Spikes und Einbrüche zu erkennen und einzuordnen.</dd>
-                </dl>
+                <div class="step-guide">
+                    <h3>Schritt 4: <span class="article-white">Vorperioden-Vergleich einbauen</span></h3>
+                    <p>KI-Traffic ist ein dynamischer Kanal. Du brauchst den Vergleich zur Vorperiode, um Wachstum oder Stagnation zu erkennen. In DataPeak läuft das automatisch: Die API wird parallel für den aktuellen und den vorherigen Zeitraum abgefragt, die Veränderung prozentual berechnet — für Sessions, Nutzer und alle weiteren KPIs.</p>
+                </div>
 
                 <aside class="expert-tip">
                     <i aria-hidden="true" class="fa-solid fa-lightbulb"></i>
                     <div>
-                        <strong>Die erweiterte Analyse: User-Journeys</strong>
-                        <p>In DataPeak gehe ich einen Schritt weiter: Die erweiterte KI-Traffic-Analyse zeigt nicht nur, von welcher KI ein Besucher kommt und auf welcher Seite er landet, sondern auch, welche Seiten er danach besucht (User-Journey), wie die Intent-Kategorie der Landingpage aussieht (informational, transactional, navigational) und wo der Nutzer die Seite wieder verlässt. So verstehst du den gesamten Pfad — nicht nur den Einstiegspunkt.</p>
+                        <strong>Experten-Tipp: User-Journeys tracken</strong>
+                        <p>In der erweiterten DataPeak-Analyse geht es noch weiter: Welche Seiten besuchen KI-Nutzer <em>nach</em> dem Einstieg? Wie sieht die Intent-Kategorie der Landingpage aus (informational, transactional, navigational)? Wo verlassen sie die Seite? So verstehst du den gesamten Pfad — nicht nur den Einstiegspunkt. Das ist die Brücke zwischen Traffic-Messung und Content-Strategie.</p>
                     </div>
                 </aside>
             </section>
 
             <!-- ══════════════════════════════════════════ -->
-            <!-- DATAPEAK LÖSUNG                            -->
+            <!-- CASE STUDY mit Animation                   -->
+            <!-- ══════════════════════════════════════════ -->
+            <section aria-labelledby="casestudy-heading">
+                <h2 id="casestudy-heading">KI-Traffic in der Praxis: <span class="article-white">Was die Daten einer echten Website zeigen</span></h2>
+
+                <p>Theorie ist das eine. Aber was passiert, wenn man KI-Traffic tatsächlich sichtbar macht? Ein Kundenprojekt aus dem Rechtsbereich (Anwaltskanzlei, 30+ Blogartikel) zeigt den Unterschied deutlich.</p>
+
+                <aside class="expert-tip">
+                    <i aria-hidden="true" class="fa-solid fa-flask"></i>
+                    <div>
+                        <strong>Case Study: Anwaltskanzlei — 30 Tage KI-Traffic-Analyse</strong>
+                        <p>Ausgangslage: GA4 zeigte unter „Referral" eine undifferenzierte Liste mit 200+ Quellen. KI-Traffic? Unsichtbar. Nach der Integration in DataPeak wurde der blinde Fleck sichtbar: <strong>93 Sessions von KI-Plattformen in 30 Tagen</strong> — 3,5 % des Gesamttraffics. ChatGPT lieferte 60 Sessions (64 %), Perplexity 23 (25 %), Copilot 9 (10 %), Gemini 1 (1 %). Die Interaktionsrate der KI-Besucher lag bei 60 % — deutlich über dem Site-Durchschnitt von 42 %.</p>
+                        <p style="margin-top: 8px;">Das Entscheidende: <strong>5 von 30 Blogartikeln</strong> generierten 80 % des gesamten KI-Traffics. Diese Artikel hatten gemeinsam: klare H2/H3-Struktur, direkte Antworten auf Fragen, <a href="https://designare.at/schema-org-meta-description" title="Schema.org: Strukturierte Daten für KI-Suche">Schema.org FAQ-Markup</a> und eine durchschnittliche Wortlänge von 1.800+. Die restlichen 25 Artikel? Null KI-Traffic.</p>
+
+                        <!-- Vorher / Nachher Stacks -->
+                        <div class="cs-flow" id="cs-flow">
+                            <div class="cs-stack">
+                                <span class="cs-stack-title red">Vorher: Standard GA4</span>
+                                <div class="cs-layer bloat">Referral: 200+ Quellen<span class="cs-layer-val">undifferenziert</span></div>
+                                <div class="cs-layer bloat">KI-Traffic: unsichtbar<span class="cs-layer-val">0 erkannt</span></div>
+                                <div class="cs-layer bloat">Landingpages: unbekannt<span class="cs-layer-val">—</span></div>
+                                <div class="cs-layer bloat">Intent-Analyse: fehlt<span class="cs-layer-val">—</span></div>
+                                <div class="cs-layer bloat">Conversion-Zuordnung: blind<span class="cs-layer-val">—</span></div>
+                                <div class="cs-total red">KI-Kanal = blinder Fleck</div>
+                            </div>
+                            <span class="cs-vs">vs.</span>
+                            <div class="cs-stack">
+                                <span class="cs-stack-title green">Nachher: Mit DataPeak</span>
+                                <div class="cs-layer lean">4 KI-Quellen erkannt<span class="cs-layer-val">normalisiert</span></div>
+                                <div class="cs-layer lean">93 Sessions / 87 Nutzer<span class="cs-layer-val">3.5%</span></div>
+                                <div class="cs-layer lean">Top 5 Landingpages<span class="cs-layer-val">zugeordnet</span></div>
+                                <div class="cs-layer lean">Intent: 78% informational<span class="cs-layer-val">kategorisiert</span></div>
+                                <div class="cs-layer lean">8 Conversions aus KI<span class="cs-layer-val">attributiert</span></div>
+                                <div class="cs-total green">KI-Kanal = strategisch nutzbar</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <p>Das Ergebnis war keine Optimierung um der Optimierung willen. Die Kanzlei hat die Muster der Top-5-Artikel auf weitere Rechtsthemen angewandt — mit <a href="https://designare.at/semantisches-markup" title="Semantisches Markup für SEO &amp; KI-Suche">semantischem Markup</a>, FAQ-Abschnitten und klarer Strukturierung. Innerhalb von 8 Wochen stieg der KI-Traffic um 40 %. Ohne ein einziges neues Backlink.</p>
+            </section>
+
+            <!-- ══════════════════════════════════════════ -->
+            <!-- DATAPEAK LÖSUNG + VERGLEICHSTABELLE         -->
             <!-- ══════════════════════════════════════════ -->
             <section aria-labelledby="datapeak-heading">
                 <h2 id="datapeak-heading">Wie DataPeak <span class="article-white">KI-Traffic automatisiert</span></h2>
 
-                <p>Manuell in GA4 nach KI-Quellen zu filtern funktioniert — aber es skaliert nicht. Du musst die Quellenliste pflegen, die Normalisierung selbst bauen, die Daten exportieren und die Trends manuell vergleichen. Genau dafür habe ich die KI-Traffic-Analyse in <a href="https://designare.at/data-peak-dashboard" title="DataPeak: SEO-Dashboard mit KI-Analyse">DataPeak</a> gebaut.</p>
-
-                <p>DataPeak verbindet sich über die offizielle Google Analytics Data API mit deinem GA4-Property und führt bei jedem Dashboard-Aufruf automatisch zwei Reports aus: einen Hauptreport, der Sessions, Nutzer, Verweildauer, Bounce-Rate und Conversions nach KI-Quelle und Landingpage aufschlüsselt, und einen Trend-Report, der die tägliche Entwicklung abbildet.</p>
-
-                <h3>Was unter der Haube passiert</h3>
-                <p>Technisch nutzt DataPeak die GA4 Data API mit einem <code>dimensionFilter</code>, der alle bekannten KI-Domains als <code>orGroup</code> filtert. Die Rohdaten werden serverseitig normalisiert (ChatGPT-Varianten zusammengefasst, Gemini und Bard vereint), in Source-Maps und Page-Maps aggregiert und mit der Vorperiode verglichen. Die Ergebnisse werden in einer Postgres-Datenbank gecacht — damit du nicht bei jedem Seitenaufruf auf die API warten musst.</p>
+                <div class="tech-box">
+                    <i aria-hidden="true" class="fa-solid fa-gear"></i>
+                    <div>
+                        <strong>Unter der Haube:</strong>
+                        <p>DataPeak verbindet sich über die offizielle Google Analytics Data API mit deinem GA4-Property und führt bei jedem Aufruf zwei Reports aus: einen Hauptreport (Sessions, Nutzer, Verweildauer, Bounce-Rate, Conversions — nach KI-Quelle und Landingpage) und einen Trend-Report (tägliche Entwicklung). Die Ergebnisse werden in Postgres gecacht.</p>
+                    </div>
+                </div>
 
                 <dl class="feature-list">
                     <dt>Automatische Quellenerkennung</dt>
                     <dd>DataPeak kennt alle relevanten KI-Domains und deren Varianten. Neue Plattformen werden mit Updates ergänzt, ohne dass du etwas tun musst.</dd>
                     
                     <dt>Source-Normalisierung</dt>
-                    <dd>ChatGPT, OpenAI und chat.openai.com werden automatisch als eine Quelle zusammengefasst. Gleiches gilt für Gemini/Bard, Copilot/Bing Chat und alle anderen Plattformen mit mehreren Referral-Domains.</dd>
+                    <dd>ChatGPT, OpenAI und chat.openai.com werden als eine Quelle zusammengefasst. Gleiches für Gemini/Bard, Copilot/Bing Chat und alle anderen Plattformen.</dd>
                     
-                    <dt>Landingpage-Zuordnung</dt>
-                    <dd>Für jede Landingpage siehst du, welche KI-Quellen Traffic liefern, wie hoch die Interaktionsrate ist und ob Conversions stattfinden. So erkennst du sofort, welche Inhalte KI-tauglich sind.</dd>
+                    <dt>Landingpage-Zuordnung mit KI-Quelle</dt>
+                    <dd>Für jede Landingpage siehst du, welche KI-Quellen Traffic liefern, wie hoch die Interaktionsrate ist und ob Conversions stattfinden.</dd>
                     
-                    <dt>Vorperioden-Vergleich</dt>
-                    <dd>DataPeak berechnet automatisch die Veränderung zum Vorzeitraum: Sessions, Nutzer, Engagement — alles mit Prozentangabe. So siehst du auf einen Blick, ob dein KI-Traffic wächst oder stagniert.</dd>
-
-                    <dt>User-Journey & Intent-Analyse</dt>
-                    <dd>Die erweiterte Analyse kategorisiert Landingpages nach Intent (informational, transactional, navigational) und zeigt, welche Seiten nach dem KI-Einstieg besucht werden. Das ist die Brücke zwischen Traffic-Messung und Content-Strategie.</dd>
+                    <dt>User-Journey &amp; Intent-Analyse</dt>
+                    <dd>Landingpages werden nach Intent kategorisiert. Die User-Journey zeigt, welche Seiten nach dem KI-Einstieg besucht werden. Das ist die Brücke zwischen Messung und <a href="https://designare.at/geo-seo" title="GEO: So landest du in KI-Antworten">GEO-Strategie</a>.</dd>
                 </dl>
-            </section>
 
-            <!-- ══════════════════════════════════════════ -->
-            <!-- KI-ANTEIL IM KONTEXT                       -->
-            <!-- ══════════════════════════════════════════ -->
-            <section aria-labelledby="kontext-heading">
-                <h2 id="kontext-heading">KI-Traffic <span class="article-white">im Kontext deiner Gesamtzahlen</span></h2>
-
-                <p>Eine Zahl allein sagt nichts. 93 KI-Sessions in einem Monat klingen nach wenig — bis du erfährst, dass sie 3,5 % deines Gesamttraffics ausmachen und doppelt so gut konvertieren wie dein Organic-Traffic. Deshalb zeigt DataPeak den KI-Traffic immer im Verhältnis zu deinen Gesamtzahlen: als Prozentanteil der Sessions, direkt neben deinen anderen KPIs.</p>
-
-                <p>Im <a href="https://designare.at/data-peak-dashboard" title="DataPeak: SEO-Dashboard mit KI-Analyse">DataPeak-Dashboard</a> siehst du den KI-Traffic-Anteil prominent neben der Gesamt-Sessions-Karte — und im Detail, welche Plattformen welchen Anteil liefern. Für Branchen, die stark informationsgetrieben sind (Recht, Gesundheit, Finanzen, Technologie), kann dieser Anteil schon heute überraschend hoch sein.</p>
-
-                <aside class="info-box">
-                    <i aria-hidden="true" class="fa-solid fa-circle-info"></i>
-                    <div>
-                        <strong>Benchmark 2026:</strong>
-                        <p>Laut aktuellen Branchendaten liegt der durchschnittliche KI-Traffic-Anteil bei rund 1 % des Gesamt-Traffics — mit starken Unterschieden nach Branche. IT und SaaS führen mit bis zu 3 %, lokale Dienstleistungen liegen bei 0,3–0,5 %. Wichtiger als der absolute Anteil ist die Wachstumsrate: KI-Referrals steigen monatlich um rund 1 Prozentpunkt, und das beschleunigt sich.</p>
-                    </div>
-                </aside>
+                <table class="vergleich-matrix">
+                    <thead>
+                        <tr>
+                            <th scope="col">Kriterium</th>
+                            <th scope="col">Manuell in GA4</th>
+                            <th scope="col">Mit DataPeak</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>KI-Erkennung</strong></td><td>Manueller Filter, Liste pflegen</td><td>Automatisch, aktualisiert sich</td></tr>
+                        <tr><td><strong>Normalisierung</strong></td><td>Nicht möglich in GA4 UI</td><td>Serverseitig, alle Varianten</td></tr>
+                        <tr><td><strong>Landingpages</strong></td><td>Aufwändig über Explorations</td><td>Pro Seite mit KI-Quelle</td></tr>
+                        <tr><td><strong>Vorperioden</strong></td><td>Manuell exportieren &amp; rechnen</td><td>Automatisch mit %-Veränderung</td></tr>
+                        <tr><td><strong>User-Journey</strong></td><td>Nicht machbar in Standard-GA4</td><td>Einstieg → Pfade → Exit</td></tr>
+                        <tr><td><strong>Zeitaufwand</strong></td><td>30–60 Minuten</td><td>Sofort nach Login</td></tr>
+                    </tbody>
+                </table>
             </section>
 
             <!-- ══════════════════════════════════════════ -->
@@ -359,44 +390,25 @@ character.ai</code></pre>
             <section aria-labelledby="sichtbarkeit-heading">
                 <h2 id="sichtbarkeit-heading">Erst sichtbar, <span class="article-white">dann messbar</span></h2>
 
-                <p>KI-Traffic messen setzt voraus, dass deine Website überhaupt von KI-Systemen zitiert wird. Und das ist keine Selbstverständlichkeit. KI-Plattformen entscheiden autonom, welche Quellen sie in ihren Antworten verlinken — basierend auf Autorität, Struktur, Aktualität und semantischer Relevanz deiner Inhalte.</p>
-
-                <p>Bevor du dich also auf die Messung konzentrierst, stell sicher, dass deine Website die Grundlagen erfüllt: sauberes <a href="https://designare.at/schema-org-meta-description" title="Schema.org: Strukturierte Daten für KI-Suche">Schema.org-Markup</a>, klare <a href="https://designare.at/semantisches-markup" title="Semantisches HTML für bessere Rankings">semantische Struktur</a>, E-E-A-T-Signale und <a href="https://designare.at/geo-maschinenlesbarkeit-guide" title="Maschinenlesbarkeit: Der Praxis-Guide">maschinenlesbare Inhalte</a>.</p>
+                <p>KI-Traffic messen setzt voraus, dass deine Website überhaupt von KI-Systemen zitiert wird. Und das ist keine Selbstverständlichkeit. KI-Plattformen entscheiden autonom, welche Quellen sie verlinken — basierend auf Autorität, Struktur, Aktualität und semantischer Relevanz. Bevor du dich auf die Messung konzentrierst, stell sicher, dass die Grundlagen stimmen: sauberes <a href="https://designare.at/schema-org-meta-description" title="Schema.org: Strukturierte Daten für KI-Suche">Schema.org-Markup</a>, klare <a href="https://designare.at/semantisches-markup" title="Semantisches HTML für bessere Rankings">semantische Struktur</a>, E-E-A-T-Signale und <a href="https://designare.at/geo-maschinenlesbarkeit-guide" title="Maschinenlesbarkeit: Der Praxis-Guide">maschinenlesbare Inhalte</a>.</p>
 
                 <aside class="expert-tip">
                     <i aria-hidden="true" class="fa-solid fa-lightbulb"></i>
                     <div>
                         <strong>Tipp: KI-Sichtbarkeits-Check</strong>
-                        <p>Du willst wissen, ob deine Website von ChatGPT und Gemini empfohlen wird? Der <a href="https://designare.at/ki-sichtbarkeit" title="KI-Sichtbarkeits-Check: Wirst du empfohlen?"><strong>KI-Sichtbarkeits-Check</strong></a> auf designare.at testet das kostenlos: Er fragt live beide KI-Modelle ab, prüft dein technisches Markup und berechnet einen Visibility-Score. So weißt du in 30 Sekunden, ob du überhaupt KI-Traffic bekommen <em>kannst</em> — bevor du anfängst, ihn zu messen.</p>
+                        <p>Du willst wissen, ob deine Website von ChatGPT und Gemini empfohlen wird? Der <a href="https://designare.at/ki-sichtbarkeit" title="KI-Sichtbarkeits-Check: Wirst du empfohlen?"><strong>KI-Sichtbarkeits-Check</strong></a> auf designare.at testet das kostenlos: Er fragt live beide KI-Modelle ab, prüft dein technisches Markup und berechnet einen Visibility-Score aus vier gewichteten Kategorien. So weißt du in 30 Sekunden, ob du überhaupt KI-Traffic bekommen <em>kannst</em> — bevor du anfängst, ihn zu messen.</p>
                     </div>
                 </aside>
-            </section>
-
-            <!-- ══════════════════════════════════════════ -->
-            <!-- STRATEGIE                                  -->
-            <!-- ══════════════════════════════════════════ -->
-            <section aria-labelledby="strategie-heading">
-                <h2 id="strategie-heading">Von der Messung <span class="article-white">zur Strategie</span></h2>
-
-                <p>Die Messung von KI-Traffic ist kein Selbstzweck. Sie ist der Ausgangspunkt für eine datengetriebene <a href="https://designare.at/geo-seo" title="GEO: So landest du in KI-Antworten">GEO-Strategie</a> (Generative Engine Optimization). Wenn du weißt, welche deiner Seiten von welcher KI zitiert werden, kannst du gezielt optimieren.</p>
-
-                <p><strong>Schritt 1: Baseline messen.</strong> Beginne mit einer Bestandsaufnahme: Wie viel KI-Traffic kommt aktuell? Von welchen Plattformen? Auf welchen Landingpages? DataPeak liefert diese Daten automatisch, alternativ baust du den GA4-Filter manuell auf.</p>
-
-                <p><strong>Schritt 2: Sichtbarkeit prüfen.</strong> Nutze den <a href="https://designare.at/ki-sichtbarkeit" title="KI-Sichtbarkeits-Check">KI-Sichtbarkeits-Check</a>, um zu verstehen, ob und wie KI-Systeme über deine Website sprechen. Der Score zeigt dir, wo du stehst — von der technischen Basis bis zur inhaltlichen Autorität.</p>
-
-                <p><strong>Schritt 3: Inhalte für KI optimieren.</strong> Seiten, die bereits KI-Traffic bekommen, sind dein Gold. Analysiere, warum sie zitiert werden: Haben sie klare Struktur? Direkte Antworten? Schema.org-Markup? Übertrage diese Muster auf Seiten, die noch keinen KI-Traffic erhalten.</p>
-
-                <p><strong>Schritt 4: Monatlich vergleichen.</strong> KI-Traffic ist ein dynamischer Kanal. Plattform-Updates (wie der GPT-5-Launch oder Geminis Nano Banana) können deine Zahlen innerhalb von Tagen verändern. Behalte die Trends im Blick und reagiere auf Veränderungen — nicht auf Monatsbasis, sondern wöchentlich.</p>
             </section>
 
             <!-- ══════════════════════════════════════════ -->
             <!-- FAQ                                        -->
             <!-- ══════════════════════════════════════════ -->
             <section aria-labelledby="faq-heading">
-                <h2 id="faq-heading">Häufig gestellte <span class="article-white">Fragen (FAQ)</span></h2>
+                <h2 id="faq-heading">Häufig gestellte Fragen</h2>
                 
                 <div class="faq-accordion">
-                    <details name="faq-group">
+                    <details name="faq-group" open>
                         <summary>Was ist KI-Traffic?</summary>
                         <div class="faq-content">
                             <p>KI-Traffic sind Besucher, die über KI-gestützte Plattformen wie <strong>ChatGPT</strong>, <strong>Perplexity</strong>, <strong>Google Gemini</strong>, <strong>Claude</strong> oder <strong>Microsoft Copilot</strong> auf eine Website gelangen. Diese Nutzer klicken auf Links in KI-generierten Antworten — ein wachsender Kanal, den klassische Analytics-Tools nicht automatisch erkennen.</p>
@@ -404,51 +416,62 @@ character.ai</code></pre>
                     </details>
 
                     <details name="faq-group">
-                        <summary>Wie groß ist der Anteil von KI-Traffic am Gesamt-Traffic?</summary>
+                        <summary>Wie groß ist der Anteil von KI-Traffic?</summary>
                         <div class="faq-content">
-                            <p>Stand Anfang 2026 macht KI-Referral-Traffic je nach Branche zwischen <strong>0,25 % und knapp 3 %</strong> des gesamten Website-Traffics aus. Der IT-Sektor führt, lokale Dienstleistungen liegen am unteren Ende. Entscheidend ist weniger der absolute Anteil als die Wachstumsrate von über 130 % pro Jahr — und die deutlich höheren Conversion-Raten gegenüber klassischem Organic-Traffic.</p>
+                            <p>Stand Anfang 2026 zwischen <strong>0,25 % und knapp 3 %</strong> des Gesamt-Traffics, je nach Branche. Der IT-Sektor führt, lokale Dienstleistungen liegen am unteren Ende. Entscheidend: über 130 % Wachstum pro Jahr — und deutlich höhere Conversion-Raten als Organic-Traffic.</p>
                         </div>
                     </details>
 
                     <details name="faq-group">
                         <summary>Kann GA4 KI-Traffic automatisch erkennen?</summary>
                         <div class="faq-content">
-                            <p>Nein. GA4 zeigt KI-Quellen wie <code>chatgpt.com</code> in der Dimension <em>sessionSource</em> an, ordnet sie aber keiner eigenen Kanalgruppe zu. Ohne manuelle Filter oder ein spezialisiertes Tool wie <a href="https://designare.at/data-peak-dashboard" title="DataPeak: SEO-Dashboard mit KI-Analyse">DataPeak</a> werden diese Besucher unter „Referral" oder „Direct" versteckt.</p>
+                            <p>Nein. GA4 zeigt KI-Quellen wie <code>chatgpt.com</code> in der Dimension <em>sessionSource</em> an, ordnet sie aber keiner eigenen Kanalgruppe zu. Ohne manuelle Filter oder <a href="https://designare.at/data-peak-dashboard" title="DataPeak">DataPeak</a> werden sie unter „Referral" oder „Direct" versteckt.</p>
                         </div>
                     </details>
 
                     <details name="faq-group">
                         <summary>Was ist Dark AI Traffic?</summary>
                         <div class="faq-content">
-                            <p>Dark AI Traffic sind Besucher, die durch eine KI-Antwort auf deine Website aufmerksam werden, aber nicht als KI-Traffic erkannt werden. Typisch: Ein Nutzer liest eine ChatGPT-Antwort, kopiert die URL und tippt sie direkt im Browser ein. In GA4 erscheint dieser Besuch als „Direct" — ohne Verbindung zur KI-Quelle. Schätzungen zufolge werden <strong>25–35 % des KI-beeinflussten Traffics</strong> nie korrekt attributiert.</p>
+                            <p>Besucher, die durch eine KI-Antwort auf deine Website aufmerksam werden, aber die URL kopieren statt klicken. In GA4 erscheint das als „Direct". <strong>25–35 %</strong> des KI-beeinflussten Traffics werden nie korrekt attributiert.</p>
                         </div>
                     </details>
 
                     <details name="faq-group">
                         <summary>Welche KI-Quellen sollte ich tracken?</summary>
                         <div class="faq-content">
-                            <p>Die wichtigsten: <strong>chatgpt.com</strong> und <strong>chat.openai.com</strong> (ChatGPT), <strong>perplexity.ai</strong> (Perplexity), <strong>gemini.google.com</strong> (Gemini), <strong>claude.ai</strong> (Claude), <strong>copilot.microsoft.com</strong> (Copilot). Dazu kommen kleinere Plattformen wie you.com, poe.com und character.ai. Wichtig: Jede Plattform kann unter mehreren Domains auftauchen — daher ist Source-Normalisierung essentiell.</p>
+                            <p><strong>chatgpt.com</strong> und <strong>chat.openai.com</strong> (ChatGPT), <strong>perplexity.ai</strong>, <strong>gemini.google.com</strong>, <strong>claude.ai</strong>, <strong>copilot.microsoft.com</strong>. Dazu you.com, poe.com und character.ai. Jede Plattform kann unter mehreren Domains auftauchen — Source-Normalisierung ist essentiell.</p>
                         </div>
                     </details>
 
                     <details name="faq-group">
-                        <summary>Wie hilft DataPeak beim Messen von KI-Traffic?</summary>
+                        <summary>Wie hilft DataPeak beim Messen?</summary>
                         <div class="faq-content">
-                            <p><a href="https://designare.at/data-peak-dashboard" title="DataPeak: SEO-Dashboard mit KI-Analyse">DataPeak</a> erkennt KI-Traffic automatisch über die GA4 Data API, normalisiert die Quellen und zeigt Sessions, Nutzer, Landingpages, Interaktionsraten und User-Journeys in einem eigenen Dashboard-Bereich. Inklusive Vorperioden-Vergleich und Intent-Analyse — ohne dass du einen einzigen Filter manuell bauen musst.</p>
+                            <p><a href="https://designare.at/data-peak-dashboard" title="DataPeak">DataPeak</a> erkennt KI-Traffic automatisch über die GA4 Data API, normalisiert die Quellen und zeigt Sessions, Nutzer, Landingpages, Interaktionsraten und User-Journeys in einem eigenen Dashboard-Bereich — inklusive Vorperioden-Vergleich und Intent-Analyse.</p>
                         </div>
                     </details>
                 </div>
             </section>
 
             <!-- ══════════════════════════════════════════ -->
-            <!-- FAZIT                                      -->
+            <!-- FAZIT + KEY POINTS                         -->
             <!-- ══════════════════════════════════════════ -->
             <section aria-labelledby="fazit-heading">
                 <h2 id="fazit-heading">Fazit: <span class="article-white">Wer nicht misst, verliert</span></h2>
 
-                <p>KI-Traffic ist kein Hype-Thema — es ist ein messbarer, wachsender Kanal mit nachweislich höherer Qualität als klassischer Organic-Traffic. Die Frage ist nicht, ob deine Website KI-Traffic bekommt, sondern ob du es weißt. Wer heute anfängt zu messen, versteht morgen, welche Inhalte von KI-Systemen zitiert werden, welche Plattformen den meisten Wert liefern und wie sich der Kanal im Vergleich zur klassischen Suche entwickelt.</p>
+                <p>KI-Traffic ist kein Hype-Thema — es ist ein messbarer, wachsender Kanal mit nachweislich höherer Qualität als klassischer Organic-Traffic. Die Frage ist nicht, ob deine Website KI-Traffic bekommt, sondern ob du es weißt.</p>
 
-                <p>Der <a href="https://designare.at/ki-sichtbarkeit" title="KI-Sichtbarkeits-Check: Wirst du empfohlen?">KI-Sichtbarkeits-Check</a> zeigt dir, ob du überhaupt sichtbar bist. <a href="https://designare.at/data-peak-dashboard" title="DataPeak: SEO-Dashboard mit KI-Analyse">DataPeak</a> macht den Traffic messbar. Und die Guides zu <a href="https://designare.at/geo-seo" title="GEO: So landest du in KI-Antworten">GEO</a>, <a href="https://designare.at/semantisches-markup" title="Semantisches HTML für bessere Rankings">semantischem Markup</a> und <a href="https://designare.at/schema-org-meta-description" title="Schema.org für KI-Sichtbarkeit">strukturierten Daten</a> liefern die technische Anleitung für die Optimierung. Die Werkzeuge sind da. Die Frage ist nur: Fängst du an?</p>
+                <div class="key-points">
+                    <h3>Die wichtigsten Punkte auf einen Blick:</h3>
+                    <ul>
+                        <li><strong>KI-Traffic wächst rasant:</strong> Über 130 % pro Jahr, Tendenz steigend. ChatGPT dominiert mit ~87 % Marktanteil bei KI-Referrals, aber Gemini holt auf.</li>
+                        <li><strong>GA4 versteht es nicht:</strong> Ohne Filter, Normalisierung und dediziertes Tracking bleibt KI-Traffic unsichtbar — versteckt unter „Referral" und „Direct".</li>
+                        <li><strong>Qualität vor Quantität:</strong> KI-Besucher konvertieren bis zu 4× besser und haben höhere Engagement-Raten als klassische Organic-Besucher.</li>
+                        <li><strong>Sichtbarkeit ist Voraussetzung:</strong> Erst mit dem <a href="https://designare.at/ki-sichtbarkeit" title="KI-Sichtbarkeits-Check">KI-Sichtbarkeits-Check</a> prüfen, ob KI-Systeme dich kennen — dann mit <a href="https://designare.at/data-peak-dashboard" title="DataPeak">DataPeak</a> messen.</li>
+                        <li><strong>Messung → Strategie:</strong> Wer weiß, welche Seiten von KI zitiert werden, kann seine <a href="https://designare.at/geo-seo" title="GEO">GEO-Strategie</a> datenbasiert optimieren.</li>
+                    </ul>
+                </div>
+
+                <p>Der <a href="https://designare.at/ki-sichtbarkeit" title="KI-Sichtbarkeits-Check">KI-Sichtbarkeits-Check</a> zeigt dir, ob du sichtbar bist. <a href="https://designare.at/data-peak-dashboard" title="DataPeak">DataPeak</a> macht den Traffic messbar. Und die Guides zu <a href="https://designare.at/geo-seo" title="GEO">GEO</a>, <a href="https://designare.at/semantisches-markup" title="Semantisches Markup">semantischem Markup</a> und <a href="https://designare.at/schema-org-meta-description" title="Schema.org">strukturierten Daten</a> liefern die technische Anleitung. Die Werkzeuge sind da. <strong>Die Frage ist nur: Fängst du an?</strong></p>
             </section>
 
             <!-- ══════════════════════════════════════════ -->
@@ -463,39 +486,6 @@ character.ai</code></pre>
                 </button>
             </section>
 
-            <!-- ══════════════════════════════════════════ -->
-            <!-- RELATED ARTICLES                           -->
-            <!-- ══════════════════════════════════════════ -->
-            <nav class="related-articles" aria-labelledby="related-heading">
-                <h2 id="related-heading">Weiterführende Artikel</h2>
-                <div class="related-grid">
-                    <a href="https://designare.at/data-peak-dashboard" class="related-card" title="DataPeak: SEO-Dashboard mit KI-Analyse">
-                        <i aria-hidden="true" class="fa-solid fa-chart-pie"></i>
-                        <div class="related-card-content">
-                            <span class="related-card-category">Tool</span>
-                            <h3>DataPeak: Dein SEO-Dashboard mit KI-Analyse</h3>
-                            <p>Search Console, Analytics und KI-Traffic in einem Dashboard — statt 5 offene Google-Tabs.</p>
-                        </div>
-                    </a>
-                    <a href="https://designare.at/ki-sichtbarkeit" class="related-card" title="KI-Sichtbarkeits-Check">
-                        <i aria-hidden="true" class="fa-solid fa-eye"></i>
-                        <div class="related-card-content">
-                            <span class="related-card-category">Tool</span>
-                            <h3>KI-Sichtbarkeits-Check: Wirst du empfohlen?</h3>
-                            <p>Kostenloser Dual-Check mit Gemini und ChatGPT. Prüfe, ob KI-Systeme dich kennen.</p>
-                        </div>
-                    </a>
-                    <a href="https://designare.at/geo-seo" class="related-card" title="GEO: So landest du in KI-Antworten">
-                        <i aria-hidden="true" class="fa-solid fa-robot"></i>
-                        <div class="related-card-content">
-                            <span class="related-card-category">GEO & KI-SEO</span>
-                            <h3>GEO: So landest du in KI-Antworten</h3>
-                            <p>Die Strategie hinter KI-Sichtbarkeit — von Content-Struktur bis Schema.org.</p>
-                        </div>
-                    </a>
-                </div>
-            </nav>
-
             <div id="feedback-placeholder"></div>
             <div id="related-placeholder"></div>
         </article>
@@ -504,6 +494,95 @@ character.ai</code></pre>
 
     <div id="footer-placeholder"></div>
     <script src="js/feedback.js"></script>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- KI-TRAFFIC MONITOR – Inline JS                     -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <script>
+    (function(){
+        var body=document.getElementById('km-body');
+        var btns=document.querySelectorAll('.km-toggle-btn');
+        if(!body||!btns.length)return;
+
+        var DATA={
+            ga4:{
+                section:'Dein GA4 \u201eReferral\u201c-Kanal',
+                bars:[
+                    {name:'stackoverflow',pct:28,color:'#6366f1',val:'312'},
+                    {name:'linkedin.com',pct:22,color:'#6366f1',val:'247'},
+                    {name:'github.com',pct:18,color:'#6366f1',val:'198'},
+                    {name:'chatgpt.com',pct:8,color:'#6366f1',val:'87'},
+                    {name:'t.co',pct:6,color:'#6366f1',val:'71'},
+                    {name:'perplexity.ai',pct:3,color:'#6366f1',val:'29'}
+                ],
+                stats:[
+                    {label:'KI-Traffic erkannt',val:'???',cls:'red'},
+                    {label:'KI-Anteil',val:'???',cls:'red'},
+                    {label:'Top KI-Landingpage',val:'\u2014',cls:'red'},
+                    {label:'KI-Conversions',val:'\u2014',cls:'red'}
+                ],
+                verdict:'KI-Quellen im Referral-Rauschen versteckt. Kein eigener Kanal, keine Analyse.'
+            },
+            datapeak:{
+                section:'DataPeak KI-Traffic Analyse',
+                bars:[
+                    {name:'ChatGPT',pct:65,color:'#10a37f',val:'60'},
+                    {name:'Perplexity',pct:25,color:'#6366f1',val:'23'},
+                    {name:'Copilot',pct:10,color:'#00a4ef',val:'9'},
+                    {name:'Gemini',pct:1,color:'#4285f4',val:'1'}
+                ],
+                stats:[
+                    {label:'KI-Sessions',val:'93',cls:'green'},
+                    {label:'KI-Anteil',val:'3.5%',cls:'green'},
+                    {label:'Top Landingpage',val:'/blog/recht',cls:'gold'},
+                    {label:'KI-Conversions',val:'8',cls:'green'}
+                ],
+                verdict:'4 KI-Quellen erkannt, normalisiert und nach Landingpage aufgeschl\u00fcsselt.'
+            }
+        };
+
+        function render(state){
+            var d=DATA[state];
+            var h='<div class="km-section-label">'+d.section+'</div>';
+            d.bars.forEach(function(b){
+                h+='<div class="km-bar-row">';
+                h+='<span class="km-bar-name">'+b.name+'</span>';
+                h+='<div class="km-bar-track"><div class="km-bar-fill" data-pct="'+b.pct+'" style="background:'+b.color+'"></div></div>';
+                h+='<span class="km-bar-val">'+b.val+'</span>';
+                h+='</div>';
+            });
+            h+='<div class="km-stats">';
+            d.stats.forEach(function(s){
+                h+='<div class="km-stat"><span class="km-stat-val '+s.cls+'">'+s.val+'</span><span class="km-stat-label">'+s.label+'</span></div>';
+            });
+            h+='</div>';
+            h+='<div class="km-verdict">'+d.verdict+'</div>';
+            body.innerHTML=h;
+
+            setTimeout(function(){
+                body.querySelectorAll('.km-bar-fill').forEach(function(el){
+                    el.style.width=el.dataset.pct+'%';
+                });
+            },50);
+        }
+
+        var userClicked=false,timer;
+        function set(state){
+            btns.forEach(function(b){b.classList.remove('is-active');});
+            document.querySelector('.km-toggle-btn[data-state="'+state+'"]').classList.add('is-active');
+            render(state);
+        }
+
+        btns.forEach(function(b){b.addEventListener('click',function(){
+            userClicked=true;if(timer)clearInterval(timer);
+            set(b.dataset.state);
+        });});
+
+        set('ga4');
+        var isGa4=true;
+        timer=setInterval(function(){if(userClicked)return;isGa4=!isGa4;set(isGa4?'ga4':'datapeak');},5000);
+    })();
+    </script>
 
 </body>
 </html>
