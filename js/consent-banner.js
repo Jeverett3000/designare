@@ -10,7 +10,7 @@
   // ─────────────────────────────────────────────
 
   const CONFIG = {
-    GA_MEASUREMENT_ID: 'G-XXXXXXXXXX', // ← HIER deine GA4 Measurement ID eintragen
+    GA_MEASUREMENT_ID: 'G-517088979', // ← HIER deine GA4 Measurement ID eintragen
     COOKIE_NAME: 'analytics_consent',
     COOKIE_DAYS: 365,
     PRIVACY_URL: '/datenschutz'
@@ -181,8 +181,17 @@
 
     /** Consent widerrufen (DSGVO Art. 7 Abs. 3 – Recht auf Widerruf) */
     revokeConsent: function () {
+      // FIX: Consent-State sofort auf denied setzen (stoppt laufendes Tracking)
+      if (typeof gtag === 'function') {
+        gtag('consent', 'update', {
+          analytics_storage: 'denied'
+        });
+      }
+
+      // Consent-Cookie löschen
       document.cookie = `${CONFIG.COOKIE_NAME}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-      // GA-Cookies löschen
+
+      // GA-Cookies löschen (_ga, _gid und Varianten)
       document.cookie.split(';').forEach(function (c) {
         const name = c.trim().split('=')[0];
         if (name.startsWith('_ga') || name.startsWith('_gid')) {
@@ -190,6 +199,13 @@
           document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.' + window.location.hostname;
         }
       });
+
+      // Proxy sessionStorage aufräumen
+      try {
+        sessionStorage.removeItem('_ap_cid');
+        sessionStorage.removeItem('_ap_sid');
+      } catch { /* ok */ }
+
       localStorage.removeItem('hasSeenCookieInfoLightbox');
       window.location.reload();
     },
