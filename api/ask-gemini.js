@@ -25,6 +25,18 @@ const roastRedis = Redis.fromEnv();
 const TOPIC_REGEX = /(?:wordpress|seo|geo|aeo|performance|ki|api|website|plugin|theme|speed|hosting|security|schema|css|html|javascript|react|php|python|datapeak|silas|evita|kuchen|rezept|blog|shop|woocommerce|dsgvo|daten|backup|ssl|domain|analytics|tracking|caching|cdn|responsive|mobile|design|ux|ui|server|deployment|git|docker|nginx|apache|core web vitals|pagespeed|lighthouse|sitemap|robots|meta|snippet|featured|backlinks?|keywords?|ranking|indexierung|crawl|search console|email|e-mail|brevo|newsletter|wetter|weather|ai.?overviews?|ki.?suche)/g;
 
 // ===================================================================
+// ROUNDTRIP TOOL RESOLVERS
+// Zentrales "Telefonbuch": Tool-Name → { resolve, emoji }
+// Neues Tool? → Eine Zeile hier + Resolver-Funktion unten. Fertig.
+// ===================================================================
+const ROUNDTRIP_RESOLVERS = {
+  get_weather:   { resolve: resolveWeatherCall,  emoji: '🌤️' },
+  website_roast: { resolve: resolveRoastCall,    emoji: '🔥' },
+  // Nächstes Tool einfach hier eintragen:
+  // book_appointment: { resolve: resolveBookingCall, emoji: '📅' },
+};
+
+// ===================================================================
 // MAIN HANDLER
 // ===================================================================
 export default async function handler(req, res) {
@@ -136,46 +148,28 @@ export default async function handler(req, res) {
 
     console.log(`🤖 ${usedModel} | Text: ${answerText.length}ch | Tools: ${functionCalls.map(f => f.name).join(', ') || 'none'}`);
 
-    // ── Wetter-Tool Roundtrip ──
-    const weatherCall = functionCalls.find(fc => fc.name === 'get_weather');
-    if (weatherCall) {
-      const preservedChipsWeather = functionCalls.find(fc => fc.name === 'suggest_chips');
-      const weatherData = await resolveWeatherCall(weatherCall);
+    // ════════════════════════════════════════════════════════════════
+    // ROUNDTRIP-SCHLEIFE: Dynamischer Tool-Dispatcher
+    // Iteriert über alle Function Calls und löst registrierte
+    // Roundtrip-Tools automatisch auf. Neues Tool? → Nur in
+    // ROUNDTRIP_RESOLVERS eintragen, der Rest passiert hier.
+    // ════════════════════════════════════════════════════════════════
+    const roundtripCalls = functionCalls.filter(fc => fc.name in ROUNDTRIP_RESOLVERS);
 
-      if (weatherData) {
-        console.log(`🌤️ Wetter-Roundtrip: ${weatherData.location} → ${weatherData.temperature}°C`);
-        const followUp = await generateWithFunctionResponse(
-          contents, systemPrompt, response,
-          'get_weather', weatherData, usedModel
-        );
-        response = followUp.response;
-        usedModel = followUp.usedModel;
+    for (const toolCall of roundtripCalls) {
+      const { resolve, emoji } = ROUNDTRIP_RESOLVERS[toolCall.name];
 
-        const parsed = parseGeminiResponse(response);
-        answerText = parsed.answerText;
-        functionCalls = parsed.functionCalls;
-
-        if (preservedChipsWeather && !functionCalls.find(fc => fc.name === 'suggest_chips')) {
-          functionCalls.push(preservedChipsWeather);
-        }
-
-        console.log(`🤖 Wetter-Followup | Text: ${answerText.length}ch | Tools: ${functionCalls.map(f => f.name).join(', ') || 'none'}`);
-      }
-    }
-
-    // ── Website-Roast-Tool Roundtrip ──
-    const roastCall = functionCalls.find(fc => fc.name === 'website_roast');
-    if (roastCall) {
-      // Chips aus dem ersten Call sichern (Gemini gibt sie oft zusammen mit dem Tool-Call)
+      // Chips VOR dem Roundtrip sichern (Gemini gibt sie oft zusammen mit dem Tool-Call)
       const preservedChips = functionCalls.find(fc => fc.name === 'suggest_chips');
 
-      const roastData = await resolveRoastCall(roastCall);
+      const toolData = await resolve(toolCall);
 
-      if (roastData) {
-        console.log(`🔥 Roast-Roundtrip: ${roastData.url} → Note ${roastData.overall?.note || '?'}`);
+      if (toolData) {
+        console.log(`${emoji} Roundtrip [${toolCall.name}]: Daten erhalten → sende an Gemini`);
+
         const followUp = await generateWithFunctionResponse(
           contents, systemPrompt, response,
-          'website_roast', roastData, usedModel
+          toolCall.name, toolData, usedModel
         );
         response = followUp.response;
         usedModel = followUp.usedModel;
@@ -184,12 +178,12 @@ export default async function handler(req, res) {
         answerText = parsed.answerText;
         functionCalls = parsed.functionCalls;
 
-        // Chips wiederherstellen wenn der Followup keine eigenen hat
+        // Chips wiederherstellen wenn Followup keine eigenen hat
         if (preservedChips && !functionCalls.find(fc => fc.name === 'suggest_chips')) {
           functionCalls.push(preservedChips);
         }
 
-        console.log(`🤖 Roast-Followup | Text: ${answerText.length}ch | Tools: ${functionCalls.map(f => f.name).join(', ') || 'none'}`);
+        console.log(`🤖 ${toolCall.name}-Followup | Text: ${answerText.length}ch | Tools: ${functionCalls.map(f => f.name).join(', ') || 'none'}`);
       }
     }
 
