@@ -2,6 +2,7 @@
 // Delegiert an Service-Module in /lib
 // NEU: Intent-Filter vor RAG (spart Kosten + verbessert Qualität)
 // NEU: turnCount aus Redis (nicht mehr Frontend-abhängig)
+// FIX: Resilientes Roundtrip-Handling mit Fallback
 import { trackChatMessage, trackChatSession, trackQuestion, trackFallback, trackTopics, trackEmailSent } from './evita-track.js';
 import { setCorsHeaders, isValidEmail, getClientIp, MAX_MESSAGE_LENGTH } from '../lib/validation.js';
 import { checkRateLimit } from '../lib/rate-limiter.js';
@@ -122,14 +123,13 @@ export default async function handler(req, res) {
       isFirstMessage: isFirstTurn,
       weatherContext,
       newsContext,
-      // NEU: Intent-Hint und turnCount an Prompt-Builder übergeben
       intentHint,
       turnCount
     });
 
     // ── Chat-Contents + Gemini-Call ──
-    // NEU: History trimmen ab Turn 10 – die letzten 10 Turns reichen für Kontext,
-    // ältere Turns verdrängen den System-Prompt (RAG + Instruktionen) aus dem Context-Window
+    // History trimmen: Die letzten MAX_HISTORY_TURNS Turns reichen für Kontext.
+    // Harmonisiert mit buildChatContents MAX_TOTAL_CHARS (20.000 Zeichen ≈ 13 Turns à 1.500).
     const MAX_HISTORY_TURNS = 10;
     const trimmedHistory = (history && history.length > MAX_HISTORY_TURNS * 2)
       ? history.slice(-(MAX_HISTORY_TURNS * 2))  // *2 weil user+assistant = 2 Einträge pro Turn
@@ -150,6 +150,10 @@ export default async function handler(req, res) {
     // Iteriert über alle Function Calls und löst registrierte
     // Roundtrip-Tools automatisch auf. Neues Tool? → Nur in
     // ROUNDTRIP_RESOLVERS eintragen, der Rest passiert hier.
+    //
+    // FIX: Jeder Roundtrip ist in try/catch gewrappt.
+    // Bei Fehler wird der bisherige answerText beibehalten statt
+    // "Pixelfehler im System" zu werfen.
     // ════════════════════════════════════════════════════════════════
     const roundtripCalls = functionCalls.filter(fc => fc.name in ROUNDTRIP_RESOLVERS);
 
@@ -159,28 +163,47 @@ export default async function handler(req, res) {
       // Chips VOR dem Roundtrip sichern (Gemini gibt sie oft zusammen mit dem Tool-Call)
       const preservedChips = functionCalls.find(fc => fc.name === 'suggest_chips');
 
-      const toolData = await resolve(toolCall);
+      // FIX: Pre-Roundtrip-State sichern als Fallback
+      const fallbackText = answerText;
+      const fallbackCalls = [...functionCalls];
 
-      if (toolData) {
-        console.log(`${emoji} Roundtrip [${toolCall.name}]: Daten erhalten → sende an Gemini`);
+      try {
+        const toolData = await resolve(toolCall);
 
-        const followUp = await generateWithFunctionResponse(
-          contents, systemPrompt, response,
-          toolCall.name, toolData, usedModel
-        );
-        response = followUp.response;
-        usedModel = followUp.usedModel;
+        if (toolData) {
+          console.log(`${emoji} Roundtrip [${toolCall.name}]: Daten erhalten → sende an Gemini`);
 
-        const parsed = parseGeminiResponse(response);
-        answerText = parsed.answerText;
-        functionCalls = parsed.functionCalls;
+          const followUp = await generateWithFunctionResponse(
+            contents, systemPrompt, response,
+            toolCall.name, toolData, usedModel
+          );
+          response = followUp.response;
+          usedModel = followUp.usedModel;
 
-        // Chips wiederherstellen wenn Followup keine eigenen hat
-        if (preservedChips && !functionCalls.find(fc => fc.name === 'suggest_chips')) {
-          functionCalls.push(preservedChips);
+          const parsed = parseGeminiResponse(response);
+          answerText = parsed.answerText;
+          functionCalls = parsed.functionCalls;
+
+          // Chips wiederherstellen wenn Followup keine eigenen hat
+          if (preservedChips && !functionCalls.find(fc => fc.name === 'suggest_chips')) {
+            functionCalls.push(preservedChips);
+          }
+
+          console.log(`🤖 ${toolCall.name}-Followup | Text: ${answerText.length}ch | Tools: ${functionCalls.map(f => f.name).join(', ') || 'none'}`);
         }
+      } catch (roundtripErr) {
+        // FIX: Roundtrip-Fehler fängt sich graceful – Nutzer bekommt trotzdem eine Antwort
+        console.error(`❌ Roundtrip [${toolCall.name}] fehlgeschlagen:`, roundtripErr.message);
 
-        console.log(`🤖 ${toolCall.name}-Followup | Text: ${answerText.length}ch | Tools: ${functionCalls.map(f => f.name).join(', ') || 'none'}`);
+        // Fallback: Wenn wir vorher schon Text hatten, behalten wir ihn.
+        // Wenn nicht (reiner Tool-Call ohne Text), generieren wir eine Fehlermeldung.
+        if (fallbackText) {
+          answerText = fallbackText;
+          functionCalls = fallbackCalls;
+        } else {
+          answerText = `Ich wollte gerade ${toolCall.name === 'website_roast' ? 'die Website analysieren' : 'Daten abrufen'}, aber da ist leider ein Fehler aufgetreten. Probiers bitte nochmal!`;
+          functionCalls = fallbackCalls.filter(fc => !(fc.name in ROUNDTRIP_RESOLVERS));
+        }
       }
     }
 
@@ -204,7 +227,6 @@ export default async function handler(req, res) {
         modelUsed: usedModel,
         bookingIntent: !!responsePayload.openBooking,
         bookingCompleted: false,
-        // NEU: Intent-Tracking für Dashboard-Analyse
         intent: intent.intent,
         ragSkipped: intent.skipRag
       });
