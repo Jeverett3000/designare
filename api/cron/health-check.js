@@ -1,5 +1,5 @@
 // api/cron/health-check.js - Automatischer Health-Check für alle Services
-// Läuft alle 15 Minuten via Vercel Cron ODER manuell via Dashboard
+// Läuft stündlich via Vercel Cron (0 * * * *) ODER manuell via Dashboard
 // Prüft: Redis, Vector-DB, Gemini API, Brevo, News-Feed, Website-Erreichbarkeit
 //
 // Redis-Keys:
