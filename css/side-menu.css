@@ -118,8 +118,8 @@ background-color: rgba(10, 10, 10, 0.98);
 
 @media (max-width: 768px) {
     .side-menu-content li a {
-        font-size: 1.5rem;
-        padding: 18px 10px; 
+        font-size: 1.45rem;
+        padding: 18px 9px; 
     }
     
     .side-menu {
