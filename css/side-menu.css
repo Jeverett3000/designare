@@ -127,9 +127,3 @@ background-color: rgba(10, 10, 10, 0.98);
         max-width: 100%;
     }
 }
-
-@media (min-width: 769px) {
-    #menu-topic-grid {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    }
-}
