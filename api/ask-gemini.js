@@ -156,6 +156,7 @@ export default async function handler(req, res) {
     // "Pixelfehler im System" zu werfen.
     // ════════════════════════════════════════════════════════════════
     const roundtripCalls = functionCalls.filter(fc => fc.name in ROUNDTRIP_RESOLVERS);
+    let roastCompleted = false;
 
     for (const toolCall of roundtripCalls) {
       const { resolve, emoji } = ROUNDTRIP_RESOLVERS[toolCall.name];
@@ -189,34 +190,9 @@ export default async function handler(req, res) {
             functionCalls.push(preservedChips);
           }
 
-          // ── Post-Roundtrip: Chips garantieren ──
-          // Nach website_roast IMMER den KI-Sichtbarkeits-Check als Chip injizieren.
-          // Gemini macht das unzuverlässig weil availableLinks oft leer ist (RAG skip).
-          if (toolCall.name === 'website_roast') {
-            const KI_CHECK_CHIP = { label: 'KI-Sichtbarkeits-Check', url: '/ki-sichtbarkeit', type: 'link' };
-            const existingChips = functionCalls.find(fc => fc.name === 'suggest_chips');
-
-            if (existingChips) {
-              // Chip-Liste vorhanden → /ki-sichtbarkeit ergänzen wenn noch nicht drin
-              const chips = existingChips.args?.chips || existingChips.args?.suggestions || [];
-              const alreadyHasKiChip = chips.some(c =>
-                (c.url || '').includes('ki-sichtbarkeit')
-              );
-              if (!alreadyHasKiChip) {
-                chips.push(KI_CHECK_CHIP);
-                console.log('🔗 KI-Sichtbarkeits-Chip injiziert (zu bestehenden Chips)');
-              }
-            } else {
-              // Keine Chips vorhanden → neuen suggest_chips Call mit KI-Check erstellen
-              functionCalls.push({
-                name: 'suggest_chips',
-                args: { chips: [KI_CHECK_CHIP] }
-              });
-              console.log('🔗 KI-Sichtbarkeits-Chip injiziert (neuer suggest_chips Call)');
-            }
-          }
-
           console.log(`🤖 ${toolCall.name}-Followup | Text: ${answerText.length}ch | Tools: ${functionCalls.map(f => f.name).join(', ') || 'none'}`);
+
+          if (toolCall.name === 'website_roast') roastCompleted = true;
         }
       } catch (roundtripErr) {
         // FIX: Roundtrip-Fehler fängt sich graceful – Nutzer bekommt trotzdem eine Antwort
@@ -238,6 +214,26 @@ export default async function handler(req, res) {
     const responsePayload = dispatchFunctionCalls(functionCalls, answerText, {
       currentPage, history, userMessage, availableLinks
     });
+
+    // ── Post-Dispatch: KI-Sichtbarkeits-Chip nach Roast injizieren ──
+    // Wird NACH dispatchFunctionCalls gesetzt, damit der allowedUrls-Filter
+    // in handleSuggestChips den Chip nicht als "halluziniert" rauswirft.
+    if (roastCompleted) {
+      const KI_CHECK_CHIP = { type: 'link', text: 'KI-Sichtbarkeits-Check', url: '/ki-sichtbarkeit' };
+
+      if (!responsePayload.chips) {
+        responsePayload.chips = [];
+      }
+
+      const alreadyHas = responsePayload.chips.some(c =>
+        (c.url || '').includes('ki-sichtbarkeit')
+      );
+
+      if (!alreadyHas) {
+        responsePayload.chips.push(KI_CHECK_CHIP);
+        console.log('🔗 KI-Sichtbarkeits-Chip injiziert (post-dispatch)');
+      }
+    }
 
     // ── Post-Processing + Memory speichern ──
     if (sessionId) {
