@@ -29,6 +29,7 @@
   "scripts": {
     "generate-articles-db": "node js/generate-articles-db.js",
     "generate-knowledge": "node js/generate-knowledge.js",
+    "inject-faq": "node js/inject-faq.js",
     "generate-sitemap": "node generate-sitemap.js",
     "inject:header": "node js/inject-header.js",
     "inject:footer": "node js/inject-footer.js",
