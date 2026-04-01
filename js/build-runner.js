@@ -20,6 +20,7 @@ const steps = [
 
   // 2. Ratings (vor dem Kopieren, damit public/ die aktualisierten Dateien bekommt)
   { name: 'Ratings injizieren',       cmd: 'node js/inject-ratings.js' },
+  { name: 'FAQ-Sync injizieren',      cmd: 'node js/inject-faq.js' },
 
   // 3. Assets nach public/ kopieren
   { name: 'Assets kopieren',          fn: copyAssets },
