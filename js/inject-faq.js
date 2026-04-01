@@ -5,7 +5,7 @@
  * und generiert daraus automatisch den JSON-LD FAQPage-Block.
  *
  * HTML ist die Single Source of Truth.
- * JSON-LD wird bei jedem Build neu geschrieben.
+ * Nur der JSON-LD-Block wird überschrieben – der Rest bleibt unangetastet.
  *
  * Usage:  node js/inject-faq.js
  */
@@ -17,7 +17,6 @@ import { join } from 'path';
 const ROOT_DIR = process.cwd();
 const BASE_URL = 'https://designare.at';
 
-// Alle HTML-Dateien im Root
 const htmlFiles = readdirSync(ROOT_DIR).filter(f => f.endsWith('.html'));
 
 let updated = 0;
@@ -26,11 +25,12 @@ let skipped = 0;
 for (const file of htmlFiles) {
   const filePath = join(ROOT_DIR, file);
   const html = readFileSync(filePath, 'utf-8');
+
+  // ── 1. Cheerio nur zum LESEN der FAQ-Blöcke ─────────
+
   const $ = load(html, { decodeEntities: false });
-
-  // ── 1. FAQ-Blöcke aus dem sichtbaren HTML lesen ──────
-
   const details = $('details[name="faq-group"], details[name="expert-faq"]');
+
   if (details.length === 0) {
     skipped++;
     continue;
@@ -41,11 +41,11 @@ for (const file of htmlFiles) {
     const question = $(el).find('summary').first().text().trim();
     let answerHtml = $(el).find('.faq-content').first().html() || '';
 
-    // JSON-LD-Version ableiten:
-    // 1. Relative Links → absolute URLs
+    // JSON-LD-Text ableiten:
+    // 1. Links relativ → absolut
     answerHtml = answerHtml.replace(
       /<a\s[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gi,
-      (match, href, text) => {
+      (_, href, text) => {
         if (href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto:')) {
           return `<a href="${href}">${text}</a>`;
         }
@@ -54,13 +54,17 @@ for (const file of htmlFiles) {
       }
     );
 
-    // 2. Alle HTML-Tags außer <a> entfernen
+    // 2. Alle Tags außer <a> entfernen
     const answerText = answerHtml
       .replace(/<(?!\/?a[\s>])\/?[^>]+>/gi, '')
       .replace(/\s+/g, ' ')
       .replace(/&amp;/g, '&')
       .replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>')
+      .replace(/&rarr;/g, '→')
+      .replace(/&ndash;/g, '–')
+      .replace(/&mdash;/g, '—')
+      .replace(/&nbsp;/g, ' ')
       .trim();
 
     if (question && answerText) {
@@ -76,6 +80,7 @@ for (const file of htmlFiles) {
   // ── 2. JSON-LD FAQPage-Block bauen ───────────────────
 
   const slug = file.replace(/\.html$/, '');
+
   const faqPageNode = {
     '@type': 'FAQPage',
     '@id': `${BASE_URL}/${slug === 'index' ? '' : slug}#faq`,
@@ -89,14 +94,19 @@ for (const file of htmlFiles) {
     }))
   };
 
-  // ── 3. JSON-LD im HTML ersetzen ──────────────────────
+  // ── 3. JSON-LD chirurgisch ersetzen (kein Cheerio-Write) ──
 
+  let output = html;
   let replaced = false;
 
-  $('script[type="application/ld+json"]').each((_, el) => {
-    if (replaced) return;
+  // Alle <script type="application/ld+json"> Blöcke finden
+  const ldJsonRegex = /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi;
+  
+  output = html.replace(ldJsonRegex, (fullMatch, jsonContent) => {
+    if (replaced) return fullMatch; // Nur den ersten passenden Block ersetzen
+
     try {
-      const data = JSON.parse($(el).html());
+      const data = JSON.parse(jsonContent);
 
       // Pattern A: @graph-Array
       if (data['@graph']) {
@@ -106,27 +116,28 @@ for (const file of htmlFiles) {
         } else {
           data['@graph'].push(faqPageNode);
         }
-        $(el).html('\n' + JSON.stringify(data, null, 2) + '\n');
         replaced = true;
-        return;
+        return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n</script>`;
       }
 
-      // Pattern B: Standalone FAQPage-Block
+      // Pattern B: Standalone FAQPage
       if (data['@type'] === 'FAQPage') {
         const updated = { '@context': 'https://schema.org', ...faqPageNode };
-        $(el).html('\n' + JSON.stringify(updated, null, 2) + '\n');
         replaced = true;
+        return `<script type="application/ld+json">\n${JSON.stringify(updated, null, 2)}\n</script>`;
       }
-    } catch { /* skip malformed JSON-LD */ }
+    } catch { /* skip malformed */ }
+
+    return fullMatch;
   });
 
   if (!replaced) {
-    console.warn(`⚠  ${file}: Kein JSON-LD-Block gefunden → übersprungen`);
+    console.warn(`⚠  ${file}: Kein JSON-LD FAQPage-Block gefunden`);
     skipped++;
     continue;
   }
 
-  writeFileSync(filePath, $.html(), 'utf-8');
+  writeFileSync(filePath, output, 'utf-8');
   console.log(`✓ ${file} (${faqs.length} FAQs)`);
   updated++;
 }
