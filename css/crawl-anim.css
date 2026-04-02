@@ -3,6 +3,22 @@
    Googlebot Crawling 2026 – Interactive Widgets
    ══════════════════════════════════════════════════ */
 
+/* ── Crawl Limits Table – Mobile Override ── */
+/* Removes the default "Falsch:/Richtig:" prefixes from blog-style.css
+   because this is an info table, not a wrong/right comparison. */
+.crawl-limits-table .comparison-table td:first-child {
+    background-color: rgba(196,163,90,.06);
+    border-bottom: none;
+}
+.crawl-limits-table .comparison-table td:first-child::before,
+.crawl-limits-table .comparison-table td:last-child::before {
+    content: none;
+}
+.crawl-limits-table .comparison-table td:last-child {
+    padding-top: .5rem;
+}
+
+
 /* ── Crawl Byte Meter ── */
 .cb-meter{max-width:400px;width:100%;font-family:'Poppins',sans-serif;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);border-radius:6px;overflow:hidden;font-size:.85rem}
 .cb-header{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;border-bottom:1px solid rgba(255,255,255,.06)}
