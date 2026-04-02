@@ -50,6 +50,7 @@ const articleFiles = [
     'css/archiv-anim.css',
     'css/author-box.css',
     'css/ai-visibility.css',
+    'css/crawl-anim.css',
     'css/ki-traffic-anim.css'
 ];
 
