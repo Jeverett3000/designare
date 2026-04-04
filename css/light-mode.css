@@ -5,22 +5,11 @@
    booking.css etc. nativ mit CSS-Variablen arbeiten).
    ============================================================ */
 
-/* Erhöht die Grundschriftstärke für Fließtexte im Light Mode */
-body.light-mode,
-.light-mode p,
-.light-mode span,
-.light-mode a,
-.light-mode li {
-    font-weight: 400 !important; /* Passe diesen Wert an (400 = Normal, 500 = Medium) */
+body.light-mode {
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
 }
 
-/* Optional: Auch die Überschriften etwas kräftiger machen */
-.light-mode h1,
-.light-mode h2,
-.light-mode h3,
-.light-mode h4 {
-    font-weight: 600 !important; /* Z.B. 600 (Semi-Bold) oder 700 (Bold) */
-}
 
 /* ===================
    1. MENU-INTERACTIVE.CSS 
