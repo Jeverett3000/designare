@@ -11,7 +11,7 @@ body.light-mode,
 .light-mode span,
 .light-mode a,
 .light-mode li {
-    font-weight: 400; /* Passe diesen Wert an (400 = Normal, 500 = Medium) */
+    font-weight: 400 !important; /* Passe diesen Wert an (400 = Normal, 500 = Medium) */
 }
 
 /* Optional: Auch die Überschriften etwas kräftiger machen */
@@ -19,7 +19,7 @@ body.light-mode,
 .light-mode h2,
 .light-mode h3,
 .light-mode h4 {
-    font-weight: 600; /* Z.B. 600 (Semi-Bold) oder 700 (Bold) */
+    font-weight: 600 !important; /* Z.B. 600 (Semi-Bold) oder 700 (Bold) */
 }
 
 /* ===================
