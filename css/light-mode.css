@@ -99,7 +99,7 @@ body.light-mode .summary-box { background-color: var(--accent-surface); border-l
 body.light-mode .info-box, body.light-mode .tech-box { background-color: var(--surface-light); border-color: var(--border-color); }
 body.light-mode .expert-tip { background-color: var(--accent-surface); border-color: var(--accent-color); }
 body.light-mode .faq-accordion details { background-color: var(--surface-light); border-color: var(--border-color); }
-body.light-mode summary { font-weight: 500; }
+body.light-mode .summary {font-weight: 400; -webkit-text-stroke: 0.3px; }
 body.light-mode .key-points { background: var(--accent-surface); border-color: var(--accent-color); }
 body.light-mode .cta-section { background: var(--accent-surface); border-color: var(--accent-color); }
 body.light-mode .related-card { background: var(--surface-light); border-color: var(--border-color); }
