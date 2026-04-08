@@ -48,14 +48,27 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { domain, industry } = req.body;
+    const { domain, industry, brandName } = req.body;
     
-    const domainValidation = validateAndCleanDomain(domain);
-    if (!domainValidation.valid) {
-      return res.status(400).json({ success: false, message: domainValidation.error });
+    const cleanBrand = brandName?.trim() || null;
+    
+    // Domain ODER Firmenname muss angegeben sein
+    let cleanDomain = null;
+    if (domain?.trim()) {
+      const domainValidation = validateAndCleanDomain(domain);
+      if (!domainValidation.valid) {
+        return res.status(400).json({ success: false, message: domainValidation.error });
+      }
+      cleanDomain = domainValidation.domain;
+    }
+    
+    if (!cleanDomain && !cleanBrand) {
+      return res.status(400).json({ success: false, message: 'Bitte gib eine Domain oder einen Firmennamen ein.' });
     }
 
-    const cleanDomain = domainValidation.domain;
+    // searchLabel: was in Prompts & UI als Hauptbegriff verwendet wird
+    const searchLabel = cleanDomain || cleanBrand;
+    const hasDomain = !!cleanDomain;
     const cleanIndustry = sanitizeIndustry(industry);
     
     // =================================================================
@@ -63,11 +76,12 @@ export default async function handler(req, res) {
     // Cache-Key enthält CACHE_VERSION → bei Code-Änderung Version hochzählen
     // → alte Einträge werden automatisch ignoriert (und nach 24h von Redis gelöscht)
     // =================================================================
-    const cacheKey = `visibility_${CACHE_VERSION}:${cleanDomain}`;
+    const brandSuffix = cleanBrand ? `:${cleanBrand.toLowerCase().replace(/\s+/g, '-')}` : '';
+    const cacheKey = `visibility_${CACHE_VERSION}:${cleanDomain || 'brand'}${brandSuffix}`;
     try {
       const cachedResult = await redis.get(cacheKey);
       if (cachedResult) {
-        console.log(`⚡ CACHE HIT (${CACHE_VERSION}): Lade Ergebnisse für ${cleanDomain} aus Redis.`);
+        console.log(`⚡ CACHE HIT (${CACHE_VERSION}): Lade Ergebnisse für ${searchLabel} aus Redis.`);
         await incrementRateLimit(clientIP, 'visibility'); 
         cachedResult.meta.remainingChecks = (await checkRateLimit(clientIP, 'visibility', DAILY_LIMIT)).remaining;
         cachedResult.cached = true;
@@ -77,7 +91,7 @@ export default async function handler(req, res) {
       console.warn(`⚠️ Cache Error: Konnte Redis nicht lesen (${e.message})`);
     }
 
-    console.log(`🔍 AI Visibility Check: ${cleanDomain} (Branche: ${cleanIndustry || 'auto'})`);
+    console.log(`🔍 AI Visibility Check: ${searchLabel} (Branche: ${cleanIndustry || 'auto'})`);
     await incrementRateLimit(clientIP, 'visibility');
 
     // Gemini MIT Google Search (für die eigentlichen Tests)
@@ -106,6 +120,7 @@ export default async function handler(req, res) {
       crawlError: null
     };
 
+    if (hasDomain) {
     try {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 10000);
@@ -223,6 +238,9 @@ export default async function handler(req, res) {
     } catch (error) {
       domainAnalysis.crawlError = error.message;
     }
+    } else {
+      domainAnalysis.crawlError = 'Kein Domain angegeben – nur Namenssuche';
+    }
 
     // =================================================================
     // PHASE 2: Gemini Tests (Sequentiell für Branchenerkennung)
@@ -230,7 +248,10 @@ export default async function handler(req, res) {
     
     const testResults = [];
     let detectedIndustry = cleanIndustry;
-    let companyName = null;
+    let companyName = cleanBrand;
+    if (companyName) {
+      console.log(`   → Firmenname vom User: "${companyName}"`);
+    }
     
     const genericIndustries = [
       'online shop', 'onlineshop', 'webshop', 'shop', 'e-commerce', 'ecommerce',
@@ -244,13 +265,14 @@ export default async function handler(req, res) {
     
     let knowledgeResponse = '';
     try {
-      const knowledgePrompt = `Suche nach **${cleanDomain}** und beschreibe kurz:
-- Was bietet dieses Unternehmen an? (Produkte/Dienstleistungen)
-- In welcher Branche ist es tätig?
+      const brandHint = (companyName && hasDomain) ? ` (auch bekannt als "${companyName}")` : '';
+      const knowledgePrompt = `Suche nach **${searchLabel}**${brandHint} und beschreibe kurz:
+- Was bietet dieses${hasDomain ? 's Unternehmen' : ' Person/Unternehmen'} an? (Produkte/Dienstleistungen)
+- In welcher Branche ist ${hasDomain ? 'es' : 'sie/es'} tätig?
 - Wo ist der Standort?
 
 Antworte in 3-5 Sätzen. Schreibe Firmennamen **fett**. 
-Falls nichts gefunden: "Zu **${cleanDomain}** wurden keine Informationen gefunden."
+Falls nichts gefunden: "Zu **${searchLabel}** wurden keine Informationen gefunden."
 
 WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
 
@@ -263,19 +285,32 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
       const formattedKnowledge = formatResponseText(knowledgeResponse);
       
       const plainKnowledge = stripHTML(formattedKnowledge);
-      let mentioned = isDomainMentioned(plainKnowledge, cleanDomain, 'knowledge');
+      let mentioned = false;
       
-      if (!mentioned) {
-        mentioned = isSubstantialBusinessResponse(plainKnowledge, cleanDomain, 'knowledge');
-        if (mentioned) console.log(`   → Content-Fallback: Substanzielle Antwort erkannt trotz fehlendem Domain-Match`);
+      if (hasDomain) {
+        mentioned = isDomainMentioned(plainKnowledge, cleanDomain, 'knowledge');
+        if (!mentioned) {
+          mentioned = isSubstantialBusinessResponse(plainKnowledge, cleanDomain, 'knowledge');
+          if (mentioned) console.log(`   → Content-Fallback: Substanzielle Antwort erkannt trotz fehlendem Domain-Match`);
+        }
+      }
+      
+      // Firmenname-Match (für Brand-Only UND als Domain-Fallback)
+      if (!mentioned && companyName) {
+        if (plainKnowledge.toLowerCase().includes(companyName.toLowerCase())) {
+          mentioned = true;
+          console.log(`   → Firmenname-Match (Knowledge): "${companyName}" gefunden`);
+        }
       }
       
       const sentiment = await analyzeSentiment(formattedKnowledge, 'knowledge', mentioned);
       
-      // Firmennamen aus Roh-Antwort extrahieren
-      companyName = extractCompanyName(knowledgeResponse, cleanDomain);
-      if (companyName) {
-        console.log(`   → Firmenname extrahiert: "${companyName}"`);
+      // Firmennamen aus Roh-Antwort extrahieren (nur wenn nicht vom User vorgegeben)
+      if (!companyName && hasDomain) {
+        companyName = extractCompanyName(knowledgeResponse, cleanDomain);
+        if (companyName) {
+          console.log(`   → Firmenname extrahiert: "${companyName}"`);
+        }
       }
       
       testResults.push({
@@ -293,7 +328,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
       
       // NEU: modelLight statt modelWithSearch für Branchenerkennung
       if ((!cleanIndustry || isGenericIndustry) && mentioned) {
-        const autoDetected = await detectIndustryFromResponse(modelLight, knowledgeResponse, cleanDomain);
+        const autoDetected = await detectIndustryFromResponse(modelLight, knowledgeResponse, cleanDomain || searchLabel);
         if (autoDetected) {
           detectedIndustry = autoDetected;
           console.log(`   → Branche erkannt: ${detectedIndustry} (${isGenericIndustry ? 'generische Eingabe überschrieben' : 'auto-detected'})`);
@@ -318,10 +353,10 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
     // ==================== TEST 2: BEWERTUNGEN ====================
     console.log(`🧪 Test 2: Online-Reputation...`);
     
-    const companyHint = companyName ? `\n\nHINWEIS: Das Unternehmen ist auch bekannt als "${companyName}". Suche auch unter diesem Namen nach Bewertungen.` : '';
+    const companyHint = (companyName && hasDomain) ? `\n\nHINWEIS: Das Unternehmen ist auch bekannt als "${companyName}". Suche auch unter diesem Namen nach Bewertungen.` : '';
     
     try {
-      const reviewsPrompt = `Suche nach Bewertungen und Rezensionen zu **${cleanDomain}**.${companyHint}
+      const reviewsPrompt = `Suche nach Bewertungen und Rezensionen zu **${searchLabel}**.${companyHint}
 
 Prüfe: Google Reviews, Trustpilot, ProvenExpert, Kununu und ähnliche Plattformen.
 
@@ -330,7 +365,7 @@ Fasse zusammen:
 - Was sagen Kunden?
 - Wie viele Bewertungen gibt es?
 
-Falls keine Bewertungen gefunden: "Zu **${cleanDomain}** wurden keine Online-Bewertungen gefunden."
+Falls keine Bewertungen gefunden: "Zu **${searchLabel}** wurden keine Online-Bewertungen gefunden."
 
 WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung wie "Okay" oder "Ich werde".`;
 
@@ -341,11 +376,14 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung wie "Okay" oder "Ich we
       
       let text = formatResponseText(result.response.text());
       
-      let mentioned = isDomainMentioned(stripHTML(text), cleanDomain, 'reviews');
+      let mentioned = false;
       
-      if (!mentioned) {
-        mentioned = isSubstantialBusinessResponse(stripHTML(text), cleanDomain, 'reviews');
-        if (mentioned) console.log(`   → Content-Fallback (Reviews): Substanzielle Antwort erkannt`);
+      if (hasDomain) {
+        mentioned = isDomainMentioned(stripHTML(text), cleanDomain, 'reviews');
+        if (!mentioned) {
+          mentioned = isSubstantialBusinessResponse(stripHTML(text), cleanDomain, 'reviews');
+          if (mentioned) console.log(`   → Content-Fallback (Reviews): Substanzielle Antwort erkannt`);
+        }
       }
       
       // Firmenname-Fallback
@@ -390,10 +428,11 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung wie "Okay" oder "Ich we
     // ==================== TEST 3: EXTERNE ERWÄHNUNGEN ====================
     console.log(`🧪 Test 3: Externe Erwähnungen...`);
     
-    const mentionsCompanyHint = companyName ? `\n\nHINWEIS: Das Unternehmen ist auch bekannt als "${companyName}". Suche auch unter diesem Namen.` : '';
+    const mentionsCompanyHint = (companyName && hasDomain) ? `\n\nHINWEIS: Das Unternehmen ist auch bekannt als "${companyName}". Suche auch unter diesem Namen.` : '';
     
     try {
-      const mentionsPrompt = `Suche nach EXTERNEN Erwähnungen von **${cleanDomain}** auf ANDEREN Websites.${mentionsCompanyHint}
+      const mentionsPrompt = hasDomain 
+        ? `Suche nach EXTERNEN Erwähnungen von **${cleanDomain}** auf ANDEREN Websites.${mentionsCompanyHint}
 
 WICHTIG: 
 - NUR Erwähnungen auf FREMDEN Domains zählen!
@@ -410,6 +449,19 @@ Liste nur die gefundenen EXTERNEN Erwähnungen auf. Schreibe Quellennamen **fett
 
 Falls nichts auf fremden Websites gefunden: "Zu **${cleanDomain}** wurden keine externen Erwähnungen auf anderen Websites gefunden."
 
+WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`
+        : `Suche nach Erwähnungen von **${searchLabel}** im Internet.
+
+Prüfe:
+- Branchenverzeichnisse (Herold, WKO, Gelbe Seiten, etc.)
+- Artikel und Blogs
+- Social Media Profile (LinkedIn, XING, Facebook, etc.)
+- Bewertungsportale und Verzeichnisse
+
+Liste die gefundenen Erwähnungen auf. Schreibe Quellennamen **fett**.
+
+Falls nichts gefunden: "Zu **${searchLabel}** wurden keine Erwähnungen gefunden."
+
 WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
 
       const result = await modelWithSearch.generateContent({
@@ -419,11 +471,14 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
       
       let text = formatResponseText(result.response.text());
       
-      let mentioned = isDomainMentioned(stripHTML(text), cleanDomain, 'mentions');
+      let mentioned = false;
       
-      if (!mentioned) {
-        mentioned = isSubstantialBusinessResponse(stripHTML(text), cleanDomain, 'mentions');
-        if (mentioned) console.log(`   → Content-Fallback (Mentions): Substanzielle Antwort erkannt`);
+      if (hasDomain) {
+        mentioned = isDomainMentioned(stripHTML(text), cleanDomain, 'mentions');
+        if (!mentioned) {
+          mentioned = isSubstantialBusinessResponse(stripHTML(text), cleanDomain, 'mentions');
+          if (mentioned) console.log(`   → Content-Fallback (Mentions): Substanzielle Antwort erkannt`);
+        }
       }
       
       if (!mentioned && companyName) {
@@ -436,12 +491,12 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
       
       const sentiment = await analyzeSentiment(text, 'mentions', mentioned);
       
-      const domainBase = cleanDomain.replace(/\.[^.]+$/, '');
+      const domainBase = hasDomain ? cleanDomain.replace(/\.[^.]+$/, '') : '';
       const domainRegex = /(?:https?:\/\/)?(?:www\.)?([a-zA-Z0-9][-a-zA-Z0-9]*\.[a-zA-Z]{2,}(?:\.[a-zA-Z]{2,})?)/gi;
       const matches = text.match(domainRegex) || [];
       const mentionedDomains = [...new Set(matches)]
         .map(d => d.replace(/^https?:\/\//, '').replace(/^www\./, '').toLowerCase())
-        .filter(c => !c.includes(domainBase) && !c.includes('google') && !c.includes('schema.org'))
+        .filter(c => (!domainBase || !c.includes(domainBase)) && !c.includes('google') && !c.includes('schema.org'))
         .slice(0, 8);
       
       testResults.push({
@@ -479,19 +534,29 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
     if (hasChatGPT) {
       console.log(`🤖 ChatGPT Cross-Check startet...`);
       
-      const chatGptCompanyHint = companyName ? ` (auch bekannt als "${companyName}")` : '';
+      const chatGptCompanyHint = (companyName && hasDomain) ? ` (auch bekannt als "${companyName}")` : '';
       
       const chatGptTests = [
         {
           id: 'chatgpt_knowledge',
           description: 'Bekanntheit (ChatGPT)',
-          prompt: `Was weißt du über die Website ${cleanDomain}${chatGptCompanyHint}? Beschreibe kurz:
+          prompt: hasDomain 
+            ? `Was weißt du über die Website ${cleanDomain}${chatGptCompanyHint}? Beschreibe kurz:
 - Was bietet dieses Unternehmen an?
 - In welcher Branche ist es tätig?
 - Wo ist der Standort?
 
 Antworte in 3-5 Sätzen auf Deutsch. Schreibe Firmennamen **fett**.
 Falls du nichts weißt: "Zu **${cleanDomain}** habe ich keine Informationen."
+
+WICHTIG: Beginne DIREKT mit dem Inhalt.`
+            : `Was weißt du über **${searchLabel}**? Beschreibe kurz:
+- Was bietet diese Person / dieses Unternehmen an?
+- In welcher Branche ist sie/es tätig?
+- Wo ist der Standort?
+
+Antworte in 3-5 Sätzen auf Deutsch. Schreibe Namen **fett**.
+Falls du nichts weißt: "Zu **${searchLabel}** habe ich keine Informationen."
 
 WICHTIG: Beginne DIREKT mit dem Inhalt.`
         }
@@ -504,11 +569,14 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
           const rawText = await chatGPTQuery(test.prompt);
           const text = formatResponseText(rawText);
           
-          let mentioned = isDomainMentioned(stripHTML(text), cleanDomain, 'knowledge');
+          let mentioned = false;
           
-          if (!mentioned) {
-            mentioned = isSubstantialBusinessResponse(stripHTML(text), cleanDomain, 'knowledge');
-            if (mentioned) console.log(`   → Content-Fallback (ChatGPT): Substanzielle Antwort erkannt`);
+          if (hasDomain) {
+            mentioned = isDomainMentioned(stripHTML(text), cleanDomain, 'knowledge');
+            if (!mentioned) {
+              mentioned = isSubstantialBusinessResponse(stripHTML(text), cleanDomain, 'knowledge');
+              if (mentioned) console.log(`   → Content-Fallback (ChatGPT): Substanzielle Antwort erkannt`);
+            }
           }
           
           if (!mentioned && companyName) {
@@ -520,12 +588,12 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
           
           const sentiment = await analyzeSentiment(text, 'knowledge', mentioned);
           
-          const domainBase = cleanDomain.replace(/\.[^.]+$/, '');
+          const domainBase = hasDomain ? cleanDomain.replace(/\.[^.]+$/, '') : '';
           const domainRegex = /(?:https?:\/\/)?(?:www\.)?([a-zA-Z0-9][-a-zA-Z0-9]*\.[a-zA-Z]{2,}(?:\.[a-zA-Z]{2,})?)/gi;
           const matches = text.match(domainRegex) || [];
           const competitors = [...new Set(matches)]
             .map(d => d.replace(/^https?:\/\//, '').replace(/^www\./, '').toLowerCase())
-            .filter(c => !c.includes(domainBase) && !c.includes('google') && !c.includes('openai') && !c.includes('schema.org'))
+            .filter(c => (!domainBase || !c.includes(domainBase)) && !c.includes('google') && !c.includes('openai') && !c.includes('schema.org'))
             .slice(0, 8);
           
           console.log(`   → ${mentioned ? '✅ Erwähnt' : '❌ Nicht erwähnt'} | Sentiment: ${sentiment}`);
@@ -611,20 +679,24 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
       }
     }
     
-    // Technische Authority
+    // Technische Authority (nur mit Domain)
     let techScore = 0;
-    if (domainAnalysis.hasSchema) techScore += 10;
-    if (domainAnalysis.schemaTypes.length >= 3) techScore += 6;
-    if (domainAnalysis.hasAboutPage) techScore += 5;
-    if (domainAnalysis.hasContactPage) techScore += 5;
-    if (domainAnalysis.hasAuthorInfo) techScore += 5;
+    if (hasDomain) {
+    if (domainAnalysis.hasSchema) techScore += 5;
+    if (domainAnalysis.schemaTypes.length >= 3) techScore += 3;
+    if (domainAnalysis.hasAboutPage) techScore += 3;
+    if (domainAnalysis.hasContactPage) techScore += 2;
+    if (domainAnalysis.hasAuthorInfo) techScore += 2;
+    }
     techScore = Math.min(techScore, weights.tech);
     score += techScore;
     scoreBreakdown.push({
       category: 'Technische Authority',
       points: techScore,
       maxPoints: weights.tech,
-      detail: `Schema: ${domainAnalysis.hasSchema ? '✓' : '✗'}, E-E-A-T: ${[domainAnalysis.hasAboutPage, domainAnalysis.hasContactPage, domainAnalysis.hasAuthorInfo].filter(Boolean).length}/3`
+      detail: hasDomain 
+        ? `Schema: ${domainAnalysis.hasSchema ? '✓' : '✗'}, E-E-A-T: ${[domainAnalysis.hasAboutPage, domainAnalysis.hasContactPage, domainAnalysis.hasAuthorInfo].filter(Boolean).length}/3`
+        : 'Keine Domain angegeben – technische Analyse übersprungen'
     });
     
     // Online-Reputation (nur Tests mit echtem Sentiment als Teiler)
@@ -668,12 +740,14 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
       recommendations.push({ 
         priority: 'hoch', 
         title: 'Online-Präsenz aufbauen', 
-        description: 'Deine Domain wird kaum gefunden. Fokussiere auf Google Business Profile und Branchenverzeichnisse.', 
+        description: hasDomain 
+          ? 'Deine Domain wird kaum gefunden. Fokussiere auf Google Business Profile und Branchenverzeichnisse.'
+          : 'Du wirst in KI-Antworten kaum gefunden. Fokussiere auf Google Business Profile, Branchenverzeichnisse und eine eigene Website.', 
         link: '/geo-seo' 
       });
     }
     
-    if (!domainAnalysis.hasSchema) {
+    if (hasDomain && !domainAnalysis.hasSchema) {
       recommendations.push({ 
         priority: 'hoch', 
         title: 'Schema.org Markup hinzufügen', 
@@ -700,6 +774,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
       });
     }
     
+    if (hasDomain) {
     const missingEEAT = [];
     if (!domainAnalysis.hasAboutPage) missingEEAT.push('"Über uns" Seite');
     if (!domainAnalysis.hasContactPage) missingEEAT.push('Kontakt/Impressum Seite');
@@ -711,6 +786,14 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
         title: 'E-E-A-T Signale stärken', 
         description: `Fehlend: ${missingEEAT.join(', ')}. Diese Informationen helfen KI-Systemen, dein Unternehmen als vertrauenswürdig einzustufen.`, 
         link: null 
+      });
+    }
+    } else {
+      recommendations.push({
+        priority: 'hoch',
+        title: 'Eigene Website erstellen',
+        description: 'Eine professionelle Website mit Schema.org Markup, Über-uns-Seite und Impressum stärkt deine KI-Sichtbarkeit enorm.',
+        link: null
       });
     }
     
@@ -738,7 +821,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
     const allCompetitors = [...new Set(testResults.flatMap(t => t.competitors))].slice(0, 12);
 
     await trackVisibilityCheck({
-      domain: cleanDomain,
+      domain: searchLabel,
       industry: detectedIndustry || cleanIndustry,
       score,
       scoreLabel: scoreCategoryLabel,
@@ -749,7 +832,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
     });
 
     await trackVisibilityCheckStats({
-      domain: cleanDomain,
+      domain: searchLabel,
       score,
       scoreLabel: scoreCategoryLabel,
       mentionCount,
@@ -759,7 +842,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
     });
 
     await sendCheckNotification({
-      domain: cleanDomain,
+      domain: searchLabel,
       industry: detectedIndustry || cleanIndustry,
       score,
       scoreLabel: scoreCategoryLabel,
@@ -772,13 +855,15 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
       recommendations
     });
 
-    console.log(`\n📊 Ergebnis für ${cleanDomain}: Score ${score}/100 (${scoreCategoryLabel})`);
+    console.log(`\n📊 Ergebnis für ${searchLabel}: Score ${score}/100 (${scoreCategoryLabel})`);
 
     const finalResponse = {
       success: true,
-      domain: cleanDomain,
+      domain: cleanDomain || searchLabel,
       industry: detectedIndustry || cleanIndustry || null,
       companyName: companyName || null,
+      brandNameProvided: !!cleanBrand,
+      hasDomain,
       timestamp: new Date().toISOString(),
       score: { 
         total: score, 
@@ -813,7 +898,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
     // Redis Cache speichern (24h) — mit versioniertem Key
     try {
       await redis.set(cacheKey, finalResponse, { ex: 86400 });
-      console.log(`💾 CACHE SET (${CACHE_VERSION}): Ergebnisse für ${cleanDomain} gespeichert.`);
+      console.log(`💾 CACHE SET (${CACHE_VERSION}): Ergebnisse für ${searchLabel} gespeichert.`);
     } catch (e) {
       console.warn(`⚠️ Cache Error: Konnte Ergebnis nicht speichern (${e.message})`);
     }
