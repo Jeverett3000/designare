@@ -272,6 +272,7 @@ export default async function handler(req, res) {
 - Wo ist der Standort?
 
 Antworte in 3-5 Sätzen. Schreibe Firmennamen **fett**. 
+Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
 Falls nichts gefunden: "Zu **${searchLabel}** wurden keine Informationen gefunden."
 
 WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
@@ -367,6 +368,7 @@ Fasse zusammen:
 
 Falls keine Bewertungen gefunden: "Zu **${searchLabel}** wurden keine Online-Bewertungen gefunden."
 
+Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
 WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung wie "Okay" oder "Ich werde".`;
 
       const result = await modelWithSearch.generateContent({
@@ -449,6 +451,7 @@ Liste nur die gefundenen EXTERNEN Erwähnungen auf. Schreibe Quellennamen **fett
 
 Falls nichts auf fremden Websites gefunden: "Zu **${cleanDomain}** wurden keine externen Erwähnungen auf anderen Websites gefunden."
 
+Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
 WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`
         : `Suche nach Erwähnungen von **${searchLabel}** im Internet.
 
@@ -462,6 +465,7 @@ Liste die gefundenen Erwähnungen auf. Schreibe Quellennamen **fett**.
 
 Falls nichts gefunden: "Zu **${searchLabel}** wurden keine Erwähnungen gefunden."
 
+Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
 WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
 
       const result = await modelWithSearch.generateContent({
@@ -547,6 +551,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
 - Wo ist der Standort?
 
 Antworte in 3-5 Sätzen auf Deutsch. Schreibe Firmennamen **fett**.
+Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
 Falls du nichts weißt: "Zu **${cleanDomain}** habe ich keine Informationen."
 
 WICHTIG: Beginne DIREKT mit dem Inhalt.`
@@ -556,6 +561,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
 - Wo ist der Standort?
 
 Antworte in 3-5 Sätzen auf Deutsch. Schreibe Namen **fett**.
+Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
 Falls du nichts weißt: "Zu **${searchLabel}** habe ich keine Informationen."
 
 WICHTIG: Beginne DIREKT mit dem Inhalt.`
@@ -653,7 +659,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
       category: 'Gemini Sichtbarkeit',
       points: geminiMentionScore,
       maxPoints: weights.gemini,
-      detail: `${geminiMentions} von ${geminiTests.length} Gemini-Suchen finden die Domain`
+      detail: `${geminiMentions} von ${geminiTests.length} Gemini-Suchen ${hasDomain ? 'finden die Domain' : 'finden den Namen'}`
     });
     
     // ChatGPT Sichtbarkeit
@@ -667,7 +673,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
           category: 'ChatGPT Sichtbarkeit',
           points: chatgptScore,
           maxPoints: weights.chatgpt,
-          detail: `${chatgptMentions} von ${workingChatgptTests.length} ChatGPT-Tests finden die Domain`
+          detail: `${chatgptMentions} von ${workingChatgptTests.length} ChatGPT-Tests ${hasDomain ? 'finden die Domain' : 'finden den Namen'}`
         });
       } else {
         scoreBreakdown.push({
