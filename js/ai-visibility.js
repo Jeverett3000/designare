@@ -329,9 +329,14 @@ document.addEventListener('DOMContentLoaded', function() {
     function sentimentDot(test) {
         if (!test) return '';
         const safeSentiment = safeClass(test.sentiment, ['positiv', 'neutral', 'negativ', 'fehlend', 'fehler']);
+        // "fehlend" bei erwähnten Tests nicht anzeigen (verwirrend)
+        if ((safeSentiment === 'fehlend' || safeSentiment === 'fehler') && test.mentioned) {
+            return '';
+        }
+        const labels = { positiv: 'positiv', neutral: 'neutral', negativ: 'negativ', fehlend: 'k.A.', fehler: 'Fehler' };
         return `<span class="sentiment-indicator sentiment-${safeSentiment}">
             <span class="sentiment-dot"></span>
-            ${esc(safeSentiment)}
+            ${labels[safeSentiment] || safeSentiment}
         </span>`;
     }
 
@@ -433,7 +438,7 @@ document.addEventListener('DOMContentLoaded', function() {
             html += `
                 <div class="result-section">
                     <h3><i class="fa-solid fa-code-compare"></i> KI-Vergleich: Gemini vs. ChatGPT</h3>
-                    <p class="section-intro">Kennen die großen KI-Systeme deine Domain?</p>
+                    <p class="section-intro">${data.hasDomain ? 'Kennen die großen KI-Systeme deine Domain?' : 'Kennen die großen KI-Systeme deinen Namen?'}</p>
                     
                     <div class="comparison-table-wrapper">
                         <table class="comparison-table">
@@ -579,13 +584,15 @@ document.addEventListener('DOMContentLoaded', function() {
             const chatgptKnown = chatgptTests.find(t => t.id === 'chatgpt_knowledge')?.mentioned;
             
             const chatgptInsightClass = chatgptKnown ? 'chatgpt-insight-positive' : 'chatgpt-insight-negative';
-            const chatgptInsightIcon = chatgptKnown ? '✅' : '⚠';
+            const chatgptInsightIcon = chatgptKnown ? '🟢' : '⚠';
             const chatgptInsightTitle = chatgptKnown 
-                ? 'In ChatGPTs Wissensbasis' 
+                ? 'In ChatGPTs Wissensbasis bekannt' 
                 : 'Nicht in ChatGPTs Wissensbasis';
             const chatgptInsightText = chatgptKnown 
                 ? 'ChatGPT kennt dein Unternehmen. Du bist auch für ChatGPT-Nutzer sichtbar.'
-                : 'ChatGPT kennt deine Domain nicht. Nutzer von ChatGPT sehen bei Branchenanfragen nur deine Konkurrenten. Mehr externe Erwähnungen und strukturierte Daten können helfen.';
+                : data.hasDomain 
+                    ? 'ChatGPT kennt deine Domain nicht. Nutzer von ChatGPT sehen bei Branchenanfragen nur deine Konkurrenten. Mehr externe Erwähnungen und strukturierte Daten können helfen.'
+                    : 'ChatGPT kennt diesen Namen nicht. Nutzer von ChatGPT sehen bei Branchenanfragen nur deine Konkurrenten. Mehr externe Erwähnungen, eine eigene Website und strukturierte Daten können helfen.';
 
             html += `
                 <div class="result-section">
