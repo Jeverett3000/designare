@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('visibility-form');
     const domainInput = document.getElementById('domain-input');
     const industryInput = document.getElementById('industry-input');
+    const brandInput = document.getElementById('brand-input');
     const submitBtn = document.getElementById('submit-btn');
     const resultsContainer = document.getElementById('results-container');
     const loadingOverlay = document.getElementById('loading-overlay');
@@ -162,8 +163,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         const domain = domainInput.value.trim();
-        if (!domain) {
-            showError('Bitte gib eine Domain ein.');
+        const brand = brandInput?.value.trim() || '';
+        if (!domain && !brand) {
+            showError('Bitte gib eine Domain oder einen Firmennamen ein.');
             return;
         }
 
@@ -185,15 +187,24 @@ document.addEventListener('DOMContentLoaded', function() {
         resultsContainer.innerHTML = '';
 
         // Live-Status-Updates: Phasen passend zum Backend-Ablauf
-        const progressSteps = [
-            { text: 'Untersuche Website-Struktur …', delay: 0 },
-            { text: 'Prüfe Schema.org & E-E-A-T Signale …', delay: 2500 },
-            { text: 'Befrage Gemini zur Domain …', delay: 5000 },
-            { text: 'Analysiere KI-Sichtbarkeit …', delay: 9000 },
-            { text: 'ChatGPT Cross-Check läuft …', delay: 13000 },
-            { text: 'Berechne Sichtbarkeits-Score …', delay: 17000 },
-            { text: 'Fast fertig – Empfehlungen werden erstellt …', delay: 21000 }
-        ];
+        const progressSteps = domain
+            ? [
+                { text: 'Untersuche Website-Struktur …', delay: 0 },
+                { text: 'Prüfe Schema.org & E-E-A-T Signale …', delay: 2500 },
+                { text: 'Befrage Gemini zur Domain …', delay: 5000 },
+                { text: 'Analysiere KI-Sichtbarkeit …', delay: 9000 },
+                { text: 'ChatGPT Cross-Check läuft …', delay: 13000 },
+                { text: 'Berechne Sichtbarkeits-Score …', delay: 17000 },
+                { text: 'Fast fertig – Empfehlungen werden erstellt …', delay: 21000 }
+            ]
+            : [
+                { text: 'Starte Namenssuche …', delay: 0 },
+                { text: 'Befrage Gemini …', delay: 3000 },
+                { text: 'Analysiere KI-Sichtbarkeit …', delay: 7000 },
+                { text: 'ChatGPT Cross-Check läuft …', delay: 11000 },
+                { text: 'Berechne Sichtbarkeits-Score …', delay: 15000 },
+                { text: 'Fast fertig – Empfehlungen werden erstellt …', delay: 19000 }
+            ];
         const statusEl = loadingOverlay.querySelector('.loading-status');
         const progressTimers = [];
         if (statusEl) {
@@ -215,8 +226,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    domain: domain,
-                    industry: industryInput.value.trim() || null
+                    domain: domain || null,
+                    industry: industryInput.value.trim() || null,
+                    brandName: brandInput?.value.trim() || null
                 }),
                 signal
             });
@@ -369,7 +381,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div class="score-details">
                     <h3 style="color: ${scoreColor}">${esc(score.label)}</h3>
-                    <p class="score-domain">${esc(data.domain)}</p>
+                    <p class="score-domain">${esc(data.domain)}${!data.hasDomain ? ' <small>(Namenssuche)</small>' : ''}</p>
                     ${data.industry ? `<p class="score-industry"><i class="fa-solid fa-tag"></i> ${esc(data.industry)}</p>` : ''}
                     ${data.companyName ? `<p class="score-company"><i class="fa-solid fa-building"></i> ${esc(data.companyName)}</p>` : ''}
                     ${hasChatGPT ? '<p class="score-engines"><i class="fa-solid fa-robot"></i> Geprüft mit Gemini + ChatGPT</p>' : ''}
@@ -483,6 +495,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // =================================================================
         // DOMAIN ANALYSE
         // =================================================================
+        if (data.hasDomain) {
         html += `
             <div class="result-section">
                 <h3><i class="fa-solid fa-magnifying-glass-chart"></i> Domain-Analyse</h3>
@@ -521,6 +534,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
         `;
+        } // end hasDomain
 
         // =================================================================
         // GEMINI TESTS
