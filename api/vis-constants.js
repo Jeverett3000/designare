@@ -5,7 +5,7 @@
 // CACHE VERSION — bei Code-Änderungen hochzählen!
 // Alte Cache-Einträge mit anderer Version werden ignoriert.
 // =================================================================
-export const CACHE_VERSION = 'v2';
+export const CACHE_VERSION = 'v3';
 
 // =================================================================
 // NOT-FOUND PATTERNS
@@ -215,14 +215,15 @@ export const GENERIC_DOMAIN_WORDS = new Set([
 export const SCORE_WEIGHTS = {
   withChatGPT: {
     gemini: 35,
-    chatgpt: 15,
-    tech: 30,
-    reputation: 20,
+    chatgpt: 35,
+    tech: 15,
+    reputation: 15,
   },
   withoutChatGPT: {
-    gemini: 45,
-    tech: 30,
-    reputation: 25,
+    gemini: 54,
+    chatgpt: 0,
+    tech: 23,
+    reputation: 23,
   },
 };
 
