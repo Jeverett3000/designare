@@ -241,21 +241,33 @@
 
                         <section aria-labelledby="tool-heading" class="ai-visibility-tool">
                 <h2 id="tool-heading"><i class="fa-solid fa-robot"></i> KI-Sichtbarkeits-Check</h2>
-                <p class="tool-intro">Gib deine Domain ein und erfahre, wie sichtbar du für KI-Assistenten bist.</p>
+                <p class="tool-intro">Gib deine Domain oder deinen Firmen-/Personennamen ein und erfahre, wie sichtbar du für KI-Assistenten bist.</p>
 
                 <form id="visibility-form" class="visibility-form">
                     <div class="form-group">
                         <label for="domain-input">
-                            <i class="fa-solid fa-globe"></i> Domain
+                            <i class="fa-solid fa-globe"></i> Domain (optional)
                         </label>
                         <input 
                             type="text" 
                             id="domain-input" 
                             class="form-input"
                             placeholder="beispiel.at oder https://beispiel.at"
-                            required
                         >
-                        <span class="form-hint">Ohne https:// möglich</span>
+                        <span class="form-hint">Ohne https:// möglich – oder nur Firmenname unten eingeben</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brand-input">
+                            <i class="fa-solid fa-tag"></i> Firmenname / Person (optional)
+                        </label>
+                        <input 
+                            type="text" 
+                            id="brand-input" 
+                            class="form-input"
+                            placeholder="z.B. Dr. Müller, RA Hofer, Designare..."
+                        >
+                        <span class="form-hint">Hilft bei Personen oder Marken, die nicht im Domainnamen stecken</span>
                     </div>
 
                     <div class="form-group">
