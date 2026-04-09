@@ -270,6 +270,19 @@
                         <span class="form-hint">Hilft bei Personen oder Marken, die nicht im Domainnamen stecken</span>
                     </div>
 
+                    <div class="form-group" id="location-group" style="display:none;">
+                        <label for="location-input">
+                            <i class="fa-solid fa-location-dot"></i> Standort (optional)
+                        </label>
+                        <input 
+                            type="text" 
+                            id="location-input" 
+                            class="form-input"
+                            placeholder="z.B. Wien, Graz, Salzburg..."
+                        >
+                        <span class="form-hint">Hilft bei lokalen Unternehmen oder regionalen Suchanfragen</span>
+                    </div>
+
                     <div class="form-group">
                         <label for="industry-input">
                             <i class="fa-solid fa-briefcase"></i> Branche (optional)
@@ -441,5 +454,14 @@
 
     <div id="footer-placeholder"></div>
     <script src="js/feedback.js"></script>
+<script>
+(function(){
+  var b=document.getElementById('brand-input'),g=document.getElementById('location-group');
+  if(!b||!g)return;
+  function toggle(){g.style.display=b.value.trim()?'':'none';}
+  b.addEventListener('input',toggle);
+  toggle();
+})();
+</script>
 </body>
 </html>
