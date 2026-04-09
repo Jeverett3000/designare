@@ -12,6 +12,8 @@
 
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import * as cheerio from 'cheerio';
+import { URL } from 'url';
+import dns from 'dns/promises';
 import { checkRateLimit, incrementRateLimit, getClientIP } from './rate-limiter.js';
 import { trackVisibilityCheckStats } from './evita-track.js';
 import { Redis } from '@upstash/redis';
@@ -28,6 +30,38 @@ const redis = Redis.fromEnv();
 
 const DAILY_LIMIT = 3;
 
+// Fix 15: Bewertungsportale & bekannte Plattformen aus Competitor-Liste ausschließen
+const EXCLUDED_DOMAINS = [
+  'google', 'schema.org', 'openai', 'facebook.com', 'instagram.com', 'linkedin.com',
+  'xing.com', 'twitter.com', 'x.com', 'youtube.com', 'wikipedia.org',
+  'trustpilot.com', 'provenexpert.com', 'kununu.com', 'yelp.com', 'tripadvisor.com',
+  'herold.at', 'gelbeseiten.de', 'wko.at', 'firmenabc.at', 'foursquare.com',
+  'jameda.de', 'docfinder.at', 'anwalt.de', 'rechtsanwalt.com'
+];
+
+// Fix 2: SSRF-Schutz — private IPs blocken
+function isPrivateIP(ip) {
+  const parts = ip.split('.').map(Number);
+  if (parts.length !== 4) return true; // IPv6 / ungültig → blocken
+  return (
+    parts[0] === 10 ||
+    parts[0] === 127 ||
+    (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) ||
+    (parts[0] === 192 && parts[1] === 168) ||
+    (parts[0] === 169 && parts[1] === 254) ||
+    parts[0] === 0
+  );
+}
+
+async function safeFetch(urlString, options = {}) {
+  const parsed = new URL(urlString);
+  const addresses = await dns.resolve4(parsed.hostname);
+  if (addresses.some(isPrivateIP)) {
+    throw new Error('Domain löst auf eine interne IP auf – Crawl abgebrochen.');
+  }
+  return fetch(urlString, { ...options, redirect: 'manual' });
+}
+
 // Erkennt ob die Antwort eine "nicht gefunden"-Aussage ist
 function isNegativeResponse(text) {
   const lower = text.toLowerCase();
@@ -36,7 +70,12 @@ function isNegativeResponse(text) {
     'nicht gefunden', 'nicht bekannt', 'nichts gefunden', 'nichts bekannt',
     'habe ich keine', 'liegen mir keine', 'sind mir keine',
     'konnte ich nicht finden', 'keine daten', 'keine treffer',
-    'no information', 'not found', 'no results'
+    'no information', 'not found', 'no results',
+    'leider keine', 'dazu liegen keine', 'existiert nicht',
+    'ist mir nicht bekannt', 'kann ich nicht bestätigen',
+    'mir nicht bekannt', 'keine hinweise', 'keine erwähnungen',
+    'keine relevanten', 'wurden keine', 'habe keine',
+    'liegen keine informationen vor', 'nicht verifizieren'
   ];
   return negativePatterns.some(p => lower.includes(p));
 }
@@ -93,13 +132,14 @@ export default async function handler(req, res) {
     // =================================================================
     const brandSuffix = cleanBrand ? `:${cleanBrand.toLowerCase().replace(/\s+/g, '-')}` : '';
     const locationSuffix = cleanStandort ? `:${cleanStandort.toLowerCase().replace(/\s+/g, '-')}` : '';
-    const cacheKey = `visibility_${CACHE_VERSION}:${cleanDomain || 'brand'}${brandSuffix}${locationSuffix}`;
+    const industrySuffix = cleanIndustry ? `:${cleanIndustry.toLowerCase().replace(/\s+/g, '-')}` : '';
+    const cacheKey = `visibility_${CACHE_VERSION}:${cleanDomain || 'brand'}${brandSuffix}${locationSuffix}${industrySuffix}`;
     try {
       const cachedResult = await redis.get(cacheKey);
       if (cachedResult) {
         console.log(`⚡ CACHE HIT (${CACHE_VERSION}): Lade Ergebnisse für ${searchLabel} aus Redis.`);
-        await incrementRateLimit(clientIP, 'visibility'); 
-        cachedResult.meta.remainingChecks = (await checkRateLimit(clientIP, 'visibility', DAILY_LIMIT)).remaining;
+        // Fix 9: Cache-Hits verbrauchen kein Rate-Limit (keine API-Kosten)
+        cachedResult.meta.remainingChecks = rateCheck.remaining;
         cachedResult.cached = true;
         return res.status(200).json(cachedResult);
       }
@@ -141,10 +181,28 @@ export default async function handler(req, res) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 10000);
       
-      const response = await fetch(`https://${cleanDomain}`, {
-        signal: controller.signal,
-        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AIVisibilityBot/1.0)' }
-      });
+      // Fix 2: SSRF-safe fetch with redirect protection
+      let response;
+      let redirectCount = 0;
+      let currentUrl = `https://${cleanDomain}`;
+      
+      while (redirectCount < 5) {
+        response = await safeFetch(currentUrl, {
+          signal: controller.signal,
+          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AIVisibilityBot/1.0)' }
+        });
+        
+        if ([301, 302, 303, 307, 308].includes(response.status) && response.headers.get('location')) {
+          currentUrl = new URL(response.headers.get('location'), currentUrl).href;
+          redirectCount++;
+          continue;
+        }
+        break;
+      }
+      
+      if (redirectCount >= 5) {
+        throw new Error('Zu viele Redirects – Crawl abgebrochen.');
+      }
       clearTimeout(timeout);
       
       const MAX_HTML_SIZE = 5 * 1024 * 1024;
@@ -156,7 +214,7 @@ export default async function handler(req, res) {
       
       const reader = response.body.getReader();
       const decoder = new TextDecoder('utf-8');
-      let html = '';
+      const htmlChunks = [];
       let totalBytes = 0;
       
       while (true) {
@@ -170,10 +228,11 @@ export default async function handler(req, res) {
           break;
         }
         
-        html += decoder.decode(value, { stream: true });
+        htmlChunks.push(decoder.decode(value, { stream: true }));
       }
       
-      html += decoder.decode();
+      htmlChunks.push(decoder.decode());
+      const html = htmlChunks.join('');
       
       const $ = cheerio.load(html);
       
@@ -200,7 +259,7 @@ export default async function handler(req, res) {
       $('script, style, noscript').remove();
       const visibleText = $('body').text().replace(/\s+/g, ' ').toLowerCase();
       
-      const aboutKeywords = ['about', 'über-uns', 'ueber-uns', 'about-us', 'who-we-are', 'unser-team', 'das-sind-wir', '/team', '#about', '#über-uns', '#ueber-uns', '#team', '#michael', '#founder', '#gruender'];
+      const aboutKeywords = ['about', 'über-uns', 'ueber-uns', 'about-us', 'who-we-are', 'unser-team', 'das-sind-wir', '/team', '#about', '#über-uns', '#ueber-uns', '#team'];
       const hasAboutLink = allHrefs.some(href => aboutKeywords.some(kw => href.includes(kw)));
       const hasAboutSchema = schemaTypesLower.includes('aboutpage');
       const hasAboutText = /über uns|about us|unser team|über michael|über den gründer|about the founder/.test(visibleText);
@@ -367,6 +426,106 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
     
     await new Promise(resolve => setTimeout(resolve, 800));
 
+    // Fix 12: ChatGPT parallel zu Gemini Tests 2+3 starten
+    const chatGptResults = [];
+    const hasChatGPT = !!process.env.OPENAI_API_KEY;
+    let chatGptPromise = null;
+    
+    if (hasChatGPT) {
+      console.log(`🤖 ChatGPT Cross-Check startet (parallel)...`);
+      
+      const chatGptCompanyHint = (companyName && hasDomain) ? ` (auch bekannt als "${companyName}")` : '';
+      
+      const chatGptTestDefs = [
+        {
+          id: 'chatgpt_knowledge',
+          description: 'Bekanntheit (ChatGPT)',
+          prompt: hasDomain 
+            ? `Was weißt du über die Website ${cleanDomain}${chatGptCompanyHint}?${locationHint} Beschreibe kurz:
+- Was bietet dieses Unternehmen an?
+- In welcher Branche ist es tätig?
+- Wo ist der Standort?
+
+Antworte in 3-5 Sätzen auf Deutsch. Schreibe Firmennamen **fett**.
+Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
+Falls du nichts weißt: "Zu **${cleanDomain}** habe ich keine Informationen."
+
+WICHTIG: Beginne DIREKT mit dem Inhalt.`
+            : `Was weißt du über **${searchLabel}**?${locationHint} Beschreibe kurz:
+- Was bietet diese Person / dieses Unternehmen an?
+- In welcher Branche ist sie/es tätig?
+- Wo ist der Standort?
+
+Antworte in 3-5 Sätzen auf Deutsch. Schreibe Namen **fett**.
+Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
+Falls du nichts weißt: "Zu **${searchLabel}** habe ich keine Informationen."
+
+WICHTIG: Beginne DIREKT mit dem Inhalt.`
+        }
+      ];
+      
+      // Promise starten, aber NICHT awaiten — läuft parallel zu Tests 2+3
+      chatGptPromise = Promise.all(chatGptTestDefs.map(async (test) => {
+        try {
+          console.log(`🤖 ChatGPT Test: ${test.description}...`);
+          
+          const rawText = await chatGPTQuery(test.prompt);
+          const text = formatResponseText(rawText);
+          
+          let mentioned = false;
+          
+          if (hasDomain) {
+            mentioned = isDomainMentioned(stripHTML(text), cleanDomain, 'knowledge');
+            if (!mentioned) {
+              mentioned = isSubstantialBusinessResponse(stripHTML(text), cleanDomain, 'knowledge');
+              if (mentioned) console.log(`   → Content-Fallback (ChatGPT): Substanzielle Antwort erkannt`);
+            }
+          }
+          
+          if (!mentioned && companyName) {
+            if (stripHTML(text).toLowerCase().includes(companyName.toLowerCase()) && !isNegativeResponse(stripHTML(text))) {
+              mentioned = true;
+              console.log(`   → Firmenname-Match (ChatGPT): "${companyName}" gefunden`);
+            }
+          }
+          
+          const sentiment = await analyzeSentiment(text, 'knowledge', mentioned);
+          
+          const domainBase = hasDomain ? cleanDomain.replace(/\.[^.]+$/, '') : '';
+          const domainRegex = /(?:https?:\/\/)?(?:www\.)?([a-zA-Z0-9][-a-zA-Z0-9]*\.[a-zA-Z]{2,}(?:\.[a-zA-Z]{2,})?)/gi;
+          const matches = text.match(domainRegex) || [];
+          const competitors = [...new Set(matches)]
+            .map(d => d.replace(/^https?:\/\//, '').replace(/^www\./, '').toLowerCase())
+            .filter(c => (!domainBase || !c.includes(domainBase)) && !EXCLUDED_DOMAINS.some(ex => c.includes(ex)))
+            .slice(0, 8);
+          
+          console.log(`   → ${mentioned ? '✅ Erwähnt' : '❌ Nicht erwähnt'} | Sentiment: ${sentiment}`);
+          
+          return {
+            id: test.id,
+            description: test.description,
+            mentioned,
+            sentiment,
+            competitors,
+            response: text.length > 1200 ? text.substring(0, 1200) + '...' : text,
+            engine: 'chatgpt'
+          };
+          
+        } catch (error) {
+          console.error(`   → ❌ ChatGPT Test fehlgeschlagen:`, error.message);
+          return {
+            id: test.id,
+            description: test.description,
+            mentioned: false,
+            sentiment: 'fehler',
+            competitors: [],
+            response: '❌ ChatGPT-Test fehlgeschlagen: ' + escapeHTML(error.message),
+            engine: 'chatgpt'
+          };
+        }
+      }));
+    }
+
     // ==================== TEST 2: BEWERTUNGEN ====================
     console.log(`🧪 Test 2: Online-Reputation...`);
     
@@ -516,7 +675,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
       const matches = text.match(domainRegex) || [];
       const mentionedDomains = [...new Set(matches)]
         .map(d => d.replace(/^https?:\/\//, '').replace(/^www\./, '').toLowerCase())
-        .filter(c => (!domainBase || !c.includes(domainBase)) && !c.includes('google') && !c.includes('schema.org'))
+        .filter(c => (!domainBase || !c.includes(domainBase)) && !EXCLUDED_DOMAINS.some(ex => c.includes(ex)))
         .slice(0, 8);
       
       testResults.push({
@@ -546,110 +705,15 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
     }
 
     // =================================================================
-    // PHASE 2b: ChatGPT Cross-Check
+    // PHASE 2b: ChatGPT Cross-Check — Ergebnisse einsammeln
+    // (Promise wurde nach Test 1 gestartet, läuft parallel zu Tests 2+3)
     // =================================================================
-    const chatGptResults = [];
-    const hasChatGPT = !!process.env.OPENAI_API_KEY;
-    
-    if (hasChatGPT) {
-      console.log(`🤖 ChatGPT Cross-Check startet...`);
-      
-      const chatGptCompanyHint = (companyName && hasDomain) ? ` (auch bekannt als "${companyName}")` : '';
-      
-      const chatGptTests = [
-        {
-          id: 'chatgpt_knowledge',
-          description: 'Bekanntheit (ChatGPT)',
-          prompt: hasDomain 
-            ? `Was weißt du über die Website ${cleanDomain}${chatGptCompanyHint}?${locationHint} Beschreibe kurz:
-- Was bietet dieses Unternehmen an?
-- In welcher Branche ist es tätig?
-- Wo ist der Standort?
-
-Antworte in 3-5 Sätzen auf Deutsch. Schreibe Firmennamen **fett**.
-Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
-Falls du nichts weißt: "Zu **${cleanDomain}** habe ich keine Informationen."
-
-WICHTIG: Beginne DIREKT mit dem Inhalt.`
-            : `Was weißt du über **${searchLabel}**?${locationHint} Beschreibe kurz:
-- Was bietet diese Person / dieses Unternehmen an?
-- In welcher Branche ist sie/es tätig?
-- Wo ist der Standort?
-
-Antworte in 3-5 Sätzen auf Deutsch. Schreibe Namen **fett**.
-Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
-Falls du nichts weißt: "Zu **${searchLabel}** habe ich keine Informationen."
-
-WICHTIG: Beginne DIREKT mit dem Inhalt.`
-        }
-      ];
-      
-      const chatGptPromises = chatGptTests.map(async (test) => {
-        try {
-          console.log(`🤖 ChatGPT Test: ${test.description}...`);
-          
-          const rawText = await chatGPTQuery(test.prompt);
-          const text = formatResponseText(rawText);
-          
-          let mentioned = false;
-          
-          if (hasDomain) {
-            mentioned = isDomainMentioned(stripHTML(text), cleanDomain, 'knowledge');
-            if (!mentioned) {
-              mentioned = isSubstantialBusinessResponse(stripHTML(text), cleanDomain, 'knowledge');
-              if (mentioned) console.log(`   → Content-Fallback (ChatGPT): Substanzielle Antwort erkannt`);
-            }
-          }
-          
-          if (!mentioned && companyName) {
-            if (stripHTML(text).toLowerCase().includes(companyName.toLowerCase()) && !isNegativeResponse(stripHTML(text))) {
-              mentioned = true;
-              console.log(`   → Firmenname-Match (ChatGPT): "${companyName}" gefunden`);
-            }
-          }
-          
-          const sentiment = await analyzeSentiment(text, 'knowledge', mentioned);
-          
-          const domainBase = hasDomain ? cleanDomain.replace(/\.[^.]+$/, '') : '';
-          const domainRegex = /(?:https?:\/\/)?(?:www\.)?([a-zA-Z0-9][-a-zA-Z0-9]*\.[a-zA-Z]{2,}(?:\.[a-zA-Z]{2,})?)/gi;
-          const matches = text.match(domainRegex) || [];
-          const competitors = [...new Set(matches)]
-            .map(d => d.replace(/^https?:\/\//, '').replace(/^www\./, '').toLowerCase())
-            .filter(c => (!domainBase || !c.includes(domainBase)) && !c.includes('google') && !c.includes('openai') && !c.includes('schema.org'))
-            .slice(0, 8);
-          
-          console.log(`   → ${mentioned ? '✅ Erwähnt' : '❌ Nicht erwähnt'} | Sentiment: ${sentiment}`);
-          
-          return {
-            id: test.id,
-            description: test.description,
-            mentioned,
-            sentiment,
-            competitors,
-            response: text.length > 1200 ? text.substring(0, 1200) + '...' : text,
-            engine: 'chatgpt'
-          };
-          
-        } catch (error) {
-          console.error(`   → ❌ ChatGPT Test fehlgeschlagen:`, error.message);
-          return {
-            id: test.id,
-            description: test.description,
-            mentioned: false,
-            sentiment: 'fehler',
-            competitors: [],
-            response: '❌ ChatGPT-Test fehlgeschlagen: ' + escapeHTML(error.message),
-            engine: 'chatgpt'
-          };
-        }
-      });
-      
-      const results = await Promise.all(chatGptPromises);
+    if (chatGptPromise) {
+      const results = await chatGptPromise;
       chatGptResults.push(...results);
       testResults.push(...chatGptResults);
-      
       console.log(`✅ ChatGPT Cross-Check abgeschlossen (${chatGptResults.length} Tests)`);
-    } else {
+    } else if (!hasChatGPT) {
       console.log('⚠️ OPENAI_API_KEY nicht gesetzt, ChatGPT Cross-Check übersprungen');
     }
 
@@ -721,18 +785,22 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
         : 'Keine Domain angegeben – technische Analyse übersprungen'
     });
     
-    // Online-Reputation (NUR reviews-Test, nicht knowledge/mentions)
-    const reviewTests = allTests.filter(t => t.id === 'reviews');
-    const reviewsWithSentiment = reviewTests.filter(t => t.sentiment !== 'fehlend');
-    const positiveCount = reviewTests.filter(t => t.mentioned && t.sentiment === 'positiv').length;
-    const neutralCount = reviewTests.filter(t => t.mentioned && t.sentiment === 'neutral').length;
-    const negativeCount = reviewTests.filter(t => t.mentioned && t.sentiment === 'negativ').length;
+    // Online-Reputation (alle Tests mit echtem Sentiment einbeziehen, gewichtet)
+    const reputationTests = allTests.filter(t => t.sentiment !== 'fehlend');
+    const repPositive = reputationTests.filter(t => t.mentioned && t.sentiment === 'positiv').length;
+    const repNeutral = reputationTests.filter(t => t.mentioned && t.sentiment === 'neutral').length;
+    const repNegative = reputationTests.filter(t => t.mentioned && t.sentiment === 'negativ').length;
+    const repNotMentioned = reputationTests.filter(t => !t.mentioned).length;
+    const repTotal = reputationTests.length || 1;
     
-    const sentimentDivisor = reviewsWithSentiment.length > 0 ? reviewsWithSentiment.length : 1;
-    const sentimentScore = Math.min(
-      Math.round((positiveCount * weights.reputation + neutralCount * weights.reputation * 0.6 + negativeCount * weights.reputation * 0.2) / sentimentDivisor),
-      weights.reputation
-    );
+    // Gewichtung: positiv=100%, neutral=50%, negativ=10%, nicht erwähnt=0%
+    const repRawScore = (repPositive * 1.0 + repNeutral * 0.5 + repNegative * 0.1) / repTotal;
+    const sentimentScore = Math.min(Math.round(repRawScore * weights.reputation), weights.reputation);
+    
+    // Legacy-Variablen für Empfehlungslogik
+    const positiveCount = repPositive;
+    const neutralCount = repNeutral;
+    const negativeCount = repNegative;
     score += sentimentScore;
     scoreBreakdown.push({
       category: 'Online-Reputation',
@@ -929,6 +997,6 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
 
   } catch (error) {
     console.error("❌ Error:", error);
-    return res.status(500).json({ success: false, message: 'Fehler: ' + error.message });
+    return res.status(500).json({ success: false, message: 'Analyse fehlgeschlagen. Bitte versuche es später erneut.' });
   }
 }
