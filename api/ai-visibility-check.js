@@ -705,14 +705,14 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
         : 'Keine Domain angegeben – technische Analyse übersprungen'
     });
     
-    // Online-Reputation (nur Tests mit echtem Sentiment als Teiler)
-    const testsWithSentiment = allTests.filter(t => t.sentiment !== 'fehlend');
-    const mentionedTests = allTests.filter(t => t.mentioned);
-    const positiveCount = mentionedTests.filter(t => t.sentiment === 'positiv').length;
-    const neutralCount = mentionedTests.filter(t => t.sentiment === 'neutral').length;
-    const negativeCount = mentionedTests.filter(t => t.sentiment === 'negativ').length;
+    // Online-Reputation (NUR reviews-Test, nicht knowledge/mentions)
+    const reviewTests = allTests.filter(t => t.id === 'reviews');
+    const reviewsWithSentiment = reviewTests.filter(t => t.sentiment !== 'fehlend');
+    const positiveCount = reviewTests.filter(t => t.mentioned && t.sentiment === 'positiv').length;
+    const neutralCount = reviewTests.filter(t => t.mentioned && t.sentiment === 'neutral').length;
+    const negativeCount = reviewTests.filter(t => t.mentioned && t.sentiment === 'negativ').length;
     
-    const sentimentDivisor = testsWithSentiment.length > 0 ? testsWithSentiment.length : 1;
+    const sentimentDivisor = reviewsWithSentiment.length > 0 ? reviewsWithSentiment.length : 1;
     const sentimentScore = Math.min(
       Math.round((positiveCount * weights.reputation + neutralCount * weights.reputation * 0.6 + negativeCount * weights.reputation * 0.2) / sentimentDivisor),
       weights.reputation
