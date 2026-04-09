@@ -140,6 +140,11 @@
         .waf-card-label { font-size: 0.75rem; }
         .waf-card-meta { font-size: 0.6rem; }
     }
+    /* Override: Mobile-Labels für Vergleichstabelle */
+    @media (max-width: 768px) {
+        .wetter-vergleich .comparison-table td:first-child::before { content: "Manuell: "; }
+        .wetter-vergleich .comparison-table td:last-child::before { content: "Wetter-Script: "; }
+    }
     </style>
 
     <link rel="canonical" href="https://designare.at/wetter-script-google-ads"/>
@@ -618,16 +623,16 @@ function mapWwtToWmo(wwCode) {
             <!-- ══════════════════════════════════════════ -->
             <!-- VERGLEICHSTABELLE                          -->
             <!-- ══════════════════════════════════════════ -->
-            <section aria-labelledby="vergleich-heading">
-                <h2 id="vergleich-heading">Der Reality-Check: <span class="article-white">Was Budget verbrennt, was Budget spart</span></h2>
+            <section aria-labelledby="vergleich-heading" class="wetter-vergleich">
+                <h2 id="vergleich-heading">Der Vergleich: <span class="article-white">Manuell vs. Script-gesteuert</span></h2>
 
                 <p>Die typischen Fehler beim Wetter-Targeting — und wie das Script sie löst:</p>
 
                 <table class="comparison-table">
                     <thead>
                         <tr>
-                            <th scope="col" class="th-wrong">Falsch <i aria-hidden="true" class="fa-solid fa-xmark"></i></th>
-                            <th scope="col" class="th-correct">Richtig <i aria-hidden="true" class="fa-solid fa-check"></i></th>
+                            <th scope="col" class="th-wrong">Manuell <i aria-hidden="true" class="fa-solid fa-xmark"></i></th>
+                            <th scope="col" class="th-correct">Wetter-Script <i aria-hidden="true" class="fa-solid fa-check"></i></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -707,7 +712,7 @@ function mapWwtToWmo(wwCode) {
             <!-- FAZIT                                      -->
             <!-- ══════════════════════════════════════════ -->
             <section aria-labelledby="conclusion-heading">
-                <h2 id="conclusion-heading">Fazit: <span class="article-white">Wetter-Targeting ist der einfachste SEA-Hebel</span></h2>
+                <h2 id="conclusion-heading">Fazit: <span class="article-white">Effizientes SEA durch gezieltes Wetter-Targeting.</span></h2>
                 <p>Wetterbasiertes Targeting ist kein Luxus für Großkunden mit fünfstelligen Budgets. Es ist ein Script mit 80 Zeilen, das du in 5 Minuten einrichtest und das ab Tag 1 Budget spart. Die Logik ist trivial — Regen oder nicht, warm oder kalt — aber der Effekt ist messbar: höhere Klickraten, niedrigere Kosten, bessere Conversions.</p>
 
                 <p>Das Script läuft seit über zwei Jahren in einem produktiven Autoreinigung-Setup. Es wurde seitdem genau einmal angepasst: der Temperatur-Schwellenwert. Alles andere funktioniert, ohne dass jemand draufschauen muss. Das ist der Anspruch: Einrichten, vergessen, profitieren.</p>
