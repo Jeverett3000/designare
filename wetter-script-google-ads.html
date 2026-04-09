@@ -619,35 +619,41 @@ function mapWwtToWmo(wwCode) {
             <!-- VERGLEICHSTABELLE                          -->
             <!-- ══════════════════════════════════════════ -->
             <section aria-labelledby="vergleich-heading">
-                <h2 id="vergleich-heading">Der Vergleich: <span class="article-white">Manuell vs. Script-gesteuert</span></h2>
+                <h2 id="vergleich-heading">Der Reality-Check: <span class="article-white">Was Budget verbrennt, was Budget spart</span></h2>
+
+                <p>Die typischen Fehler beim Wetter-Targeting — und wie das Script sie löst:</p>
 
                 <table class="comparison-table">
                     <thead>
                         <tr>
-                            <th scope="col" class="th-wrong">Manuell <i aria-hidden="true" class="fa-solid fa-xmark"></i></th>
-                            <th scope="col" class="th-correct">Wetter-Script <i aria-hidden="true" class="fa-solid fa-check"></i></th>
+                            <th scope="col" class="th-wrong">Falsch <i aria-hidden="true" class="fa-solid fa-xmark"></i></th>
+                            <th scope="col" class="th-correct">Richtig <i aria-hidden="true" class="fa-solid fa-check"></i></th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Morgens Wetter checken und Anzeigengruppen manuell umschalten</td>
-                            <td>Stündliche automatische Umschaltung — auch wenn sich das Wetter nachmittags ändert</td>
+                            <td>Morgens manuell Wetter checken und Anzeigengruppen umschalten — nachmittags ändert sich das Wetter unbemerkt</td>
+                            <td>Stündliche automatische Umschaltung per Script — reagiert auch auf Wetteränderungen untertags</td>
                         </tr>
                         <tr>
-                            <td>Am Wochenende vergessen → Sonnen-Anzeigen bei Dauerregen</td>
-                            <td>Script läuft 24/7, auch am Wochenende und an Feiertagen</td>
+                            <td>Am Wochenende und an Feiertagen vergessen → Sonnen-Anzeigen laufen bei Dauerregen</td>
+                            <td>Script läuft 24/7, auch am Wochenende — kein menschliches Vergessen möglich</td>
                         </tr>
                         <tr>
-                            <td>Eine Wetter-Quelle → fällt die API aus, läuft nichts</td>
-                            <td>Triple-Fallback: drei APIs, fail-safe bei Totalausfall</td>
+                            <td>Nur eine Wetter-API nutzen — fällt sie aus, laufen falsche Anzeigen</td>
+                            <td>Triple-Fallback (Open-Meteo → DWD → wttr.in), fail-safe bei Totalausfall</td>
                         </tr>
                         <tr>
-                            <td>Keine Dokumentation, welche Kampagne wann aktiv war</td>
-                            <td>Lückenloser Log mit Emoji-Prefix, Temperatur und WMO-Code</td>
+                            <td>Keine Dokumentation, welche Kampagne wann bei welchem Wetter aktiv war</td>
+                            <td>Lückenloser Log mit Emoji-Prefix, WMO-Code und Temperatur bei jedem Lauf</td>
                         </tr>
                         <tr>
-                            <td>Gleiche Anzeigentexte für jede Wetterlage</td>
+                            <td>Dieselben generischen Anzeigentexte bei Sonne, Regen und Schnee</td>
                             <td>Kontextuell passende Botschaften — Gastgarten bei Sonne, Gemütlichkeit bei Regen</td>
+                        </tr>
+                        <tr>
+                            <td>Kampagnen bei schlechtem Wetter weiterlaufen lassen und Budget verbrennen</td>
+                            <td>Dritter Zustand: beide Gruppen automatisch pausiert, wenn weder Sonne noch Regen passt</td>
                         </tr>
                     </tbody>
                 </table>
