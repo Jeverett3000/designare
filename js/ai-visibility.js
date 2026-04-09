@@ -47,6 +47,16 @@ document.addEventListener('DOMContentLoaded', function() {
         return '#';
     }
 
+    // Fix 4: HTML-Sanitization für KI-Antworten (erlaubt nur sichere Tags)
+    const ALLOWED_TAGS = ['strong', 'em', 'p', 'br', 'ul', 'ol', 'li', 'b', 'i'];
+    function sanitizeHTML(html) {
+        if (typeof DOMPurify !== 'undefined') {
+            return DOMPurify.sanitize(html, { ALLOWED_TAGS, ALLOWED_ATTR: [] });
+        }
+        // Fallback: alle Tags entfernen
+        return esc(html.replace(/<[^>]*>/g, ''));
+    }
+
     // Classname-sicher: nur erlaubte Werte durchlassen
     function safeClass(value, allowed) {
         return allowed.includes(value) ? value : allowed[0];
@@ -158,10 +168,8 @@ document.addEventListener('DOMContentLoaded', function() {
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
         
-        if (!canMakeRequest()) {
-            showError('Du hast dein Tageslimit von 3 Checks erreicht. Probier es morgen wieder!');
-            return;
-        }
+        // Fix 18: Rate-Limit nur als UX-Hinweis, Backend ist autoritativ
+        // Frontend-localStorage kann umgangen werden, daher kein harter Block hier
         
         const domain = domainInput.value.trim();
         const brand = brandInput?.value.trim() || '';
@@ -236,13 +244,23 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
             clearTimeout(timeoutId);
+            
+            // Fix 11: Status prüfen bevor JSON geparst wird
+            if (response.status === 429) {
+                let msg = 'Tageslimit erreicht. Bitte morgen wieder versuchen.';
+                try { const d = await response.json(); msg = d.message || msg; } catch (e) {}
+                throw new Error(msg);
+            }
+            
+            if (!response.ok) {
+                let msg = 'Analyse fehlgeschlagen';
+                try { const d = await response.json(); msg = d.message || msg; } catch (e) {}
+                throw new Error(msg);
+            }
+            
             const data = await response.json();
 
-            if (response.status === 429) {
-                throw new Error(data.message || 'Tageslimit erreicht. Bitte morgen wieder versuchen.');
-            }
-
-            if (!response.ok || !data.success) {
+            if (!data.success) {
                 throw new Error(data.message || 'Analyse fehlgeschlagen');
             }
 
@@ -255,7 +273,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
 
-            incrementUsage();
+            // Fix 9: Bei Cache-Hit keinen Check verbrauchen
+            if (!data.cached) {
+                incrementUsage();
+            }
 
             // FIX 4: Backend-Counter synchronisieren
             if (data.meta && typeof data.meta.remainingChecks === 'number') {
@@ -357,6 +378,7 @@ document.addEventListener('DOMContentLoaded', function() {
     //
     // Hinweis: test.response wird im Backend durch escapeHTML() sanitized
     // und enthält erlaubte Tags (<strong>, <p>, <br>, <ul>, <li>).
+    // Zusätzlich wird hier im Frontend via sanitizeHTML()/DOMPurify gefiltert.
     // Alle ANDEREN Felder werden hier im Frontend via esc() escaped.
     // =================================================================
     function renderResults(data) {
@@ -565,7 +587,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 <span class="test-toggle"><i class="fa-solid fa-chevron-down"></i></span>
                             </summary>
                             <div class="test-content">
-                                <div class="test-response">${test.response}</div>
+                                <div class="test-response">${sanitizeHTML(test.response)}</div>
                                 ${test.competitors.length > 0 ? `
                                     <div class="test-competitors">
                                         <strong>Erwähnte Alternativen:</strong>
@@ -620,7 +642,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                     <span class="test-toggle"><i class="fa-solid fa-chevron-down"></i></span>
                                 </summary>
                                 <div class="test-content">
-                                    <div class="test-response">${test.response}</div>
+                                    <div class="test-response">${sanitizeHTML(test.response)}</div>
                                     ${test.competitors.length > 0 ? `
                                         <div class="test-competitors">
                                             <strong>Erwähnte Alternativen:</strong>
@@ -753,14 +775,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             email,
-                            domain: data.domain,
-                            industry: data.industry,
-                            score: data.score,
-                            domainAnalysis: data.domainAnalysis,
-                            aiTests: data.aiTests,
-                            competitors: data.competitors,
-                            recommendations: data.recommendations,
-                            timestamp: data.timestamp
+                            domain: domainInput.value.trim() || null,
+                            brandName: brandInput?.value.trim() || null,
+                            standort: locationInput?.value.trim() || null,
+                            industry: industryInput.value.trim() || null
                         })
                     });
 
