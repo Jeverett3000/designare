@@ -19,6 +19,129 @@
     <link rel="stylesheet" href="css/core.min.css">
     <link rel="stylesheet" href="css/article.min.css">
 
+    <!-- Wetter-Ads Animation (bis zum nächsten Gulp-Build inline) -->
+    <style>
+    /* WETTER-ADS-FLOW */
+    .waf-flow {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 1.5rem 1rem;
+        width: 100%;
+    }
+    .waf-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 1rem 1.2rem;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid var(--border-color, rgba(255,255,255,0.08));
+        border-radius: 8px;
+        width: 100%;
+        max-width: 200px;
+        text-align: center;
+        opacity: 0.5;
+        transform: scale(0.95);
+        transition: all 0.4s ease;
+    }
+    .waf-card.is-active {
+        opacity: 1;
+        transform: scale(1);
+        border-color: var(--accent-color, #c4a35a);
+        box-shadow: 0 0 20px rgba(196,163,90,0.15);
+    }
+    .waf-card-icon {
+        font-size: 1.4rem;
+        color: var(--accent-color, #c4a35a);
+    }
+    .waf-card-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-color, #fff);
+    }
+    .waf-card-meta {
+        font-size: 0.7rem;
+        color: var(--text-color-muted, #999);
+    }
+    .waf-card-badge {
+        font-size: 0.65rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: 3px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-top: 0.2rem;
+    }
+    .waf-badge-live {
+        background: rgba(196,163,90,0.15);
+        color: var(--accent-color, #c4a35a);
+    }
+    .waf-badge-check {
+        background: rgba(100,200,150,0.15);
+        color: #6ac896;
+    }
+    .waf-badge-active {
+        background: rgba(100,200,150,0.15);
+        color: #6ac896;
+    }
+    .waf-badge-rain {
+        background: rgba(100,160,220,0.15);
+        color: #64a0dc;
+    }
+    .waf-badge-paused {
+        background: rgba(200,100,100,0.15);
+        color: #c86464;
+    }
+    .waf-connector {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        height: 36px;
+        width: 2px;
+    }
+    .waf-line {
+        width: 2px;
+        height: 100%;
+        background: var(--border-color, rgba(255,255,255,0.08));
+    }
+    .waf-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent-color, #c4a35a);
+        position: absolute;
+        top: 0;
+        opacity: 0;
+        transition: top 0.4s ease, opacity 0.2s ease;
+    }
+    .waf-dot.is-traveling {
+        opacity: 1;
+        top: calc(100% - 8px);
+    }
+    .waf-ping {
+        position: absolute;
+        top: 50%;
+        left: 16px;
+        transform: translateY(-50%);
+        font-size: 0.6rem;
+        color: var(--accent-color, #c4a35a);
+        opacity: 0;
+        white-space: nowrap;
+        transition: opacity 0.3s ease;
+    }
+    .waf-ping.is-visible {
+        opacity: 1;
+    }
+    @media (max-width: 600px) {
+        .waf-card { max-width: 160px; padding: 0.8rem; }
+        .waf-card-label { font-size: 0.75rem; }
+        .waf-card-meta { font-size: 0.6rem; }
+    }
+    </style>
+
     <link rel="canonical" href="https://designare.at/wetter-script-google-ads"/>
 
 <script type="application/ld+json">
@@ -143,6 +266,47 @@
                             <li><strong>Triple-API-Fallback:</strong> Open-Meteo Forecast → DWD-Icon → wttr.in. Drei APIs, eine Logik: Erst wenn alle drei versagen, passiert nichts (fail-safe).</li>
                             <li><strong>Copy-Paste-Ready:</strong> Kein API-Key, kein Server, keine Dependencies. CONFIG anpassen, in Google Ads Scripts einfügen, stündlichen Trigger setzen — fertig.</li>
                         </ul>
+                    </div>
+
+                    <!-- ══════════════════════════════════════════ -->
+                    <!-- WETTER-ADS-FLOW Animation                  -->
+                    <!-- ══════════════════════════════════════════ -->
+                    <div class="summary-image">
+                        <div class="waf-flow" id="waf-flow" role="img" aria-label="Wetter-Script: So steuert das Script deine Google Ads nach Wetterlage">
+                            <!-- Wetter API -->
+                            <div class="waf-card waf-api" id="waf-api">
+                                <div class="waf-card-icon"><i aria-hidden="true" class="fa-solid fa-cloud-sun-rain"></i></div>
+                                <div class="waf-card-label">Wetter-API</div>
+                                <div class="waf-card-meta">Open-Meteo / DWD / wttr.in</div>
+                                <div class="waf-card-badge waf-badge-live">Live-Daten</div>
+                            </div>
+                            <!-- Connector 1 -->
+                            <div class="waf-connector" id="waf-conn-1">
+                                <div class="waf-line"></div>
+                                <div class="waf-dot" id="waf-dot-1"></div>
+                                <span class="waf-ping" id="waf-ping-1">WMO-Code</span>
+                            </div>
+                            <!-- Script Logic -->
+                            <div class="waf-card waf-script" id="waf-script">
+                                <div class="waf-card-icon"><i aria-hidden="true" class="fa-solid fa-code"></i></div>
+                                <div class="waf-card-label">Ads Script</div>
+                                <div class="waf-card-meta">Regen? Temperatur?</div>
+                                <div class="waf-card-badge waf-badge-check">✓ Auswertung</div>
+                            </div>
+                            <!-- Connector 2 -->
+                            <div class="waf-connector" id="waf-conn-2">
+                                <div class="waf-line"></div>
+                                <div class="waf-dot" id="waf-dot-2"></div>
+                                <span class="waf-ping" id="waf-ping-2">enable/pause</span>
+                            </div>
+                            <!-- Ad Groups -->
+                            <div class="waf-card waf-ads" id="waf-ads">
+                                <div class="waf-card-icon"><i aria-hidden="true" class="fa-solid fa-bullhorn"></i></div>
+                                <div class="waf-card-label">Anzeigengruppe</div>
+                                <div class="waf-card-meta" id="waf-ads-meta">☀️ Sonne AKTIV</div>
+                                <div class="waf-card-badge waf-badge-active" id="waf-ads-badge">Aktiv</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -572,6 +736,89 @@ function mapWwtToWmo(wwCode) {
 
     <div id="footer-placeholder"></div>
     <script src="js/feedback.js"></script>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- WETTER-ADS-FLOW Animation Script           -->
+    <!-- ══════════════════════════════════════════ -->
+    <script>
+    (function(){
+        var cards = document.querySelectorAll('.waf-card');
+        var dots = document.querySelectorAll('.waf-dot');
+        var pings = document.querySelectorAll('.waf-ping');
+        var adsMeta = document.getElementById('waf-ads-meta');
+        var adsBadge = document.getElementById('waf-ads-badge');
+        
+        if (!cards.length) return;
+
+        var states = [
+            { meta: '☀️ Sonne AKTIV', badge: 'Aktiv', badgeClass: 'waf-badge-active' },
+            { meta: '🌧️ Regen AKTIV', badge: 'Aktiv', badgeClass: 'waf-badge-rain' },
+            { meta: '☁️ BEIDE PAUSIERT', badge: 'Pausiert', badgeClass: 'waf-badge-paused' }
+        ];
+        var stateIndex = 0;
+
+        function resetAll() {
+            cards.forEach(function(c){ c.classList.remove('is-active'); });
+            dots.forEach(function(d){ d.classList.remove('is-traveling'); });
+            pings.forEach(function(p){ p.classList.remove('is-visible'); });
+        }
+
+        function runSequence() {
+            resetAll();
+            var delay = 0;
+            var state = states[stateIndex % states.length];
+            stateIndex++;
+
+            // Step 1: API lights up
+            setTimeout(function(){ cards[0].classList.add('is-active'); }, delay);
+            delay += 600;
+
+            // Step 2: Signal travels to Script
+            setTimeout(function(){
+                dots[0].classList.add('is-traveling');
+                pings[0].classList.add('is-visible');
+            }, delay);
+            delay += 500;
+
+            // Step 3: Script evaluates
+            setTimeout(function(){ cards[1].classList.add('is-active'); }, delay);
+            delay += 600;
+
+            // Step 4: Signal travels to Ad Groups
+            setTimeout(function(){
+                dots[1].classList.add('is-traveling');
+                pings[1].classList.add('is-visible');
+            }, delay);
+            delay += 500;
+
+            // Step 5: Ad Group result
+            setTimeout(function(){
+                cards[2].classList.add('is-active');
+                if (adsMeta) adsMeta.textContent = state.meta;
+                if (adsBadge) {
+                    adsBadge.textContent = state.badge;
+                    adsBadge.className = 'waf-card-badge ' + state.badgeClass;
+                }
+            }, delay);
+            delay += 3000;
+
+            // Replay
+            setTimeout(runSequence, delay);
+        }
+
+        // Start on scroll into view
+        var flowEl = document.getElementById('waf-flow');
+        if (!flowEl) return;
+        
+        var observer = new IntersectionObserver(function(entries){
+            if(entries[0].isIntersecting){
+                observer.disconnect();
+                runSequence();
+            }
+        }, { threshold: 0.3 });
+        observer.observe(flowEl);
+    })();
+    </script>
 
 </body>
 </html>
