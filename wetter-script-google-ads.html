@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <title>Wetter-Script für Google Ads | Automatische Anzeigensteuerung nach Wetterlage</title>
+    <meta name="description" content="Google Ads automatisch nach Wetter steuern: Regen → Regen-Anzeigen, Sonne → Sonnen-Anzeigen. Mit Open-Meteo API, Triple-Fallback und WMO-Code-Mapping. Inkl. Case Study Gastronomie.">
+    <meta name="author" content="Michael Kanda">
+    <meta name="robots" content="index, follow">
+
+    <link rel="preload" href="font/poppins-v24-latin-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="font/poppins-v24-latin-700.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="font/poppins-v24-latin-600.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="icon" href="images/favicon.webp" type="image/webp">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
+
+    <link rel="stylesheet" href="css/core.min.css">
+    <link rel="stylesheet" href="css/article.min.css">
+
+    <link rel="canonical" href="https://designare.at/wetter-script-google-ads" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://designare.at/wetter-script-google-ads#article",
+      "headline": "Wetter-Script für Google Ads: Automatische Anzeigensteuerung nach Wetterlage",
+      "description": "Google Ads automatisch nach Wetter steuern – mit Open-Meteo API, Triple-Fallback und WMO-Code-Mapping. Case Study für Gastronomie mit Außenbereich.",
+      "datePublished": "2026-04-09",
+      "dateModified": "2026-04-09",
+      "author": {
+        "@id": "https://designare.at/#michael"
+      },
+      "publisher": {
+        "@id": "https://designare.at/#michael"
+      },
+      "isPartOf": {
+        "@id": "https://designare.at/#website"
+      },
+      "mainEntityOfPage": "https://designare.at/wetter-script-google-ads",
+      "inLanguage": "de-AT",
+      "keywords": ["Google Ads Script", "Wetter API", "Open-Meteo", "SEA Automation", "WMO Code", "Google Ads Automatisierung", "wetterbasierte Anzeigen"],
+      "proficiencyLevel": "Intermediate",
+      "dependencies": "Google Ads Account, Google Ads Scripts Zugang"
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://designare.at/wetter-script-google-ads#howto",
+      "name": "Google Ads Anzeigen automatisch nach Wetter steuern",
+      "description": "Schritt-für-Schritt: Google Ads Script einrichten, das Anzeigengruppen automatisch nach Wetterlage umschaltet.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Kampagnen-Struktur anlegen",
+          "text": "Erstelle eine Kampagne mit zwei Anzeigengruppen: eine für Sonnenschein-Texte und eine für Regen-Texte."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Script in Google Ads einfügen",
+          "text": "Navigiere zu Tools > Scripts und füge das Wetter-Script ein. Passe CONFIG-Variablen an."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Zeitplan einrichten",
+          "text": "Setze einen stündlichen Trigger, damit das Script regelmäßig die Wetterdaten abruft und Anzeigengruppen entsprechend umschaltet."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://designare.at/wetter-script-google-ads#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Welche Wetter-API nutzt das Script?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open-Meteo als primäre API (kostenlos, kein API-Key), DWD-Icon als zweiter Endpunkt und wttr.in als Fallback – ein Triple-Fallback-System für maximale Zuverlässigkeit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Funktioniert das Script auch für andere Branchen als Gastronomie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Autoreinigung, Freizeitparks, Gartencenter, Lieferdienste, Baumärkte, Eisdielen – überall, wo Sonne oder Regen das Kaufverhalten beeinflusst."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was sind WMO-Wettercodes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standardisierte Zahlenwerte der World Meteorological Organization für Wetterphänomene. Code 0 = klar, 61 = leichter Regen, 95 = Gewitter. Das Script nutzt diese Codes, um Regen von Nicht-Regen zu unterscheiden."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/main.js" defer type="module"></script>
+<script src="js/analytics-proxy.js" async></script>
+</head>
+
+<body class="dark-mode">
+
+    <header id="header-placeholder"></header>
+    <aside id="side-menu-placeholder" aria-label="Seitenmenü"></aside>
+    <div id="modal-container" aria-label="Dialogfenster"></div>
+
+    <main id="blog-main">
+        <article class="blog-article" itemscope itemtype="https://schema.org/TechArticle">
+
+            <header class="article-header">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+                        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                            <a itemprop="item" href="index.html"><span itemprop="name">Home</span></a>
+                            <meta itemprop="position" content="1">
+                        </li>
+                        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                            <span itemprop="name">Wetter-Script Google Ads</span>
+                            <meta itemprop="position" content="2">
+                        </li>
+                    </ol>
+                </nav>
+                <h1 itemprop="headline">Wetter-Script für Google Ads <span class="article-white">Automatische Anzeigensteuerung nach Wetterlage</span></h1>
+                <div class="article-meta">
+                    <time datetime="2026-04-09" itemprop="datePublished"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 9. April 2026</time>
+                    <span class="reading-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> 8 Min. Lesezeit</span>
+                    <span class="author">Michael Kanda</span>
+                </div>
+            </header>
+
+            <!-- INTRO -->
+            <h2>Warum Wetter-Targeting in Google Ads?</h2>
+            <p>Du schaltest Anzeigen für Produkte oder Dienstleistungen, deren Nachfrage direkt vom Wetter abhängt? Dann verschwendest du Budget – jeden Tag, an dem deine Sonnen-Anzeigen bei Regen laufen (oder umgekehrt). Dieses Script löst genau dieses Problem: <strong>Es schaltet deine Anzeigengruppen automatisch nach aktueller Wetterlage um.</strong></p>
+
+            <p>Kein manuelles Prüfen, kein Dashboard-Starren. Das Script fragt stündlich die Wetterdaten ab und aktiviert die passende Anzeigengruppe – vollautomatisch, mit dreifachem API-Fallback für maximale Zuverlässigkeit.</p>
+
+            <!-- CASE STUDY -->
+            <h2>Case Study: Gastronomie mit Außenbereich</h2>
+            <p>Ein Wiener Restaurant mit großem Gastgarten. Zwei komplett verschiedene Welten, abhängig vom Wetter:</p>
+
+            <div class="info-box">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                <div>
+                    <p><strong>Sonnenschein (≥ 5°C, kein Regen)</strong></p>
+                    <p>Anzeigentexte pushen den Gastgarten: <em>„Sonne genießen auf unserer Terrasse – jetzt Tisch reservieren!"</em> – Fokus auf Outdoor-Erlebnis, Aperitivo, After-Work auf der Terrasse.</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <i class="fa-solid fa-cloud-rain" aria-hidden="true"></i>
+                <div>
+                    <p><strong>Regen</strong></p>
+                    <p>Komplett anderer Angle: <em>„Gemütlich drinnen bei Kerzenschein – Regen? Uns egal!"</em> – Fokus auf Wohlfühl-Atmosphäre, warme Küche, Cozy-Faktor.</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+                <div>
+                    <p><strong>Kalt &amp; bewölkt (kein Regen, unter 5°C)</strong></p>
+                    <p>Beide Anzeigengruppen pausiert. Weder Terrasse noch Regen-Stimmung passen – Budget wird gespart.</p>
+                </div>
+            </div>
+
+            <h3>Das Ergebnis</h3>
+            <p>Statt generischer Anzeigen, die bei jedem Wetter gleich aussehen, bekommt der potenzielle Gast genau die Botschaft, die zu seinem aktuellen Erleben passt. Die Klickrate steigt, die Relevanz stimmt – und das Werbebudget verpufft nicht an Tagen, an denen keiner auf die Terrasse will.</p>
+
+            <h3>Weitere Branchen, die profitieren</h3>
+            <p>Das Prinzip funktioniert überall, wo Wetter Kaufentscheidungen beeinflusst:</p>
+            <ul>
+                <li><strong>Autoreinigung / Waschstraßen:</strong> Sonne → „Gönn deinem Auto eine Wäsche!" | Regen → pausieren.</li>
+                <li><strong>Eisdielen &amp; Frozen Yogurt:</strong> Ab 20°C aggressive Anzeigen, darunter Budget sparen.</li>
+                <li><strong>Gartencenter &amp; Baumärkte:</strong> Frühling + Sonne → Gartenmöbel &amp; Pflanzen pushen.</li>
+                <li><strong>Lieferdienste:</strong> Regen → „Bleib drinnen, wir liefern!" – höhere Conversion bei Schlechtwetter.</li>
+                <li><strong>Freizeitparks &amp; Outdoor-Events:</strong> Nur bei gutem Wetter aktiv schalten.</li>
+                <li><strong>Fitnessstudios:</strong> Regen → „Zu nass zum Joggen? Komm zu uns!"</li>
+            </ul>
+
+            <!-- TECHNIK -->
+            <h2>So funktioniert das Script</h2>
+
+            <h3>Architektur auf einen Blick</h3>
+            <p>Das Script läuft als <strong>Google Ads Script</strong> (serverseitiges JavaScript in der Google Ads Plattform). Es braucht keinen eigenen Server, kein Hosting, keine Wartung – nur einen Zeitplan-Trigger.</p>
+
+            <ol>
+                <li><strong>Wetter abrufen</strong> – Triple-Fallback: Open-Meteo Forecast → Open-Meteo DWD-Icon → wttr.in</li>
+                <li><strong>WMO-Code auswerten</strong> – Ist es Regen? (Codes 51–99 = verschiedene Niederschlagsarten)</li>
+                <li><strong>Temperatur prüfen</strong> – Über oder unter dem konfigurierbaren Schwellenwert?</li>
+                <li><strong>Anzeigengruppen umschalten</strong> – Regen-Gruppe aktivieren ODER Sonnen-Gruppe aktivieren ODER beide pausieren.</li>
+            </ol>
+
+            <h3>Der Triple-API-Fallback</h3>
+            <p>Wetter-APIs können ausfallen. Deshalb fragt das Script drei verschiedene Endpunkte ab – erst wenn alle drei versagen, passiert nichts (fail-safe). Keine Anzeigengruppe wird versehentlich deaktiviert.</p>
+
+<pre><code>var CONFIG = {
+  LAT: 48.2082,   // Wien
+  LON: 16.3738,
+  CAMPAIGN_NAME: 'Meine Kampagne',
+  ADGROUP_SUN: 'Sonnenschein_Texte',
+  ADGROUP_RAIN: 'Regen_Texte',
+  MIN_TEMP_SUN: 5,
+  RAIN_CODES: [51,53,55,56,57,61,63,65,66,67,
+               71,73,75,77,80,81,82,85,86,95,96,99]
+};</code></pre>
+
+            <h3>WMO-Wettercodes erklärt</h3>
+            <p>Das Script nutzt die standardisierten <strong>WMO-Codes</strong> (World Meteorological Organization). Jeder Wetterzustand hat eine Nummer:</p>
+            <ul>
+                <li><strong>0–3:</strong> Klar bis bewölkt</li>
+                <li><strong>51–57:</strong> Nieselregen</li>
+                <li><strong>61–67:</strong> Regen (leicht bis gefrierend)</li>
+                <li><strong>71–77:</strong> Schneefall</li>
+                <li><strong>80–82:</strong> Regenschauer</li>
+                <li><strong>95–99:</strong> Gewitter</li>
+            </ul>
+            <p>Alle Codes ab 51 werden als „Niederschlag" gewertet → Regen-Anzeigen werden aktiviert.</p>
+
+            <h3>Einrichtung in 3 Schritten</h3>
+            <ol>
+                <li><strong>Kampagnen-Struktur:</strong> Erstelle eine Kampagne mit zwei Anzeigengruppen – eine für Sonnenschein-Texte, eine für Regen-Texte. Die Namen müssen exakt mit den CONFIG-Werten übereinstimmen.</li>
+                <li><strong>Script einfügen:</strong> Google Ads → Tools → Scripts → Neues Script. Den kompletten Code einfügen und CONFIG anpassen (Koordinaten, Kampagnenname, Gruppennamen).</li>
+                <li><strong>Zeitplan setzen:</strong> Stündlichen Trigger einrichten. Das Script loggt jeden Lauf sauber mit Emoji-Prefix – du siehst sofort, was passiert ist.</li>
+            </ol>
+
+            <!-- DAS VOLLSTÄNDIGE SCRIPT -->
+            <h2>Das vollständige Script</h2>
+            <p>Kopieren, CONFIG anpassen, fertig. Keine Dependencies, kein API-Key nötig.</p>
+
+<pre><code>var CONFIG = {
+  LAT: 48.2082,
+  LON: 16.3738,
+  CAMPAIGN_NAME: 'AAA New Setup Autoreinigung 2023',
+  ADGROUP_SUN: 'Sonnenschein_Texte',
+  ADGROUP_RAIN: 'Regen_Texte',
+  MIN_TEMP_SUN: 5,
+  RAIN_CODES: [51,53,55,56,57,61,63,65,66,67,
+               71,73,75,77,80,81,82,85,86,95,96,99]
+};
+
+function main() {
+  var weather = getWeather();
+  if (weather === null) {
+    Logger.log("⚠️ Wetter konnte nicht abgerufen werden.");
+    return;
+  }
+
+  var campaignIterator = AdsApp.campaigns()
+    .withCondition("Name = '" + CONFIG.CAMPAIGN_NAME + "'")
+    .get();
+
+  if (!campaignIterator.hasNext()) {
+    Logger.log("❌ Kampagne nicht gefunden.");
+    return;
+  }
+
+  var campaign = campaignIterator.next();
+  var sunGroup = getAdGroup(campaign, CONFIG.ADGROUP_SUN);
+  var rainGroup = getAdGroup(campaign, CONFIG.ADGROUP_RAIN);
+
+  if (!sunGroup || !rainGroup) {
+    Logger.log("❌ Ad Group nicht gefunden.");
+    return;
+  }
+
+  var isRain = CONFIG.RAIN_CODES.indexOf(weather.code) &gt; -1;
+
+  if (isRain) {
+    rainGroup.enable();
+    sunGroup.pause();
+    Logger.log("🌧️ Regen-Anzeigen AKTIV");
+  } else if (weather.temp &gt;= CONFIG.MIN_TEMP_SUN) {
+    sunGroup.enable();
+    rainGroup.pause();
+    Logger.log("☀️ Sonnen-Anzeigen AKTIV");
+  } else {
+    sunGroup.pause();
+    rainGroup.pause();
+    Logger.log("☁️ BEIDE PAUSIERT");
+  }
+}
+
+function getAdGroup(campaign, name) {
+  var iter = campaign.adGroups()
+    .withCondition("Name = '" + name + "'").get();
+  return iter.hasNext() ? iter.next() : null;
+}
+
+function getWeather() {
+  var urls = [
+    "https://api.open-meteo.com/v1/forecast?latitude="
+      + CONFIG.LAT + "&amp;longitude=" + CONFIG.LON
+      + "&amp;current=weather_code,temperature_2m",
+    "https://api.open-meteo.com/v1/dwd-icon?latitude="
+      + CONFIG.LAT + "&amp;longitude=" + CONFIG.LON
+      + "&amp;current=weather_code,temperature_2m"
+  ];
+  for (var i = 0; i &lt; urls.length; i++) {
+    try {
+      var r = UrlFetchApp.fetch(urls[i],
+        { muteHttpExceptions: true });
+      if (r.getResponseCode() === 200) {
+        var j = JSON.parse(r.getContentText());
+        return {
+          code: j.current.weather_code,
+          temp: j.current.temperature_2m
+        };
+      }
+    } catch (e) {
+      Logger.log("⚠️ API " + (i+1) + " Fehler: " + e.message);
+    }
+  }
+  // Fallback: wttr.in
+  try {
+    var resp = UrlFetchApp.fetch(
+      "https://wttr.in/" + CONFIG.LAT + ","
+      + CONFIG.LON + "?format=j1",
+      { muteHttpExceptions: true });
+    if (resp.getResponseCode() === 200) {
+      var d = JSON.parse(resp.getContentText());
+      var c = d.current_condition[0];
+      return {
+        code: mapWwtToWmo(parseInt(c.weatherCode, 10)),
+        temp: parseFloat(c.temp_C)
+      };
+    }
+  } catch (e) {}
+  return null;
+}
+
+function mapWwtToWmo(wwCode) {
+  var rainCodes = [176,263,266,281,284,293,296,299,
+    302,305,308,311,314,317,320,323,326,329,332,
+    335,338,350,353,356,359,362,365,368,371,374,
+    377,386,389,392,395];
+  return rainCodes.indexOf(wwCode) &gt; -1 ? 61 : 0;
+}</code></pre>
+
+            <div class="expert-tip">
+                <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+                <div>
+                    <p><strong>Tipp:</strong> Setze den Trigger auf stündlich. Das Script loggt jeden Lauf mit Emoji-Prefix (☀️/🌧️/☁️) – du siehst im Script-Log sofort, was passiert ist, ohne die Kampagne öffnen zu müssen.</p>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <section class="faq-cards-section" aria-label="Häufige Fragen">
+                <h2>Häufige Fragen</h2>
+                <div class="faq-cards-grid">
+                    <div class="faq-card">
+                        <div class="faq-card-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+                        <div class="faq-card-content">
+                            <span class="faq-card-category">Technik</span>
+                            <h2>Welche Wetter-API nutzt das Script?</h2>
+                            <p>Open-Meteo als primäre API (kostenlos, kein API-Key), DWD-Icon als zweiter Endpunkt und wttr.in als Fallback – ein Triple-Fallback-System.</p>
+                        </div>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-card-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></div>
+                        <div class="faq-card-content">
+                            <span class="faq-card-category">Anwendung</span>
+                            <h2>Funktioniert das auch für andere Branchen?</h2>
+                            <p>Ja. Autoreinigung, Freizeitparks, Gartencenter, Lieferdienste, Eisdielen – überall, wo Wetter das Kaufverhalten beeinflusst.</p>
+                        </div>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-card-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+                        <div class="faq-card-content">
+                            <span class="faq-card-category">Technik</span>
+                            <h2>Was sind WMO-Wettercodes?</h2>
+                            <p>Standardisierte Zahlenwerte für Wetterphänomene. Code 0 = klar, 61 = Regen, 95 = Gewitter. Das Script nutzt sie zur Regen-Erkennung.</p>
+                        </div>
+                    </div>
+                    <div class="faq-card">
+                        <div class="faq-card-icon"><i class="fa-solid fa-coins" aria-hidden="true"></i></div>
+                        <div class="faq-card-content">
+                            <span class="faq-card-category">Kosten</span>
+                            <h2>Kostet die Wetter-API etwas?</h2>
+                            <p>Nein. Open-Meteo ist kostenlos und braucht keinen API-Key. Auch wttr.in als Fallback ist frei nutzbar.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="cta-section">
+                <h2>Script anpassen lassen?</h2>
+                <p>Du willst das Wetter-Script für deine Branche, deine Stadt oder dein Kampagnen-Setup konfigurieren? Meld dich.</p>
+                <a href="index.html#michael" class="cta-button">Kontakt aufnehmen</a>
+            </section>
+
+            <!-- RELATED ARTICLES -->
+            <aside class="related-articles" aria-labelledby="related-heading">
+                <h2 id="related-heading">Weiterlesen</h2>
+                <div class="related-grid">
+                    <a href="data-peak-dashboard.html" class="related-card">
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        <div class="related-card-content">
+                            <span class="related-card-category">Tool</span>
+                            <h3>DataPeak: KI-Dashboard für SEO-Insights</h3>
+                            <p>GSC und GA4 in einem Dashboard – mit KI-Analyse statt 10 offener Tabs.</p>
+                        </div>
+                    </a>
+                    <a href="seo-wunderkiste.html" class="related-card">
+                        <i class="fa-solid fa-toolbox" aria-hidden="true"></i>
+                        <div class="related-card-content">
+                            <span class="related-card-category">Tool</span>
+                            <h3>SEO Wunderkiste: 17 Plugins in einem</h3>
+                            <p>Modulares WordPress-Plugin für Caching, Bildoptimierung und Security.</p>
+                        </div>
+                    </a>
+                    <a href="ki-traffic-messen.html" class="related-card">
+                        <i class="fa-solid fa-robot" aria-hidden="true"></i>
+                        <div class="related-card-content">
+                            <span class="related-card-category">Analytics</span>
+                            <h3>KI-Traffic in GA4 sichtbar machen</h3>
+                            <p>ChatGPT-Besucher konvertieren 4× besser – aber GA4 versteckt sie.</p>
+                        </div>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- ARTICLE FOOTER -->
+            <footer class="article-footer">
+                <a href="index.html" class="back-to-blog">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Zurück zur Startseite
+                </a>
+            </footer>
+
+        </article>
+    </main>
+
+    <div id="footer-placeholder"></div>
+</body>
+</html>
