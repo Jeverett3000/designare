@@ -51,6 +51,7 @@ const articleFiles = [
     'css/author-box.css',
     'css/ai-visibility.css',
     'css/crawl-anim.css',
+    'css/wetter-ads-anim.css',
     'css/ki-traffic-anim.css'
 ];
 
