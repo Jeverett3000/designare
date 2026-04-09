@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const domainInput = document.getElementById('domain-input');
     const industryInput = document.getElementById('industry-input');
     const brandInput = document.getElementById('brand-input');
+    const locationInput = document.getElementById('location-input');
     const submitBtn = document.getElementById('submit-btn');
     const resultsContainer = document.getElementById('results-container');
     const loadingOverlay = document.getElementById('loading-overlay');
@@ -228,7 +229,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 body: JSON.stringify({
                     domain: domain || null,
                     industry: industryInput.value.trim() || null,
-                    brandName: brandInput?.value.trim() || null
+                    brandName: brandInput?.value.trim() || null,
+                    standort: locationInput?.value.trim() || null
                 }),
                 signal
             });
