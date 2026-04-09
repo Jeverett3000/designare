@@ -28,6 +28,19 @@ const redis = Redis.fromEnv();
 
 const DAILY_LIMIT = 3;
 
+// Erkennt ob die Antwort eine "nicht gefunden"-Aussage ist
+function isNegativeResponse(text) {
+  const lower = text.toLowerCase();
+  const negativePatterns = [
+    'keine informationen', 'keine ergebnisse', 'keine bewertungen',
+    'nicht gefunden', 'nicht bekannt', 'nichts gefunden', 'nichts bekannt',
+    'habe ich keine', 'liegen mir keine', 'sind mir keine',
+    'konnte ich nicht finden', 'keine daten', 'keine treffer',
+    'no information', 'not found', 'no results'
+  ];
+  return negativePatterns.some(p => lower.includes(p));
+}
+
 // =================================================================
 // MAIN HANDLER
 // =================================================================
@@ -48,9 +61,11 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { domain, industry, brandName } = req.body;
+    const { domain, industry, brandName, standort } = req.body;
     
     const cleanBrand = brandName?.trim() || null;
+    const cleanStandort = standort?.trim() || null;
+    const locationHint = cleanStandort ? ` Standort/Region: ${cleanStandort}.` : '';
     
     // Domain ODER Firmenname muss angegeben sein
     let cleanDomain = null;
@@ -77,7 +92,8 @@ export default async function handler(req, res) {
     // → alte Einträge werden automatisch ignoriert (und nach 24h von Redis gelöscht)
     // =================================================================
     const brandSuffix = cleanBrand ? `:${cleanBrand.toLowerCase().replace(/\s+/g, '-')}` : '';
-    const cacheKey = `visibility_${CACHE_VERSION}:${cleanDomain || 'brand'}${brandSuffix}`;
+    const locationSuffix = cleanStandort ? `:${cleanStandort.toLowerCase().replace(/\s+/g, '-')}` : '';
+    const cacheKey = `visibility_${CACHE_VERSION}:${cleanDomain || 'brand'}${brandSuffix}${locationSuffix}`;
     try {
       const cachedResult = await redis.get(cacheKey);
       if (cachedResult) {
@@ -266,7 +282,7 @@ export default async function handler(req, res) {
     let knowledgeResponse = '';
     try {
       const brandHint = (companyName && hasDomain) ? ` (auch bekannt als "${companyName}")` : '';
-      const knowledgePrompt = `Suche nach **${searchLabel}**${brandHint} und beschreibe kurz:
+      const knowledgePrompt = `Suche nach **${searchLabel}**${brandHint} und beschreibe kurz:${locationHint}
 - Was bietet dieses${hasDomain ? 's Unternehmen' : ' Person/Unternehmen'} an? (Produkte/Dienstleistungen)
 - In welcher Branche ist ${hasDomain ? 'es' : 'sie/es'} tätig?
 - Wo ist der Standort?
@@ -298,7 +314,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
       
       // Firmenname-Match (für Brand-Only UND als Domain-Fallback)
       if (!mentioned && companyName) {
-        if (plainKnowledge.toLowerCase().includes(companyName.toLowerCase())) {
+        if (plainKnowledge.toLowerCase().includes(companyName.toLowerCase()) && !isNegativeResponse(plainKnowledge)) {
           mentioned = true;
           console.log(`   → Firmenname-Match (Knowledge): "${companyName}" gefunden`);
         }
@@ -357,7 +373,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
     const companyHint = (companyName && hasDomain) ? `\n\nHINWEIS: Das Unternehmen ist auch bekannt als "${companyName}". Suche auch unter diesem Namen nach Bewertungen.` : '';
     
     try {
-      const reviewsPrompt = `Suche nach Bewertungen und Rezensionen zu **${searchLabel}**.${companyHint}
+      const reviewsPrompt = `Suche nach Bewertungen und Rezensionen zu **${searchLabel}**.${locationHint}${companyHint}
 
 Prüfe: Google Reviews, Trustpilot, ProvenExpert, Kununu und ähnliche Plattformen.
 
@@ -391,7 +407,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung wie "Okay" oder "Ich we
       // Firmenname-Fallback
       if (!mentioned && companyName) {
         const plainText = stripHTML(text).toLowerCase();
-        if (plainText.includes(companyName.toLowerCase())) {
+        if (plainText.includes(companyName.toLowerCase()) && !isNegativeResponse(plainText)) {
           mentioned = true;
           console.log(`   → Firmenname-Match (Reviews): "${companyName}" gefunden`);
         }
@@ -434,7 +450,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung wie "Okay" oder "Ich we
     
     try {
       const mentionsPrompt = hasDomain 
-        ? `Suche nach EXTERNEN Erwähnungen von **${cleanDomain}** auf ANDEREN Websites.${mentionsCompanyHint}
+        ? `Suche nach EXTERNEN Erwähnungen von **${cleanDomain}** auf ANDEREN Websites.${locationHint}${mentionsCompanyHint}
 
 WICHTIG: 
 - NUR Erwähnungen auf FREMDEN Domains zählen!
@@ -453,7 +469,7 @@ Falls nichts auf fremden Websites gefunden: "Zu **${cleanDomain}** wurden keine 
 
 Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
 WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`
-        : `Suche nach Erwähnungen von **${searchLabel}** im Internet.
+        : `Suche nach Erwähnungen von **${searchLabel}** im Internet.${locationHint}
 
 Prüfe:
 - Branchenverzeichnisse (Herold, WKO, Gelbe Seiten, etc.)
@@ -487,7 +503,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
       
       if (!mentioned && companyName) {
         const plainText = stripHTML(text).toLowerCase();
-        if (plainText.includes(companyName.toLowerCase())) {
+        if (plainText.includes(companyName.toLowerCase()) && !isNegativeResponse(plainText)) {
           mentioned = true;
           console.log(`   → Firmenname-Match (Mentions): "${companyName}" gefunden`);
         }
@@ -545,7 +561,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
           id: 'chatgpt_knowledge',
           description: 'Bekanntheit (ChatGPT)',
           prompt: hasDomain 
-            ? `Was weißt du über die Website ${cleanDomain}${chatGptCompanyHint}? Beschreibe kurz:
+            ? `Was weißt du über die Website ${cleanDomain}${chatGptCompanyHint}?${locationHint} Beschreibe kurz:
 - Was bietet dieses Unternehmen an?
 - In welcher Branche ist es tätig?
 - Wo ist der Standort?
@@ -555,7 +571,7 @@ Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
 Falls du nichts weißt: "Zu **${cleanDomain}** habe ich keine Informationen."
 
 WICHTIG: Beginne DIREKT mit dem Inhalt.`
-            : `Was weißt du über **${searchLabel}**? Beschreibe kurz:
+            : `Was weißt du über **${searchLabel}**?${locationHint} Beschreibe kurz:
 - Was bietet diese Person / dieses Unternehmen an?
 - In welcher Branche ist sie/es tätig?
 - Wo ist der Standort?
@@ -586,7 +602,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
           }
           
           if (!mentioned && companyName) {
-            if (stripHTML(text).toLowerCase().includes(companyName.toLowerCase())) {
+            if (stripHTML(text).toLowerCase().includes(companyName.toLowerCase()) && !isNegativeResponse(stripHTML(text))) {
               mentioned = true;
               console.log(`   → Firmenname-Match (ChatGPT): "${companyName}" gefunden`);
             }
