@@ -2,6 +2,10 @@
 import * as brevo from '@getbrevo/brevo';
 import { trackVisibilityEmail } from './evita-track.js';
 import { emailShell, esc } from './email-template.js';
+import { Redis } from '@upstash/redis';
+import { CACHE_VERSION } from './vis-constants.js';
+
+const redis = Redis.fromEnv();
 
 // =================================================================
 // E-Mail-Validierung
@@ -24,14 +28,34 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ success: false, message: 'Method not allowed' });
 
   try {
-    const { email, domain, industry, score, domainAnalysis, aiTests, competitors, recommendations, timestamp } = req.body || {};
+    const { email, domain, brandName, standort, industry } = req.body || {};
 
     if (!isValidEmail(email)) {
       return res.status(400).json({ success: false, message: 'Ungültige E-Mail-Adresse' });
     }
-    if (!domain || !score) {
+    if (!domain && !brandName) {
       return res.status(400).json({ success: false, message: 'Fehlende Auswertungsdaten' });
     }
+
+    // Fix 1: Report-Daten aus Redis laden statt Client-Daten zu vertrauen
+    const cleanBrand = brandName?.trim() || null;
+    const cleanStandort = standort?.trim() || null;
+    const cleanIndustry = industry?.trim() || null;
+    const cleanDomain = domain?.trim()?.toLowerCase() || null;
+    
+    const brandSuffix = cleanBrand ? `:${cleanBrand.toLowerCase().replace(/\s+/g, '-')}` : '';
+    const locationSuffix = cleanStandort ? `:${cleanStandort.toLowerCase().replace(/\s+/g, '-')}` : '';
+    const industrySuffix = cleanIndustry ? `:${cleanIndustry.toLowerCase().replace(/\s+/g, '-')}` : '';
+    const cacheKey = `visibility_${CACHE_VERSION}:${cleanDomain || 'brand'}${brandSuffix}${locationSuffix}${industrySuffix}`;
+    
+    const cachedResult = await redis.get(cacheKey);
+    if (!cachedResult) {
+      return res.status(404).json({ success: false, message: 'Keine Auswertung gefunden. Bitte führe zuerst einen Check durch.' });
+    }
+
+    // Verifizierte Daten aus dem Cache verwenden
+    const { score, domainAnalysis, aiTests, competitors, recommendations, timestamp } = cachedResult;
+    const domain = cachedResult.domain || cleanDomain || cleanBrand;
 
     // =================================================================
     // TEMPLATE DATA
@@ -202,7 +226,7 @@ export default async function handler(req, res) {
     await apiInstance.sendTransacEmail(sendSmtpEmail);
     console.log(`📧 Visibility-Report gesendet an ${email.replace(/(.{2}).*(@.*)/, '$1***$2')} für ${domain}`);
 
-    await trackVisibilityEmail({ domain, email: email.trim(), score: scoreTotal, scoreLabel, industry: industry || null });
+    await trackVisibilityEmail({ domain, email: email.trim(), score: scoreTotal, scoreLabel, industry: cachedResult.industry || null });
 
     return res.status(200).json({ success: true });
 
