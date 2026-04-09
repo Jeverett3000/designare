@@ -25,6 +25,8 @@
     <link rel="stylesheet" href="css/ai-visibility-dual-ki.css">
     <link rel="stylesheet" href="css/ai-hero-eyes.css">
     
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" defer></script>
+    
     <link rel="canonical" href="https://designare.at/ki-sichtbarkeit"/>
 
 <script type="application/ld+json">
@@ -57,7 +59,7 @@
       "url": "https://designare.at/ki-sichtbarkeit",
       "image": "https://designare.at/images/ki-sichtbarkeits-check.webp",
       "datePublished": "2026-01-17",
-      "dateModified": "2026-01-17",
+      "dateModified": "2026-04-09",
       "about": { "@id": "https://designare.at/ki-sichtbarkeit#app" },
       "author": {
         "@type": "Person",
@@ -441,7 +443,7 @@
                 <h2>KI-Sichtbarkeit professionell optimieren?</h2>
                 <p>Der Check zeigt nur den Ist-Zustand. Wenn du Unterstützung bei der Umsetzung der Empfehlungen brauchst – von Schema.org bis <a href="https://designare.at/geo-seo" title="GEO: So landest du in KI-Antworten von ChatGPT & Co.">Content-Strategie</a>:</p>
                 
-                <button onclick="document.getElementById('contact-modal').classList.add('visible')" class="cta-button-blog">
+                <button id="cta-contact-btn" class="cta-button-blog">
                     <i class="fa-regular fa-paper-plane"></i> Frag Michael 
                 </button>
             </section>
@@ -462,6 +464,9 @@
   b.addEventListener('input',toggle);
   toggle();
 })();
+document.getElementById('cta-contact-btn')?.addEventListener('click', function() {
+  document.getElementById('contact-modal')?.classList.add('visible');
+});
 </script>
 </body>
 </html>
