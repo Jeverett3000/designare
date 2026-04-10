@@ -469,7 +469,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
         try {
           console.log(`🤖 ChatGPT Test: ${test.description}...`);
           
-         const rawText = await chatGPTQuery(test.prompt, { useSearch: true });
+          const rawText = await chatGPTQuery(test.prompt, { useSearch: true });
           const text = formatResponseText(rawText);
           
           let mentioned = false;
