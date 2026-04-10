@@ -79,15 +79,15 @@ h3 .engine-badge {
     }
 }
 
+/* Mobile engine labels: hidden on desktop */
+.mobile-label {
+    display: none;
+}
+
 /* Mobile: Comparison Table → Card Layout */
 @media (max-width: 600px) {
     .comparison-table-wrapper {
         overflow-x: visible;
-    }
-
-    .comparison-table {
-        border-collapse: separate;
-        border-spacing: 0;
     }
 
     .comparison-table thead {
@@ -110,9 +110,7 @@ h3 .engine-badge {
         padding: 14px 16px;
     }
 
-    /* Row label (Test name) */
-    .comparison-table tbody tr td:nth-child(1) {
-        text-align: left !important;
+    .comparison-table tbody tr td:first-child {
         font-size: 1rem;
         font-weight: 600;
         color: #e0e0e0;
@@ -121,28 +119,24 @@ h3 .engine-badge {
         margin-bottom: 6px;
     }
 
-    /* Both data cells: Gemini (child 2) and ChatGPT (child 3) */
-    .comparison-table tbody tr td:nth-child(2),
-    .comparison-table tbody tr td:nth-child(3) {
+    .comparison-td {
         text-align: left !important;
         padding: 8px 0 4px 0 !important;
         border-bottom: none !important;
     }
 
-    /* Separator between Gemini and ChatGPT */
-    .comparison-table tbody tr td:nth-child(3) {
-        border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    .comparison-td[data-engine="chatgpt"] {
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
         margin-top: 4px;
+        padding-top: 8px !important;
     }
 
-    /* Hide <br> between pill and sentiment */
-    .comparison-table tbody tr td br {
+    .comparison-td br {
         display: none;
     }
 
-    /* Engine labels */
-    .comparison-table tbody tr td:nth-child(2)::before,
-    .comparison-table tbody tr td:nth-child(3)::before {
+    /* Show mobile labels */
+    .mobile-label {
         display: inline-block;
         font-size: 0.65rem;
         font-weight: 700;
@@ -155,13 +149,11 @@ h3 .engine-badge {
         vertical-align: middle;
     }
 
-    .comparison-table tbody tr td:nth-child(2)::before {
-        content: 'GEMINI';
+    .mobile-label.engine-gemini {
         background: #4285f4;
     }
 
-    .comparison-table tbody tr td:nth-child(3)::before {
-        content: 'CHATGPT';
+    .mobile-label.engine-chatgpt {
         background: #10a37f;
     }
 }
