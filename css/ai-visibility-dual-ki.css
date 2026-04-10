@@ -108,57 +108,61 @@ h3 .engine-badge {
         border-radius: 10px;
         margin-bottom: 12px;
         padding: 14px 16px;
-        overflow: hidden;
     }
 
-    .comparison-td-left {
+    /* Row label (Test name) */
+    .comparison-table tbody tr td:nth-child(1) {
         text-align: left !important;
         font-size: 1rem;
         font-weight: 600;
         color: #e0e0e0;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
         padding: 0 0 10px 0 !important;
-        margin-bottom: 10px;
+        margin-bottom: 6px;
     }
 
-    .comparison-td {
+    /* Both data cells: Gemini (child 2) and ChatGPT (child 3) */
+    .comparison-table tbody tr td:nth-child(2),
+    .comparison-table tbody tr td:nth-child(3) {
         text-align: left !important;
-        padding: 8px 0 8px 0 !important;
+        padding: 8px 0 4px 0 !important;
         border-bottom: none !important;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px;
     }
 
-    /* Engine labels via ::before */
-    .comparison-td::before {
+    /* Separator between Gemini and ChatGPT */
+    .comparison-table tbody tr td:nth-child(3) {
+        border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+        margin-top: 4px;
+    }
+
+    /* Hide <br> between pill and sentiment */
+    .comparison-table tbody tr td br {
+        display: none;
+    }
+
+    /* Engine labels */
+    .comparison-table tbody tr td:nth-child(2)::before,
+    .comparison-table tbody tr td:nth-child(3)::before {
         display: inline-block;
-        font-size: 0.7rem;
+        font-size: 0.65rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         padding: 2px 8px;
         border-radius: 4px;
         color: #fff;
-        min-width: 60px;
-        text-align: center;
-        flex-shrink: 0;
+        margin-right: 8px;
+        vertical-align: middle;
     }
 
-    .comparison-td:nth-child(2)::before {
+    .comparison-table tbody tr td:nth-child(2)::before {
         content: 'GEMINI';
         background: #4285f4;
     }
 
-    .comparison-td:nth-child(3)::before {
+    .comparison-table tbody tr td:nth-child(3)::before {
         content: 'CHATGPT';
         background: #10a37f;
-    }
-
-    /* Hide the <br> between status pill and sentiment */
-    .comparison-td br {
-        display: none;
     }
 }
 
