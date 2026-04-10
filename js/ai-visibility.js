@@ -479,11 +479,13 @@ document.addEventListener('DOMContentLoaded', function() {
                                         <i class="fa-solid fa-magnifying-glass comparison-icon"></i>
                                         Bekanntheit
                                     </td>
-                                    <td class="comparison-td">
+                                    <td class="comparison-td" data-engine="gemini">
+                                        <span class="mobile-label engine-gemini">GEMINI</span>
                                         ${statusPill(geminiKnowledge)}
                                         <br>${sentimentDot(geminiKnowledge)}
                                     </td>
-                                    <td class="comparison-td">
+                                    <td class="comparison-td" data-engine="chatgpt">
+                                        <span class="mobile-label engine-chatgpt">CHATGPT</span>
                                         ${statusPill(chatgptKnowledge)}
                                         <br>${sentimentDot(chatgptKnowledge)}
                                     </td>
@@ -493,11 +495,13 @@ document.addEventListener('DOMContentLoaded', function() {
                                         <i class="fa-solid fa-star comparison-icon"></i>
                                         Reputation
                                     </td>
-                                    <td class="comparison-td">
+                                    <td class="comparison-td" data-engine="gemini">
+                                        <span class="mobile-label engine-gemini">GEMINI</span>
                                         ${statusPill(geminiReputation)}
                                         <br>${sentimentDot(geminiReputation)}
                                     </td>
-                                    <td class="comparison-td">
+                                    <td class="comparison-td" data-engine="chatgpt">
+                                        <span class="mobile-label engine-chatgpt">CHATGPT</span>
                                         <span class="comparison-na">nur Gemini</span>
                                     </td>
                                 </tr>
@@ -506,11 +510,13 @@ document.addEventListener('DOMContentLoaded', function() {
                                         <i class="fa-solid fa-link comparison-icon"></i>
                                         Ext. Erwähnungen
                                     </td>
-                                    <td class="comparison-td">
+                                    <td class="comparison-td" data-engine="gemini">
+                                        <span class="mobile-label engine-gemini">GEMINI</span>
                                         ${statusPill(geminiExternal)}
                                         <br>${sentimentDot(geminiExternal)}
                                     </td>
-                                    <td class="comparison-td">
+                                    <td class="comparison-td" data-engine="chatgpt">
+                                        <span class="mobile-label engine-chatgpt">CHATGPT</span>
                                         <span class="comparison-na">nur Gemini</span>
                                     </td>
                                 </tr>
