@@ -610,18 +610,18 @@ document.addEventListener('DOMContentLoaded', function() {
             const chatgptInsightClass = chatgptKnown ? 'chatgpt-insight-positive' : 'chatgpt-insight-negative';
             const chatgptInsightIcon = chatgptKnown ? '🟢' : '⚠';
             const chatgptInsightTitle = chatgptKnown 
-                ? 'In ChatGPTs Wissensbasis bekannt' 
-                : 'Nicht in ChatGPTs Wissensbasis';
+                ? 'Von ChatGPT gefunden' 
+                : 'Von ChatGPT nicht gefunden';
             const chatgptInsightText = chatgptKnown 
-                ? 'ChatGPT kennt dein Unternehmen. Du bist auch für ChatGPT-Nutzer sichtbar.'
+                ? 'ChatGPT findet dein Unternehmen. Du bist auch für ChatGPT-Nutzer sichtbar.'
                 : data.hasDomain 
-                    ? 'ChatGPT kennt deine Domain nicht. Nutzer von ChatGPT sehen bei Branchenanfragen nur deine Konkurrenten. Mehr externe Erwähnungen und strukturierte Daten können helfen.'
-                    : 'ChatGPT kennt diesen Namen nicht. Nutzer von ChatGPT sehen bei Branchenanfragen nur deine Konkurrenten. Mehr externe Erwähnungen, eine eigene Website und strukturierte Daten können helfen.';
+                    ? 'ChatGPT findet deine Domain nicht. Nutzer von ChatGPT sehen bei Branchenanfragen nur deine Konkurrenten. Mehr externe Erwähnungen und strukturierte Daten können helfen.'
+                    : 'ChatGPT findet diesen Namen nicht. Nutzer von ChatGPT sehen bei Branchenanfragen nur deine Konkurrenten. Mehr externe Erwähnungen, eine eigene Website und strukturierte Daten können helfen.';
 
             html += `
                 <div class="result-section">
-                    <h3><span class="engine-badge engine-chatgpt">ChatGPT</span> Wissens-Check</h3>
-                    <p class="section-intro">ChatGPT antwortet aus seinem Trainings&shy;wissen – ohne Live-Suche:</p>
+                    <h3><span class="engine-badge engine-chatgpt">ChatGPT</span> Web-Check</h3>
+                    <p class="section-intro">ChatGPT durchsucht das Web und prüft, ob du bekannt bist:</p>
                     
                     <div class="${chatgptInsightClass}">
                         <strong>${chatgptInsightIcon} ${chatgptInsightTitle}</strong><br>
@@ -735,7 +735,7 @@ document.addEventListener('DOMContentLoaded', function() {
         html += `
             <div class="result-footer">
                 <p><i class="fa-solid fa-clock"></i> Analyse vom ${formatTimestamp(data.timestamp)}${data.cached ? ' <span class="cache-badge"><i class="fa-solid fa-bolt"></i> aus Cache</span>' : ''}</p>
-                <p class="disclaimer">Hinweis: KI-Antworten variieren. Dieser Test ist eine Momentaufnahme.${hasChatGPT ? ' ChatGPT nutzt Trainingswissen, Gemini durchsucht das Web live.' : ''}</p>
+                <p class="disclaimer">Hinweis: KI-Antworten variieren. Dieser Test ist eine Momentaufnahme.${hasChatGPT ? ' Beide KIs durchsuchen das Web live.' : ''}</p>
             </div>
         `;
 
