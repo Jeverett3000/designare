@@ -79,6 +79,66 @@ h3 .engine-badge {
     }
 }
 
+/* Mobile: Comparison Table responsive */
+@media (max-width: 600px) {
+    .comparison-table thead {
+        display: none;
+    }
+
+    .comparison-table,
+    .comparison-table tbody,
+    .comparison-table tr,
+    .comparison-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .comparison-table tr {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        margin-bottom: 12px;
+        padding: 12px 14px;
+    }
+
+    .comparison-td-left {
+        text-align: left;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #e0e0e0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+        padding: 0 0 8px 0 !important;
+        margin-bottom: 8px;
+    }
+
+    .comparison-td {
+        text-align: left;
+        padding: 6px 0 !important;
+        border-bottom: none !important;
+    }
+
+    .comparison-td::before {
+        display: inline-block;
+        margin-right: 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        min-width: 65px;
+    }
+
+    .comparison-td:nth-child(2)::before {
+        content: 'Gemini';
+        color: #4285f4;
+    }
+
+    .comparison-td:nth-child(3)::before {
+        content: 'ChatGPT';
+        color: #10a37f;
+    }
+}
+
 /* ================================================
    TEST RESPONSE: Kompakte, saubere Darstellung
    ================================================ */
