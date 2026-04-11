@@ -465,7 +465,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
         {
           id: 'chatgpt_reviews',
           description: 'Online-Reputation (ChatGPT)',
-          prompt: `Suche nach Bewertungen und Rezensionen zu **${searchLabel}**.${locationHint}${companyHint}
+          prompt: `Suche nach Bewertungen und Rezensionen zu **${searchLabel}**.${locationHint}${chatGptCompanyHint}
 
 Prüfe: Google Reviews, Trustpilot, ProvenExpert, Kununu und ähnliche Plattformen.
 
