@@ -1,11 +1,9 @@
-// api/ai-clients.js - KI-Client-Funktionen (ChatGPT, Gemini Helpers)
-
 // =================================================================
 // OPENAI / CHATGPT CLIENT
 // =================================================================
 export async function chatGPTQuery(prompt, { useSearch = false } = {}) {
   // Strategy: try Responses API (supports web search) first, then Chat Completions fallback
-  const responsesModels = ['gpt-4o-mini', 'gpt-5-nano'];
+  const responsesModels = ['gpt-4o', 'gpt-4o-mini', 'gpt-5-nano'];
 
   // --- Responses API (with optional web search) ---
   if (useSearch) {
