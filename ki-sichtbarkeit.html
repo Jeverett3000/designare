@@ -21,6 +21,20 @@
     
     <link rel="stylesheet" href="css/core.min.css">
     <link rel="stylesheet" href="css/article.min.css">
+    <style>
+        /* Neutral/Fehlend: blauer Kreis mit Minus */
+        .test-item.neutral-mentioned summary .test-status i {
+            color: #3b82f6;
+        }
+        .test-item.neutral-mentioned {
+            border-left-color: #3b82f6;
+        }
+        .test-sentiment.sentiment-fehlend,
+        .test-sentiment.sentiment-neutral {
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.15);
+        }
+    </style>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" defer></script>
     
