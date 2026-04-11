@@ -898,6 +898,57 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
     }
 
     // =================================================================
+    // Score-Range: ±8 Punkte Varianz (KI-Antworten sind nicht deterministisch)
+    // =================================================================
+    const scoreMin = Math.max(0, score - 8);
+    const scoreMax = Math.min(100, score + 8);
+
+    // =================================================================
+    // Verdict: Klartext-Erklärung was der Score bedeutet
+    // =================================================================
+    const geminiKnows = geminiTests.find(t => t.id === 'knowledge')?.mentioned;
+    const chatgptKnows = chatgptTests.find(t => t.id === 'chatgpt_knowledge')?.mentioned;
+    const geminiReviews = geminiTests.find(t => t.id === 'reviews')?.mentioned;
+    const chatgptReviews = chatgptTests.find(t => t.id === 'chatgpt_reviews')?.mentioned;
+    const geminiMentionsTest = geminiTests.find(t => t.id === 'mentions')?.mentioned;
+    const chatgptMentionsTest = chatgptTests.find(t => t.id === 'chatgpt_mentions')?.mentioned;
+    const searchTerm = hasDomain ? `nach ${detectedIndustry || cleanIndustry || 'deiner Branche'} in deiner Region` : `nach "${searchLabel}"`;
+    
+    let verdict = '';
+    if (geminiKnows && chatgptKnows) {
+      verdict = `Wenn jemand Gemini oder ChatGPT ${searchTerm} fragt, wirst du wahrscheinlich erwähnt.`;
+    } else if (geminiKnows || chatgptKnows) {
+      const knows = geminiKnows ? 'Gemini' : 'ChatGPT';
+      const doesnt = geminiKnows ? 'ChatGPT' : 'Gemini';
+      verdict = `${knows} kennt dich, aber ${doesnt} nicht. Du erreichst nur einen Teil der KI-Nutzer.`;
+    } else {
+      verdict = `Weder Gemini noch ChatGPT kennen dich. Bei Branchenanfragen werden nur deine Konkurrenten empfohlen.`;
+    }
+    
+    if (!geminiReviews && !chatgptReviews) {
+      verdict += ' Bei Fragen nach Bewertungen schweigen beide KIs — hier verlierst du Punkte.';
+    }
+    if (!geminiMentionsTest && !chatgptMentionsTest && (geminiKnows || chatgptKnows)) {
+      verdict += ' Externe Erwähnungen auf Drittseiten fehlen, das schwächt deine Autorität.';
+    }
+
+    // =================================================================
+    // Engine-Details für Frontend
+    // =================================================================
+    const engineDetails = {
+      gemini: {
+        knowledge: geminiKnows || false,
+        reviews: geminiReviews || false,
+        mentions: geminiMentionsTest || false
+      },
+      chatgpt: hasChatGPT ? {
+        knowledge: chatgptKnows || false,
+        reviews: chatgptReviews || false,
+        mentions: chatgptMentionsTest || false
+      } : null
+    };
+
+    // =================================================================
     // PHASE 4: Empfehlungen generieren
     // =================================================================
     const mentionCount = testResults.filter(t => t.mentioned).length;
@@ -910,7 +961,8 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
         description: hasDomain 
           ? 'Deine Domain wird kaum gefunden. Fokussiere auf Google Business Profile und Branchenverzeichnisse.'
           : 'Du wirst in KI-Antworten kaum gefunden. Fokussiere auf Google Business Profile, Branchenverzeichnisse und eine eigene Website.', 
-        link: '/geo-seo' 
+        link: '/geo-seo',
+        pointPotential: '+20–35 Punkte'
       });
     }
     
@@ -919,7 +971,8 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
         priority: 'hoch', 
         title: 'Schema.org Markup hinzufügen', 
         description: 'Strukturierte Daten helfen KI deine Inhalte zu verstehen.', 
-        link: '/schema-org-meta-description' 
+        link: '/schema-org-meta-description',
+        pointPotential: '+5–8 Punkte'
       });
     }
     
@@ -928,16 +981,37 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
         priority: 'hoch', 
         title: 'Online-Reputation verbessern', 
         description: 'Mehrere Tests zeigen negative Signale. Aktiv Bewertungen sammeln und auf Kritik reagieren.', 
-        link: null 
+        link: null,
+        pointPotential: '+8–15 Punkte'
       });
     }
     
-    if (positiveCount === 0 && mentionCount > 0) {
+    if (!geminiReviews && !chatgptReviews && mentionCount > 0) {
+      recommendations.push({ 
+        priority: 'hoch', 
+        title: 'Google-Bewertungen aufbauen', 
+        description: 'Keine KI findet Bewertungen zu dir. Schon 5–10 Google Reviews ändern das. Beide KIs zitieren Google Reviews als Vertrauenssignal.', 
+        link: null,
+        pointPotential: '+5–10 Punkte'
+      });
+    } else if (positiveCount === 0 && mentionCount > 0) {
       recommendations.push({ 
         priority: 'hoch', 
         title: 'Bewertungen sammeln', 
         description: 'Du wirst gefunden, aber es fehlen positive Signale. Bitte zufriedene Kunden um Reviews.', 
-        link: null 
+        link: null,
+        pointPotential: '+5–10 Punkte'
+      });
+    }
+    
+    if ((!geminiMentionsTest || !chatgptMentionsTest) && (geminiKnows || chatgptKnows)) {
+      const missing = !geminiMentionsTest && !chatgptMentionsTest ? 'Beide KIs finden' : (!geminiMentionsTest ? 'Gemini findet' : 'ChatGPT findet');
+      recommendations.push({
+        priority: 'hoch',
+        title: 'Externe Erwähnungen stärken',
+        description: `${missing} keine Erwähnungen auf Drittseiten. Gastartikel, Verzeichnisse (WKO, Herold) und Fachportale helfen.`,
+        link: null,
+        pointPotential: '+5–9 Punkte'
       });
     }
     
@@ -952,7 +1026,8 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
         priority: missingEEAT.length >= 2 ? 'hoch' : 'mittel', 
         title: 'E-E-A-T Signale stärken', 
         description: `Fehlend: ${missingEEAT.join(', ')}. Diese Informationen helfen KI-Systemen, dein Unternehmen als vertrauenswürdig einzustufen.`, 
-        link: null 
+        link: null,
+        pointPotential: `+${missingEEAT.length * 2}–${missingEEAT.length * 3} Punkte`
       });
     }
     } else {
@@ -960,7 +1035,8 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
         priority: 'hoch',
         title: 'Eigene Website erstellen',
         description: 'Eine professionelle Website mit Schema.org Markup, Über-uns-Seite und Impressum stärkt deine KI-Sichtbarkeit enorm.',
-        link: null
+        link: null,
+        pointPotential: '+15–25 Punkte'
       });
     }
     
@@ -972,7 +1048,8 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
         priority: 'mittel', 
         title: 'ChatGPT-Sichtbarkeit verbessern', 
         description: 'Gemini kennt dich, aber ChatGPT nicht. Mehr externe Erwähnungen, Wikipedia-Einträge und strukturierte Daten helfen.', 
-        link: null 
+        link: null,
+        pointPotential: '+10–20 Punkte'
       });
     }
     
@@ -981,7 +1058,8 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
         priority: 'mittel', 
         title: 'Google/Gemini-Sichtbarkeit verbessern', 
         description: 'ChatGPT kennt dich, aber Gemini nicht. Google Business Profile und Schema.org Markup sind entscheidend.', 
-        link: '/schema-org-meta-description'
+        link: '/schema-org-meta-description',
+        pointPotential: '+10–20 Punkte'
       });
     }
 
@@ -1033,11 +1111,13 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
       hasDomain,
       timestamp: new Date().toISOString(),
       score: { 
-        total: score, 
+        total: score,
+        range: { min: scoreMin, max: scoreMax },
         category: scoreCategory, 
         label: scoreCategoryLabel, 
         color: scoreCategoryColor, 
-        breakdown: scoreBreakdown 
+        breakdown: scoreBreakdown,
+        verdict
       },
       domainAnalysis: {
         title: domainAnalysis.title,
@@ -1051,6 +1131,7 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
         crawlError: domainAnalysis.crawlError
       },
       aiTests: testResults,
+      engineDetails,
       competitors: allCompetitors,
       recommendations,
       meta: { 
