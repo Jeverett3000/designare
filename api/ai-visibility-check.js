@@ -784,12 +784,29 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
     const allTests = testResults.filter(t => t.sentiment !== 'fehler');
     
     const weights = hasChatGPT ? SCORE_WEIGHTS.withChatGPT : SCORE_WEIGHTS.withoutChatGPT;
+    const tw = SCORE_WEIGHTS.testWeights;
     
-    // Gemini Sichtbarkeit
+    // Helper: gewichteten Engine-Score berechnen
+    function calcEngineScore(tests, engineMaxPoints, testTypeMap) {
+      let weightedSum = 0;
+      let totalWeight = 0;
+      for (const [testId, weight] of Object.entries(testTypeMap)) {
+        const test = tests.find(t => t.id === testId);
+        if (test && test.sentiment !== 'fehler') {
+          totalWeight += weight;
+          if (test.mentioned) weightedSum += weight;
+        }
+      }
+      return totalWeight > 0 ? Math.round((weightedSum / totalWeight) * engineMaxPoints) : 0;
+    }
+    
+    // Gemini Sichtbarkeit (gewichtet: Bekanntheit 60%, Erwähnungen 25%, Reputation 15%)
     const geminiMentions = geminiTests.filter(t => t.mentioned).length;
-    const geminiMentionScore = geminiTests.length > 0 
-      ? Math.round((geminiMentions / geminiTests.length) * weights.gemini) 
-      : 0;
+    const geminiMentionScore = calcEngineScore(geminiTests, weights.gemini, {
+      knowledge: tw.knowledge,
+      mentions: tw.mentions,
+      reviews: tw.reviews,
+    });
     score += geminiMentionScore;
     scoreBreakdown.push({
       category: 'Gemini Sichtbarkeit',
@@ -803,7 +820,11 @@ WICHTIG: Beginne DIREKT mit dem Inhalt, keine Einleitung.`;
       const workingChatgptTests = chatgptTests.filter(t => t.sentiment !== 'fehler');
       if (workingChatgptTests.length > 0) {
         const chatgptMentions = workingChatgptTests.filter(t => t.mentioned).length;
-        const chatgptScore = Math.round((chatgptMentions / workingChatgptTests.length) * weights.chatgpt);
+        const chatgptScore = calcEngineScore(chatgptTests, weights.chatgpt, {
+          chatgpt_knowledge: tw.knowledge,
+          chatgpt_mentions: tw.mentions,
+          chatgpt_reviews: tw.reviews,
+        });
         score += chatgptScore;
         scoreBreakdown.push({
           category: 'ChatGPT Sichtbarkeit',
