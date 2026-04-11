@@ -34,6 +34,68 @@
             color: #3b82f6;
             background: rgba(59, 130, 246, 0.15);
         }
+
+        /* Verdict */
+        .verdict-box {
+            background: rgba(255,255,255,0.05);
+            border-left: 3px solid var(--accent-color, #f59e0b);
+            border-radius: 0 8px 8px 0;
+            padding: 1rem 1.25rem;
+        }
+        .verdict-box h4 { margin: 0 0 6px; font-size: 14px; }
+        .verdict-box p { margin: 0; font-size: 13px; color: #ccc; line-height: 1.6; }
+
+        /* Engine-Karten */
+        .engine-cards-row { display: flex; gap: 12px; }
+        .engine-detail-card {
+            flex: 1;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        .engine-detail-name {
+            font-size: 13px; font-weight: 600; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .engine-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .engine-check-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 5px 0; font-size: 13px;
+        }
+        .engine-check-label { color: #aaa; }
+        .engine-weight { font-size: 11px; color: #666; margin-left: 4px; }
+        .engine-check-icon.found { color: #22c55e; font-weight: 600; }
+        .engine-check-icon.notfound { color: #555; }
+        .engine-range-note { text-align: center; font-size: 11px; color: #666; margin-top: 10px; }
+
+        /* Empfehlungen mit Nummer + Potenzial */
+        .recommendation-card {
+            display: flex !important;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .rec-number {
+            width: 28px; height: 28px; border-radius: 50%;
+            background: rgba(59,130,246,0.15); color: #3b82f6;
+            font-size: 13px; font-weight: 600;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; margin-top: 2px;
+        }
+        .rec-content { flex: 1; }
+        .rec-potential {
+            display: inline-block; font-size: 12px; color: #22c55e; margin-top: 4px;
+        }
+        .rec-potential i { margin-right: 4px; }
+
+        /* Score-Range Schriftgröße */
+        .score-value .score-number { font-size: 22px; }
+        .score-value .score-max { display: none; }
+
+        /* Engine-Karten responsive */
+        @media (max-width: 600px) {
+            .engine-cards-row { flex-direction: column; }
+        }
     </style>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" defer></script>
