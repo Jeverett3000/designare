@@ -461,6 +461,59 @@ Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
 Falls du nichts weißt: "Zu **${searchLabel}** habe ich keine Informationen."
 
 WICHTIG: Beginne DIREKT mit dem Inhalt.`
+        },
+        {
+          id: 'chatgpt_reviews',
+          description: 'Online-Reputation (ChatGPT)',
+          prompt: `Suche nach Bewertungen und Rezensionen zu **${searchLabel}**.${locationHint}${companyHint}
+
+Prüfe: Google Reviews, Trustpilot, ProvenExpert, Kununu und ähnliche Plattformen.
+
+Fasse zusammen:
+- Bewertung (Sterne/Score)
+- Was sagen Kunden?
+- Wie viele Bewertungen gibt es?
+
+Antworte auf Deutsch. Schreibe Plattformnamen **fett**.
+Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
+Falls keine Bewertungen gefunden: "Zu **${searchLabel}** wurden keine Online-Bewertungen gefunden."
+
+WICHTIG: Beginne DIREKT mit dem Inhalt.`
+        },
+        {
+          id: 'chatgpt_mentions',
+          description: 'Externe Erwähnungen (ChatGPT)',
+          prompt: hasDomain
+            ? `Suche nach EXTERNEN Erwähnungen von **${cleanDomain}**${chatGptCompanyHint} auf ANDEREN Websites.${locationHint}
+
+WICHTIG: 
+- NUR Erwähnungen auf FREMDEN Domains zählen!
+- Unterseiten oder Artikel AUF ${cleanDomain} selbst sind KEINE externen Erwähnungen.
+
+Prüfe:
+- Branchenverzeichnisse (Herold, WKO, Gelbe Seiten, etc.)
+- Artikel und Blogs auf ANDEREN Websites
+- Social Media Profile (LinkedIn, XING, Facebook, etc.)
+- Bewertungsportale und Verzeichnisse
+
+Liste die gefundenen EXTERNEN Erwähnungen auf. Schreibe Quellennamen **fett**.
+Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
+Falls nichts gefunden: "Zu **${cleanDomain}** wurden keine externen Erwähnungen gefunden."
+
+WICHTIG: Beginne DIREKT mit dem Inhalt.`
+            : `Suche nach Erwähnungen von **${searchLabel}** im Internet.${locationHint}
+
+Prüfe:
+- Branchenverzeichnisse (Herold, WKO, Gelbe Seiten, etc.)
+- Artikel und Blogs
+- Social Media Profile (LinkedIn, XING, Facebook, etc.)
+- Bewertungsportale und Verzeichnisse
+
+Liste die gefundenen Erwähnungen auf. Schreibe Quellennamen **fett**.
+Fokus auf den DACH-Raum (Deutschland, Österreich, Schweiz).
+Falls nichts gefunden: "Zu **${searchLabel}** wurden keine Erwähnungen gefunden."
+
+WICHTIG: Beginne DIREKT mit dem Inhalt.`
         }
       ];
       
@@ -472,24 +525,27 @@ WICHTIG: Beginne DIREKT mit dem Inhalt.`
           const rawText = await chatGPTQuery(test.prompt, { useSearch: true });
           const text = formatResponseText(rawText);
           
+          // Test-Typ aus ID ableiten (chatgpt_knowledge → knowledge, chatgpt_reviews → reviews, etc.)
+          const testType = test.id.replace('chatgpt_', '');
+          
           let mentioned = false;
           
           if (hasDomain) {
-            mentioned = isDomainMentioned(stripHTML(text), cleanDomain, 'knowledge');
+            mentioned = isDomainMentioned(stripHTML(text), cleanDomain, testType);
             if (!mentioned) {
-              mentioned = isSubstantialBusinessResponse(stripHTML(text), cleanDomain, 'knowledge');
-              if (mentioned) console.log(`   → Content-Fallback (ChatGPT): Substanzielle Antwort erkannt`);
+              mentioned = isSubstantialBusinessResponse(stripHTML(text), cleanDomain, testType);
+              if (mentioned) console.log(`   → Content-Fallback (ChatGPT ${testType}): Substanzielle Antwort erkannt`);
             }
           }
           
           if (!mentioned && companyName) {
             if (stripHTML(text).toLowerCase().includes(companyName.toLowerCase()) && !isNegativeResponse(stripHTML(text))) {
               mentioned = true;
-              console.log(`   → Firmenname-Match (ChatGPT): "${companyName}" gefunden`);
+              console.log(`   → Firmenname-Match (ChatGPT ${testType}): "${companyName}" gefunden`);
             }
           }
           
-          const sentiment = await analyzeSentiment(text, 'knowledge', mentioned);
+          const sentiment = await analyzeSentiment(text, testType, mentioned);
           
           const domainBase = hasDomain ? cleanDomain.replace(/\.[^.]+$/, '') : '';
           const domainRegex = /(?:https?:\/\/)?(?:www\.)?([a-zA-Z0-9][-a-zA-Z0-9]*\.[a-zA-Z]{2,}(?:\.[a-zA-Z]{2,})?)/gi;
