@@ -109,7 +109,7 @@
           "name": "Warum variieren die Ergebnisse?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Das liegt an der Natur der KIs. Gemini nutzt oft Live-Daten, während ChatGPT stärker auf Trainingsdaten basiert. Unser Tool zeigt dir genau diese Diskrepanz auf: Wirst du schon \"gelernt\" oder nur \"gefunden\"? Hinweis: Um Server-Ressourcen zu schonen, speichern wir das Analyse-Ergebnis einer Domain für 24 Stunden zwischen."
+            "text": "Das liegt an der Natur der KIs. Gemini nutzt oft Live-Daten über Google Grounding, während ChatGPT das Web über eigene Suchfunktionen durchsucht. Beide Systeme können unterschiedliche Quellen finden und unterschiedlich gewichten. Unser Tool zeigt dir genau diese Diskrepanz auf. Hinweis: Um Server-Ressourcen zu schonen, speichern wir das Analyse-Ergebnis einer Domain für 24 Stunden zwischen."
           }
         },
         {
@@ -117,7 +117,7 @@
           "name": "Wie wird der Score berechnet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Der Score setzt sich aus vier gewichteten Kategorien zusammen: Gemini-Sichtbarkeit (35 Punkte), ChatGPT-Sichtbarkeit (15 Punkte), technische Authority durch Schema.org und E-E-A-T-Signale (30 Punkte) und Online-Reputation basierend auf Sentiment-Analyse (20 Punkte). Die technische Analyse macht fast ein Drittel aus – sauberes Markup zahlt sich also direkt im Score aus."
+            "text": "Der Score setzt sich aus vier gewichteten Kategorien zusammen: Gemini-Sichtbarkeit (35 Punkte), ChatGPT-Sichtbarkeit (35 Punkte), technische Authority durch Schema.org und E-E-A-T-Signale (15 Punkte) und Online-Reputation basierend auf Sentiment-Analyse (15 Punkte). Innerhalb jeder KI-Engine zählt die Bekanntheit am stärksten (60%), gefolgt von externen Erwähnungen (25%) und Online-Reputation (15%)."
           }
         },
         {
@@ -125,7 +125,7 @@
           "name": "Warum kennt Gemini mich, aber ChatGPT nicht (oder umgekehrt)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Gemini durchsucht das Web live über Google Grounding – es findet dich, sobald du im Google-Index existierst. ChatGPT dagegen antwortet aus seinem Trainingswissen, das nur periodisch aktualisiert wird. Wenn Gemini dich kennt, aber ChatGPT nicht, bist du auffindbar, aber noch nicht gelernt. Umgekehrt deutet es darauf hin, dass dein Google-Profil Lücken hat, obwohl du in älteren Datenquellen präsent bist."
+            "text": "Gemini durchsucht das Web live über Google Grounding – es findet dich, sobald du im Google-Index existierst. ChatGPT durchsucht das Web über eigene Suchfunktionen und greift zusätzlich auf Trainingswissen zurück. Beide Systeme nutzen unterschiedliche Quellen und Algorithmen, weshalb die Ergebnisse voneinander abweichen können."
           }
         },
         {
@@ -335,7 +335,7 @@
 
                 <dl class="feature-list">
                     <dt>1. Dualer Live-Test (Google & OpenAI)</dt>
-                    <dd>Wir stellen sowohl Gemini (Google) als auch ChatGPT (OpenAI) gezielte Fragen zu deiner Domain. Das deckt auf, ob deine Marke im Trainingswissen verankert ist oder nur über die Live-Suche gefunden wird.</dd>
+                    <dd>Wir stellen sowohl Gemini (Google) als auch ChatGPT (OpenAI) gezielte Fragen zu deiner Domain – jeweils drei Tests zu Bekanntheit, Bewertungen und externen Erwähnungen. So siehst du, wie beide KI-Systeme dich wahrnehmen.</dd>
                     
                     <dt>2. Technische Domain-Analyse</dt>
                     <dd>Parallel crawlen wir deine Website und prüfen auf <a href="https://designare.at/schema-org-meta-description" title="Schema.org & Meta Description: Strukturierte Daten richtig einsetzen">Schema.org JSON-LD</a>, E-E-A-T Signale (Über-uns, Kontakt, Autoren) und andere <a href="https://designare.at/geo-maschinenlesbarkeit-guide" title="Maschinenlesbarkeit: Technischer Guide für KI-Sichtbarkeit">Faktoren, die KIs bei der Bewertung nutzen</a>.</dd>
@@ -360,15 +360,15 @@
 
                 <dl class="feature-list">
                     <dt>Gemini-Sichtbarkeit (max. 35 Punkte)</dt>
-                    <dd>Wir stellen Google Gemini drei gezielte Fragen: Kennt es dein Unternehmen? Findet es Bewertungen? Gibt es externe Erwähnungen auf anderen Websites? Gemini durchsucht dabei das Web live (Google Grounding) – das ist der härteste Test, weil er zeigt, ob du im aktuellen Google-Index als relevante Quelle existierst.</dd>
+                    <dd>Wir stellen Google Gemini drei gezielte Fragen: Kennt es dein Unternehmen? Findet es Bewertungen? Gibt es externe Erwähnungen auf anderen Websites? Gemini durchsucht dabei das Web live (Google Grounding). Die Bekanntheit zählt am stärksten (60%), externe Erwähnungen (25%) und Reputation (15%) sind Bonuspunkte.</dd>
                     
-                    <dt>ChatGPT-Sichtbarkeit (max. 15 Punkte)</dt>
-                    <dd>ChatGPT antwortet aus seinem Trainingswissen – ohne Live-Suche. Wer hier auftaucht, hat es in die „Wissensbasis" der KI geschafft. Das ist seltener, aber langfristig wertvoller als ein reines Suchergebnis.</dd>
+                    <dt>ChatGPT-Sichtbarkeit (max. 35 Punkte)</dt>
+                    <dd>ChatGPT durchsucht das Web über eigene Suchfunktionen und beantwortet dieselben drei Fragen: Bekanntheit, Bewertungen und externe Erwähnungen. Auch hier zählt die Bekanntheit am stärksten. Wer in beiden KI-Systemen auftaucht, ist breit aufgestellt.</dd>
                     
-                    <dt>Technische Authority (max. 30 Punkte)</dt>
+                    <dt>Technische Authority (max. 15 Punkte)</dt>
                     <dd>Wir crawlen deine Startseite und prüfen: Ist <a href="https://designare.at/schema-org-meta-description" title="Schema.org: Strukturierte Daten für KI-Suche">Schema.org (JSON-LD)</a> vorhanden? Gibt es mindestens drei verschiedene Schema-Typen? Existieren E-E-A-T-Signale – also eine Über-uns-Seite, ein Impressum/Kontakt und Autoren-Informationen? Jedes Signal zählt, weil es KI-Systemen hilft, dein Unternehmen als vertrauenswürdig einzustufen.</dd>
                     
-                    <dt>Online-Reputation (max. 20 Punkte)</dt>
+                    <dt>Online-Reputation (max. 15 Punkte)</dt>
                     <dd>Wie sprechen die KIs über dich? Wir analysieren das Sentiment jeder KI-Antwort per LLM: Positiv (substantielle Beschreibung, gute Bewertungen), neutral (erwähnt, aber ohne Wertung), negativ (explizite Kritik) oder fehlend (nicht gefunden). Positive Erwähnungen bringen volle Punkte, fehlende null.</dd>
                 </dl>
             </section>
@@ -382,7 +382,7 @@
 
                 <p><strong>Phase 2: Gemini mit Google Grounding.</strong> Drei sequentielle Anfragen an Google Gemini: Bekanntheit, Online-Reputation und externe Erwähnungen. Gemini nutzt dabei die Google-Suche als Datenquelle (Grounding) – es antwortet also nicht aus dem Bauch, sondern basierend auf aktuellen Suchergebnissen.</p>
 
-                <p><strong>Phase 3: ChatGPT Cross-Check.</strong> Eine parallele Anfrage an OpenAI: Kennt ChatGPT dein Unternehmen aus seinem Trainingswissen? Das deckt die Lücke ab, die Gemini allein nicht zeigen kann.</p>
+                <p><strong>Phase 3: ChatGPT Cross-Check.</strong> Drei parallele Anfragen an OpenAI mit Web-Suche: Bekanntheit, Online-Reputation und externe Erwähnungen – dieselben Fragen wie bei Gemini. So entsteht ein fairer Vergleich zwischen beiden KI-Systemen.</p>
 
                 <p><strong>Phase 4: Sentiment-Analyse.</strong> Jede KI-Antwort wird per LLM auf ihr Sentiment geprüft – nicht per Keyword-Matching, sondern durch einen separaten API-Call, der den Kontext versteht. Bei API-Ausfällen greift ein Keyword-Fallback.</p>
 
@@ -410,7 +410,7 @@
                     <details name="faq-group">
                         <summary>Warum variieren die Ergebnisse?</summary>
                         <div class="faq-content">
-                           <p>Das liegt an der Natur der KIs. <strong>Gemini</strong> hat oft Zugriff auf aktuelle Live-Daten aus dem Google-Index. <strong>ChatGPT</strong> basiert stärker auf Trainingsdaten. Unser Tool zeigt dir genau diese Diskrepanz auf: Wirst du schon "gelernt" oder nur "gefunden"? <em>Hinweis: Um Server-Ressourcen zu schonen, speichern wir das Analyse-Ergebnis einer Domain für 24 Stunden zwischen.</em></p>
+                           <p>Das liegt an der Natur der KIs. <strong>Gemini</strong> nutzt Google Grounding für aktuelle Live-Daten. <strong>ChatGPT</strong> durchsucht das Web über eigene Suchfunktionen. Beide Systeme finden unterschiedliche Quellen und bewerten sie anders. Unser Tool zeigt dir genau diese Unterschiede auf. <em>Hinweis: Um Server-Ressourcen zu schonen, speichern wir das Analyse-Ergebnis einer Domain für 24 Stunden zwischen.</em></p>
                         </div>
                     </details>
 
@@ -424,7 +424,7 @@
                     <details name="faq-group">
                         <summary>Warum kennt Gemini mich, aber ChatGPT nicht (oder umgekehrt)?</summary>
                         <div class="faq-content">
-                            <p>Gemini durchsucht das Web live über Google Grounding – es findet dich, sobald du im Google-Index existierst. ChatGPT dagegen antwortet aus seinem Trainingswissen, das nur periodisch aktualisiert wird. Wenn Gemini dich kennt, aber ChatGPT nicht, bist du „auffindbar, aber noch nicht gelernt". Umgekehrt deutet es darauf hin, dass dein Google-Profil Lücken hat, obwohl du in älteren Datenquellen präsent bist.</p>
+                            <p>Gemini durchsucht das Web live über Google Grounding – es findet dich, sobald du im Google-Index existierst. ChatGPT durchsucht das Web über eigene Suchfunktionen und greift zusätzlich auf Trainingswissen zurück. Unterschiedliche Ergebnisse sind normal und zeigen, wo du Nachholbedarf hast.</p>
                         </div>
                     </details>
 
