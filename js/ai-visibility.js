@@ -401,10 +401,12 @@ document.addEventListener('DOMContentLoaded', function() {
         const chatgptTests = aiTests.filter(t => t.engine === 'chatgpt');
         const hasChatGPT = chatgptTests.length > 0;
 
-        // Score Ring
+        // Score Ring mit Range
         const scoreColor = esc(score.color);
         const circumference = 2 * Math.PI * 54;
         const scoreTotal = Math.max(0, Math.min(100, parseInt(score.total) || 0));
+        const scoreMin = score.range ? Math.max(0, parseInt(score.range.min) || 0) : scoreTotal;
+        const scoreMax = score.range ? Math.min(100, parseInt(score.range.max) || 0) : scoreTotal;
         const offset = circumference - (scoreTotal / 100) * circumference;
 
         let html = `
@@ -416,8 +418,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             style="stroke: ${scoreColor}; stroke-dasharray: ${circumference}; stroke-dashoffset: ${offset};" />
                     </svg>
                     <div class="score-value">
-                        <span class="score-number">${scoreTotal}</span>
-                        <span class="score-max">/100</span>
+                        <span class="score-number">${scoreMin}–${scoreMax}</span>
                     </div>
                 </div>
                 <div class="score-details">
@@ -428,9 +429,75 @@ document.addEventListener('DOMContentLoaded', function() {
                     ${hasChatGPT ? '<p class="score-engines"><i class="fa-solid fa-robot"></i> Geprüft mit Gemini + ChatGPT</p>' : ''}
                 </div>
             </div>
+        `;
 
+        // =================================================================
+        // VERDICT: Klartext-Erklärung
+        // =================================================================
+        if (score.verdict) {
+            html += `
+                <div class="result-section verdict-section">
+                    <div class="verdict-box">
+                        <h4><i class="fa-solid fa-comment-dots"></i> Was bedeutet das?</h4>
+                        <p>${esc(score.verdict)}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =================================================================
+        // ENGINE-KARTEN: Gemini vs ChatGPT Detail
+        // =================================================================
+        const ed = data.engineDetails;
+        if (ed) {
+            html += `
+                <div class="result-section">
+                    <h3><i class="fa-solid fa-chart-pie"></i> KI-Sichtbarkeit im Detail</h3>
+                    <div class="engine-cards-row">
+                        <div class="engine-detail-card">
+                            <div class="engine-detail-name"><span class="engine-dot" style="background:#4285f4"></span> Gemini</div>
+                            <div class="engine-check-row">
+                                <span class="engine-check-label">Bekanntheit <span class="engine-weight">60%</span></span>
+                                <span class="engine-check-icon ${ed.gemini.knowledge ? 'found' : 'notfound'}">${ed.gemini.knowledge ? '✓' : '✗'}</span>
+                            </div>
+                            <div class="engine-check-row">
+                                <span class="engine-check-label">Erwähnungen <span class="engine-weight">25%</span></span>
+                                <span class="engine-check-icon ${ed.gemini.mentions ? 'found' : 'notfound'}">${ed.gemini.mentions ? '✓' : '✗'}</span>
+                            </div>
+                            <div class="engine-check-row">
+                                <span class="engine-check-label">Reputation <span class="engine-weight">15%</span></span>
+                                <span class="engine-check-icon ${ed.gemini.reviews ? 'found' : 'notfound'}">${ed.gemini.reviews ? '✓' : '✗'}</span>
+                            </div>
+                        </div>
+                        ${ed.chatgpt ? `
+                        <div class="engine-detail-card">
+                            <div class="engine-detail-name"><span class="engine-dot" style="background:#10a37f"></span> ChatGPT</div>
+                            <div class="engine-check-row">
+                                <span class="engine-check-label">Bekanntheit <span class="engine-weight">60%</span></span>
+                                <span class="engine-check-icon ${ed.chatgpt.knowledge ? 'found' : 'notfound'}">${ed.chatgpt.knowledge ? '✓' : '✗'}</span>
+                            </div>
+                            <div class="engine-check-row">
+                                <span class="engine-check-label">Erwähnungen <span class="engine-weight">25%</span></span>
+                                <span class="engine-check-icon ${ed.chatgpt.mentions ? 'found' : 'notfound'}">${ed.chatgpt.mentions ? '✓' : '✗'}</span>
+                            </div>
+                            <div class="engine-check-row">
+                                <span class="engine-check-label">Reputation <span class="engine-weight">15%</span></span>
+                                <span class="engine-check-icon ${ed.chatgpt.reviews ? 'found' : 'notfound'}">${ed.chatgpt.reviews ? '✓' : '✗'}</span>
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+                    <p class="engine-range-note">Score-Range statt Einzelwert — KI-Antworten variieren bei jeder Abfrage leicht</p>
+                </div>
+            `;
+        }
+
+        // =================================================================
+        // SCORE-ZUSAMMENSETZUNG (kompakter)
+        // =================================================================
+        html += `
             <div class="result-section">
-                <h3><i class="fa-solid fa-chart-pie"></i> Score-Zusammensetzung</h3>
+                <h3><i class="fa-solid fa-layer-group"></i> Score-Zusammensetzung</h3>
                 <div class="breakdown-grid">
                     ${score.breakdown.map(item => {
                         const points = parseInt(item.points) || 0;
@@ -704,16 +771,19 @@ document.addEventListener('DOMContentLoaded', function() {
         if (recommendations.length > 0) {
             html += `
                 <div class="result-section">
-                    <h3><i class="fa-solid fa-lightbulb"></i> Empfehlungen</h3>
+                    <h3><i class="fa-solid fa-lightbulb"></i> Deine Top-Hebel</h3>
                     <div class="recommendations-list">
-                        ${recommendations.map(rec => {
+                        ${recommendations.slice(0, 5).map((rec, i) => {
                             const safePriority = safeClass(rec.priority, ['hoch', 'mittel']);
                             return `
                             <div class="recommendation-card priority-${safePriority}">
-                                <div class="rec-priority">${safePriority === 'hoch' ? 'Priorität: Hoch' : 'Priorität: Mittel'}</div>
-                                <h4>${esc(rec.title)}</h4>
-                                <p>${esc(rec.description)}</p>
-                                ${rec.link ? `<a href="${safeHref(rec.link)}" class="rec-link">Mehr erfahren <i class="fa-solid fa-arrow-right"></i></a>` : ''}
+                                <div class="rec-number">${i + 1}</div>
+                                <div class="rec-content">
+                                    <h4>${esc(rec.title)}</h4>
+                                    <p>${esc(rec.description)}</p>
+                                    ${rec.pointPotential ? `<span class="rec-potential"><i class="fa-solid fa-arrow-trend-up"></i> Potenzial: ${esc(rec.pointPotential)}</span>` : ''}
+                                    ${rec.link ? `<a href="${safeHref(rec.link)}" class="rec-link">Mehr erfahren <i class="fa-solid fa-arrow-right"></i></a>` : ''}
+                                </div>
                             </div>
                         `}).join('')}
                     </div>
