@@ -1,11 +1,10 @@
-// lib/vis-constants.js - Zentrale Konstanten für den KI-Sichtbarkeits-Check
 // Alle geteilten Patterns an EINER Stelle → keine Divergenz mehr
 
 // =================================================================
 // CACHE VERSION — bei Code-Änderungen hochzählen!
 // Alte Cache-Einträge mit anderer Version werden ignoriert.
 // =================================================================
-export const CACHE_VERSION = 'v3';
+export const CACHE_VERSION = 'v4';
 
 // =================================================================
 // NOT-FOUND PATTERNS
