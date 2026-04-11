@@ -1,3 +1,4 @@
+// lib/vis-constants.js - Zentrale Konstanten für den KI-Sichtbarkeits-Check
 // Alle geteilten Patterns an EINER Stelle → keine Divergenz mehr
 
 // =================================================================
@@ -223,6 +224,12 @@ export const SCORE_WEIGHTS = {
     chatgpt: 0,
     tech: 23,
     reputation: 23,
+  },
+  // Gewichtung innerhalb jeder Engine
+  testWeights: {
+    knowledge: 0.60,
+    reviews: 0.15,
+    mentions: 0.25,
   },
 };
 
