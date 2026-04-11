@@ -364,6 +364,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // =================================================================
+    // Sentiment-basierte Icons für Accordion-Header
+    // =================================================================
+    function sentimentIcon(test) {
+        if (!test) return { icon: 'fa-circle-minus', cls: 'neutral-mentioned' };
+        const s = safeClass(test.sentiment, ['positiv', 'neutral', 'negativ', 'fehlend', 'fehler']);
+        if (s === 'positiv') return { icon: 'fa-circle-check', cls: 'mentioned' };
+        if (s === 'negativ') return { icon: 'fa-circle-xmark', cls: 'not-mentioned' };
+        // neutral, fehlend, fehler → blue minus
+        return { icon: 'fa-circle-minus', cls: 'neutral-mentioned' };
+    }
+
+    // =================================================================
     // FIX 7: Timestamp sicher formatieren
     // =================================================================
     function formatTimestamp(ts) {
@@ -583,10 +595,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     ${geminiTests.map((test, index) => {
                         const safeSentiment = safeClass(test.sentiment, ['positiv', 'neutral', 'negativ', 'fehlend', 'fehler']);
                         return `
-                        <details class="test-item ${test.mentioned ? 'mentioned' : 'not-mentioned'}" ${index === 0 ? 'open' : ''}>
+                        <details class="test-item ${sentimentIcon(test).cls}" ${index === 0 ? 'open' : ''}>
                             <summary>
                                 <span class="test-status">
-                                    <i class="fa-solid ${test.mentioned ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                                    <i class="fa-solid ${sentimentIcon(test).icon}"></i>
                                 </span>
                                 <span class="test-name">${esc(test.description)}</span>
                                 <span class="test-sentiment sentiment-${safeSentiment}">${esc(safeSentiment)}</span>
@@ -638,10 +650,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         ${chatgptTests.map((test, index) => {
                             const safeSentiment = safeClass(test.sentiment, ['positiv', 'neutral', 'negativ', 'fehlend', 'fehler']);
                             return `
-                            <details class="test-item ${test.mentioned ? 'mentioned' : 'not-mentioned'}" ${index === 0 ? 'open' : ''}>
+                            <details class="test-item ${sentimentIcon(test).cls}" ${index === 0 ? 'open' : ''}>
                                 <summary>
                                     <span class="test-status">
-                                        <i class="fa-solid ${test.mentioned ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                                        <i class="fa-solid ${sentimentIcon(test).icon}"></i>
                                     </span>
                                     <span class="test-name">${esc(test.description)}</span>
                                     <span class="test-sentiment sentiment-${safeSentiment}">${esc(safeSentiment)}</span>
