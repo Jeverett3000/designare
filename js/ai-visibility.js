@@ -469,7 +469,9 @@ document.addEventListener('DOMContentLoaded', function() {
             const geminiKnowledge = geminiTests.find(t => t.id === 'knowledge');
             const chatgptKnowledge = chatgptTests.find(t => t.id === 'chatgpt_knowledge');
             const geminiReputation = geminiTests.find(t => t.id === 'reviews');
+            const chatgptReputation = chatgptTests.find(t => t.id === 'chatgpt_reviews');
             const geminiExternal = geminiTests.find(t => t.id === 'mentions');
+            const chatgptExternal = chatgptTests.find(t => t.id === 'chatgpt_mentions');
 
             html += `
                 <div class="result-section">
@@ -514,7 +516,8 @@ document.addEventListener('DOMContentLoaded', function() {
                                     </td>
                                     <td class="comparison-td" data-engine="chatgpt">
                                         <span class="mobile-label engine-chatgpt">CHATGPT</span>
-                                        <span class="comparison-na">nur Gemini</span>
+                                        ${statusPill(chatgptReputation)}
+                                        <br>${sentimentDot(chatgptReputation)}
                                     </td>
                                 </tr>
                                 <tr>
@@ -529,7 +532,8 @@ document.addEventListener('DOMContentLoaded', function() {
                                     </td>
                                     <td class="comparison-td" data-engine="chatgpt">
                                         <span class="mobile-label engine-chatgpt">CHATGPT</span>
-                                        <span class="comparison-na">nur Gemini</span>
+                                        ${statusPill(chatgptExternal)}
+                                        <br>${sentimentDot(chatgptExternal)}
                                     </td>
                                 </tr>
                             </tbody>
