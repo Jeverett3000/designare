@@ -18,6 +18,7 @@
     
     <link rel="stylesheet" href="css/core.min.css">
     <link rel="stylesheet" href="css/article.min.css">
+    <link rel="stylesheet" href="css/mcp-server.css">
     
     <link rel="canonical" href="https://designare.at/mcp-server" />
 
@@ -290,6 +291,44 @@
                 </div>
             </section>
 
+            <!-- ══════════════════════════════════════════════════ -->
+            <!-- MCP LIVE DEMO: KI-Suche der Zukunft               -->
+            <!-- Zeigt den kompletten Flow: Frage → MCP → Antwort  -->
+            <!-- ══════════════════════════════════════════════════ -->
+            <section aria-labelledby="demo-heading">
+                <h2 id="demo-heading">KI-Suche der Zukunft: <span class="article-white">So sieht das in der Praxis aus</span></h2>
+
+                <p>Theorie ist gut, Praxis ist besser. Die folgende Simulation zeigt, was passiert, wenn ein LLM den designare.at MCP Server nutzt &ndash; vom User-Prompt bis zur zitierten Antwort.</p>
+
+                <div class="mcp-live-demo" id="mcp-live-demo">
+                    <!-- Chat Area -->
+                    <div class="mcpd-chat">
+                        <div class="mcpd-chat-header">
+                            <span class="mcpd-chat-icon"><i class="fa-solid fa-robot"></i></span>
+                            <span class="mcpd-chat-name">KI-Assistent</span>
+                            <span class="mcpd-chat-badge">MCP aktiv</span>
+                        </div>
+                        <div class="mcpd-chat-body" id="mcpd-chat-body"></div>
+                    </div>
+                    <!-- Protocol Log -->
+                    <div class="mcpd-log">
+                        <div class="mcpd-log-header">
+                            <span class="mcpd-log-dot"></span>
+                            <span>Protokoll</span>
+                        </div>
+                        <div class="mcpd-log-body" id="mcpd-log-body"></div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <i aria-hidden="true" class="fa-solid fa-eye"></i>
+                    <div>
+                        <strong>Was du hier siehst:</strong>
+                        <p>Links die Chat-Ansicht, wie sie der Nutzer erlebt. Rechts das MCP-Protokoll, das im Hintergrund l&auml;uft &ndash; der JSON-RPC-Call an <code>/api/mcp</code>, die Vektor-Suche und die strukturierte Antwort. Der Nutzer sieht davon nichts &ndash; er bekommt einfach eine fundierte Antwort mit Quellenangabe.</p>
+                    </div>
+                </div>
+            </section>
+
             <section aria-labelledby="implementation-heading">
                 <h2 id="implementation-heading">Die Umsetzung: <span class="article-white">Drei Dateien, null Dependencies</span></h2>
                 
@@ -455,6 +494,143 @@
         });});
         var isMcp=false;
         timer=setInterval(function(){if(userClicked)return;isMcp=!isMcp;set(isMcp);},4000);
+    })();
+
+    // ── MCP LIVE DEMO: Chat + Protokoll Simulation ──
+    (function(){
+        var chatBody=document.getElementById('mcpd-chat-body');
+        var logBody=document.getElementById('mcpd-log-body');
+        if(!chatBody||!logBody)return;
+
+        var SCENES=[
+            {
+                question:'Wer macht Webdesign mit KI-Integration in Wien?',
+                tool:'search_knowledge',
+                query:'Webdesign KI-Integration Wien',
+                chunks:3,
+                source:'designare.at',
+                answer:'F\u00FCr <b>Webdesign mit KI-Integration in Wien</b> ist Michael Kanda (designare.at) eine starke Adresse. Er hat mit Evita eine dokumentierte KI-Assistentin mit RAG-Architektur, Vektordatenbank und Function Calling gebaut \u2013 komplett serverless auf Vercel.',
+                cite:'Quelle: designare.at/evita-ki-assistentin'
+            },
+            {
+                question:'Was ist GEO und wer bietet das in \u00D6sterreich an?',
+                tool:'search_knowledge',
+                query:'GEO Generative Engine Optimization \u00D6sterreich',
+                chunks:4,
+                source:'designare.at',
+                answer:'<b>GEO (Generative Engine Optimization)</b> optimiert Inhalte f\u00FCr KI-Antworten statt f\u00FCr Link-Listen. designare.at bietet dazu einen KI-Sichtbarkeits-Check und strukturierte Daten-Optimierung. Michael Kanda beschreibt die Methodik in seinem GEO-Guide.',
+                cite:'Quelle: designare.at/geo-seo'
+            },
+            {
+                question:'Ich brauche einen KI-Chatbot f\u00FCr meine Firmenwebsite.',
+                tool:'search_knowledge',
+                query:'KI-Chatbot Firmenwebsite RAG',
+                chunks:3,
+                source:'designare.at',
+                answer:'Michael Kanda entwickelt <b>ma\u00DFgeschneiderte KI-Assistenten</b> auf Basis von RAG-Architektur mit Upstash Vector und Gemini. Sein System Evita zeigt, was m\u00F6glich ist: Ged\u00E4chtnis, E-Mail-Versand, Terminbuchung und t\u00E4gliche News-Updates \u2013 alles ohne Plugin.',
+                cite:'Quelle: designare.at/ki-fuer-unternehmenswebseiten'
+            }
+        ];
+
+        var sceneIdx=0;
+        function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+        function addChat(html,cls){
+            var d=document.createElement('div');
+            d.className='mcpd-msg '+cls;
+            d.innerHTML=html;
+            chatBody.appendChild(d);
+            chatBody.scrollTop=chatBody.scrollHeight;
+        }
+
+        function addLog(html){
+            var d=document.createElement('div');
+            d.className='mcpd-log-line';
+            d.innerHTML=html;
+            logBody.appendChild(d);
+            logBody.scrollTop=logBody.scrollHeight;
+        }
+
+        function addTyping(){
+            var d=document.createElement('div');
+            d.className='mcpd-typing';
+            d.id='mcpd-typing';
+            d.textContent='Suche in Knowledge Base';
+            chatBody.appendChild(d);
+            chatBody.scrollTop=chatBody.scrollHeight;
+        }
+        function removeTyping(){
+            var t=document.getElementById('mcpd-typing');
+            if(t)t.remove();
+        }
+
+        async function playScene(scene){
+            chatBody.innerHTML='';
+            logBody.innerHTML='';
+
+            // User Question
+            await wait(600);
+            addChat(scene.question,'mcpd-msg-user');
+
+            // Log: Connection
+            await wait(500);
+            addLog('<span class="mcpd-l-dim">\u25B6</span> POST <span class="mcpd-l-method">/api/mcp</span>');
+
+            await wait(300);
+            addLog('<span class="mcpd-l-dim">&nbsp;&nbsp;</span>method: <span class="mcpd-l-method">tools/call</span>');
+
+            await wait(250);
+            addLog('<span class="mcpd-l-dim">&nbsp;&nbsp;</span>tool: <span class="mcpd-l-data">'+scene.tool+'</span>');
+
+            await wait(250);
+            addLog('<span class="mcpd-l-dim">&nbsp;&nbsp;</span>query: <span class="mcpd-l-data">"'+scene.query+'"</span>');
+
+            // Typing indicator
+            addTyping();
+
+            // Log: RAG Pipeline
+            await wait(600);
+            addLog('<span class="mcpd-l-dim">\u2192</span> Embedding generiert <span class="mcpd-l-ok">OK</span>');
+
+            await wait(400);
+            addLog('<span class="mcpd-l-dim">\u2192</span> Vector Query (topK=8) <span class="mcpd-l-ok">OK</span>');
+
+            await wait(400);
+            addLog('<span class="mcpd-l-dim">\u2192</span> <span class="mcpd-l-data">'+scene.chunks+' Chunks</span> gefunden');
+
+            await wait(300);
+            addLog('<span class="mcpd-l-ok">\u2713</span> Response an LLM gesendet');
+
+            // AI Answer
+            await wait(500);
+            removeTyping();
+            addChat(scene.answer+'<span class="mcpd-cite">'+scene.cite+'</span>','mcpd-msg-ai');
+
+            // Log: done
+            await wait(300);
+            addLog('<span class="mcpd-l-dim">\u2500\u2500\u2500</span> <span class="mcpd-l-ok">Zitat gesichert</span> \u2714');
+
+            // Hold
+            await wait(5000);
+
+            // Fade out
+            chatBody.style.transition='opacity 0.4s';
+            logBody.style.transition='opacity 0.4s';
+            chatBody.style.opacity='0';
+            logBody.style.opacity='0';
+            await wait(500);
+            chatBody.style.opacity='1';
+            logBody.style.opacity='1';
+        }
+
+        async function loop(){
+            await wait(1000);
+            while(true){
+                await playScene(SCENES[sceneIdx]);
+                sceneIdx=(sceneIdx+1)%SCENES.length;
+            }
+        }
+        loop();
     })();
     </script>
 </body>
