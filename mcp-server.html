@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <title>MCP Server: Warum meine Website jetzt direkt mit KIs spricht | Michael Kanda</title>
+    <meta name="description" content="designare.at hat einen eigenen MCP Server. Statt auf Crawler zu hoffen, liefere ich Claude, ChatGPT & Co. meine Daten direkt – strukturiert, aktuell, kontrolliert.">
+    <meta name="author" content="Michael Kanda">
+    <meta name="robots" content="index, follow">
+
+<link rel="preload" href="font/poppins-v24-latin-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="font/poppins-v24-latin-700.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="font/poppins-v24-latin-600.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="icon" href="images/favicon.webp" type="image/webp">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
+    
+    <link rel="stylesheet" href="css/core.min.css">
+    <link rel="stylesheet" href="css/article.min.css">
+    
+    <link rel="canonical" href="https://designare.at/mcp-server" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://designare.at/mcp-server#article",
+      "headline": "MCP Server: Warum meine Website jetzt direkt mit KIs spricht",
+      "alternativeHeadline": "Wie designare.at über das Model Context Protocol zur Primärquelle für LLMs wird",
+      "name": "MCP Server Guide",
+      "description": "designare.at betreibt einen eigenen MCP Server. Statt auf Crawler zu hoffen, liefert die Website KI-Systemen ihre Daten direkt – strukturiert, aktuell und kontrolliert.",
+      "url": "https://designare.at/mcp-server",
+      "keywords": [
+        "MCP Server",
+        "Model Context Protocol",
+        "GEO",
+        "KI-Sichtbarkeit",
+        "RAG",
+        "LLM Integration",
+        "Streamable HTTP",
+        "Vercel Serverless"
+      ],
+      "proficiencyLevel": "Expert",
+      "datePublished": "2026-04-12",
+      "dateModified": "2026-04-12",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://designare.at/mcp-server"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Michael Kanda",
+        "url": "https://designare.at/#michael",
+        "jobTitle": "Web & KI Entwickler"
+      },
+      "publisher": {"@type": "Person","name": "Michael Kanda","image": {"@type": "ImageObject","url": "https://designare.at/images/michael-kanda.webp"}},
+      "hasPart": {
+        "@id": "https://designare.at/mcp-server#faq-heading"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://designare.at/mcp-server#faq-heading",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist ein MCP Server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MCP (Model Context Protocol) ist ein offenes Protokoll von Anthropic, das standardisiert, wie KI-Systeme mit externen Datenquellen kommunizieren. Ein MCP Server stellt Tools und Daten bereit, die LLMs wie Claude oder ChatGPT zur Laufzeit abfragen können – statt sich auf ihren Trainings-Snapshot zu verlassen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum braucht eine Website einen MCP Server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weil Crawler unzuverlässig sind. Ein Crawler interpretiert HTML nach eigenem Ermessen, oft mit Wochen Verzögerung. Ein MCP Server liefert dem LLM strukturierte, aktuelle, kuratierte Daten – direkt aus der eigenen Knowledge Base. Das ist GEO auf dem nächsten Level: nicht hoffen, dass die KI dich findet, sondern ihr eine direkte Leitung geben."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kostet ein MCP Server auf Vercel etwas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Praktisch nichts. Der Endpoint läuft als Vercel Serverless Function im bestehenden Plan. Jede Anfrage triggert ein Gemini Embedding und eine Upstash Vector Query – beides im Free Tier. Bei normalem Betrieb fallen null zusätzliche Kosten an."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Können Claude und ChatGPT den MCP Server schon automatisch finden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stand 2026 noch nicht automatisch. MCP-Clients wie Claude Desktop oder Cursor können den Server manuell einbinden. Anthropic arbeitet an einer MCP-Registry für automatische Discovery – wenn die kommt, sind Websites mit bestehendem MCP Server sofort angebunden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Daten liefert der designare.at MCP Server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zwei Tools: 'search_knowledge' durchsucht die gesamte Knowledge Base semantisch (gleiche RAG-Pipeline wie die KI-Assistentin Evita), und 'get_services' liefert einen strukturierten Überblick aller Dienstleistungen. Die Daten werden jede Nacht automatisch synchronisiert."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+ <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
+    <script type="module" src="js/main.js"></script>
+    <script src="js/analytics-proxy.js" async></script>    
+</head>
+
+<body class="dark-mode no-scroll">
+
+    <div id="header-placeholder"></div>
+    <div id="side-menu-placeholder"></div>
+    <div id="modal-container"></div>
+    <div id="particles-js"></div>
+    
+    <main id="blog-main">
+        
+        <article class="blog-article">
+            
+            <header class="article-header">
+                                                <div id="breadcrumb-placeholder"></div>
+                <h1>MCP Server: <span class="article-white">Warum meine Website jetzt direkt mit KIs spricht</span></h1>
+                
+                <div class="article-meta">
+                   <time datetime="2026-04-12">12. April 2026</time>
+                    <span class="reading-time"><i aria-hidden="true" class="fa-regular fa-clock"></i> 8 Min. Lesezeit</span>
+                    <address class="author">
+                        Von <a href="index.html#michael" rel="author">Michael Kanda</a>
+                    </address>
+                </div>
+            </header>
+
+          <section class="article-summary" aria-labelledby="summary-heading">
+    <h2 id="summary-heading" class="visually-hidden">Das Wichtigste in Kürze</h2>
+    
+    <div class="summary-box">
+        <div class="summary-content">
+            <h3>Das Wichtigste in Kürze:</h3>
+            <ul>
+                <li><strong>Direkte Leitung statt Crawler:</strong> designare.at hat einen eigenen MCP Server. KI-Systeme bekommen strukturierte Daten direkt aus der Knowledge Base &ndash; nicht aus veraltetem, gecrawltem HTML.</li>
+                <li><strong>Null neue Dependencies:</strong> Der Server nutzt die bestehende RAG-Pipeline (Upstash Vector + Gemini Embeddings), die auch Evita versorgt. Drei neue Dateien, null neue Packages.</li>
+                <li><strong>GEO auf dem n&auml;chsten Level:</strong> Statt zu hoffen, dass ein Crawler deine Seite richtig interpretiert, kontrollierst du selbst, was KIs &uuml;ber dich wissen.</li>
+                <li><strong>Zukunftsinvestment:</strong> Wenn MCP-Discovery kommt (voraussichtlich 2027), sind Websites mit bestehendem Server sofort angebunden.</li>
+            </ul>
+        </div>
+
+        <!-- ══════════════════════════════════════════ -->
+        <!-- MCP DATA FLOW ANIMATION                    -->
+        <!-- Zeigt Crawler vs. MCP Datenfluss            -->
+        <!-- ══════════════════════════════════════════ -->
+        <div class="summary-image">
+            <div class="mcp-flow-demo" id="mcp-flow-demo">
+                <!-- Crawler Path (alt) -->
+                <div class="mcp-path mcp-path-crawler" id="mcp-path-crawler">
+                    <div class="mcp-path-label">Ohne MCP</div>
+                    <div class="mcp-node mcp-node-llm"><i class="fa-solid fa-robot"></i><span>LLM</span></div>
+                    <div class="mcp-arrow mcp-arrow-slow"><span class="mcp-arrow-line"></span><span class="mcp-arrow-tag">Crawl</span></div>
+                    <div class="mcp-node mcp-node-html"><i class="fa-solid fa-code"></i><span>HTML</span></div>
+                    <div class="mcp-result mcp-result-bad">
+                        <span class="mcp-result-icon">&#x26A0;</span>
+                        <span class="mcp-result-text">Veraltet, unstrukturiert, unkontrolliert</span>
+                    </div>
+                </div>
+                <!-- MCP Path (neu) -->
+                <div class="mcp-path mcp-path-mcp" id="mcp-path-mcp">
+                    <div class="mcp-path-label">Mit MCP</div>
+                    <div class="mcp-node mcp-node-llm"><i class="fa-solid fa-robot"></i><span>LLM</span></div>
+                    <div class="mcp-arrow mcp-arrow-fast"><span class="mcp-arrow-line"></span><span class="mcp-arrow-tag">MCP</span></div>
+                    <div class="mcp-node mcp-node-api"><i class="fa-solid fa-plug"></i><span>Server</span></div>
+                    <div class="mcp-arrow mcp-arrow-fast"><span class="mcp-arrow-line"></span><span class="mcp-arrow-tag">RAG</span></div>
+                    <div class="mcp-node mcp-node-db"><i class="fa-solid fa-database"></i><span>Vector DB</span></div>
+                    <div class="mcp-result mcp-result-good">
+                        <span class="mcp-result-icon">&#x2713;</span>
+                        <span class="mcp-result-text">Aktuell, strukturiert, kontrolliert</span>
+                    </div>
+                </div>
+                <!-- Toggle -->
+                <div class="mcp-toggle">
+                    <button class="mcp-toggle-btn is-active" data-state="crawler" type="button">Ohne MCP</button>
+                    <button class="mcp-toggle-btn" data-state="mcp" type="button">Mit MCP</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+            <section aria-labelledby="intro-heading">
+                <h2 id="intro-heading" class="visually-hidden">Einleitung</h2>
+                
+                <p>Wenn du meinen Artikel &uuml;ber <a href="geo-seo" title="GEO vs. SEO: So landest du in der KI-Antwort">GEO</a> gelesen hast, kennst du das Problem: KI-Systeme entscheiden zunehmend, welche Unternehmen in ihren Antworten auftauchen. Aber bisher konntest du nur hoffen, dass der Crawler deine Seite findet, richtig interpretiert und nicht Wochen alte Daten ausliefert. Was w&auml;re, wenn du den KIs stattdessen eine direkte Leitung zu deiner Knowledge Base geben k&ouml;nntest?</p>
+
+                <div class="info-box">
+                    <i aria-hidden="true" class="fa-solid fa-plug"></i>
+                    <div>
+                        <strong>Was hier l&auml;uft:</strong>
+                        <p>designare.at betreibt seit heute einen eigenen MCP Server. Das Model Context Protocol (MCP) ist ein offenes Protokoll von Anthropic<sup><a href="#quelle-5">[5]</a></sup> &ndash; quasi USB f&uuml;r KI-Tools. Es standardisiert, wie LLMs mit externen Datenquellen kommunizieren. Mein Server gibt Claude, ChatGPT und anderen KIs direkten Zugriff auf die gleiche Knowledge Base, die auch <a href="evita-ki-assistentin" title="Meet Evita: KI-Assistentin mit Ged&auml;chtnis &amp; RAG">Evita</a> versorgt.</p>
+                    </div>
+                </div>
+
+                <p>Die Idee ist einfach: Warum soll ein LLM sich durch gecrawltes HTML w&uuml;hlen, wenn ich ihm die Antwort strukturiert auf dem Silbertablett servieren kann? Und das Beste: Die gesamte Infrastruktur existierte bereits. Evitas RAG-Pipeline &ndash; Upstash Vector, Gemini Embeddings, das n&auml;chtliche Section-Chunking &ndash; brauchte nur eine neue T&uuml;r nach au&szlig;en.</p>
+            </section>
+
+            <section aria-labelledby="problem-heading">
+                <h2 id="problem-heading">Das Problem: <span class="article-white">Crawler sind blind</span></h2>
+                
+                <p>Klassisches <a href="geo-seo" title="GEO ist das neue SEO">GEO</a> funktioniert so: Du optimierst deine Seite mit <a href="schema-org-meta-description" title="Schema.org: Strukturierte Daten f&uuml;r KI-Suche">Schema.org</a>, semantischem Markup und Fakten-basiertem Content. Dann hoffst du, dass ein Crawler vorbeikommt, deine Seite richtig versteht und die KI dich zitiert. Das funktioniert &ndash; aber es hat drei Schwachstellen:</p>
+
+                <dl class="feature-list">
+                    <dt><i aria-hidden="true" class="fa-solid fa-clock-rotate-left"></i> Verz&ouml;gerung</dt>
+                    <dd>Zwischen &Auml;nderung auf deiner Website und Aktualisierung im LLM-Trainings-Snapshot k&ouml;nnen Wochen oder Monate liegen. Dein neues Service, dein aktuellster Blogartikel &ndash; f&uuml;r die KI existieren sie noch nicht.</dd>
+                    
+                    <dt><i aria-hidden="true" class="fa-solid fa-shuffle"></i> Interpretation</dt>
+                    <dd>Der Crawler entscheidet, was relevant ist. Er extrahiert vielleicht den falschen Absatz, &uuml;bersieht den wichtigen, oder mischt Inhalte aus verschiedenen Seiten. Du hast keine Kontrolle &uuml;ber das Ergebnis.</dd>
+                    
+                    <dt><i aria-hidden="true" class="fa-solid fa-eye-slash"></i> Unsichtbarkeit</dt>
+                    <dd>Selbst wenn dein Content perfekt ist: Wenn der Crawler dich nicht indexiert, existierst du f&uuml;r die KI nicht. Neue Seiten, kleine Websites, Nischenthemen &ndash; sie fallen oft durchs Raster.</dd>
+                </dl>
+
+                <aside class="expert-tip">
+                    <i aria-hidden="true" class="fa-solid fa-lightbulb"></i>
+                    <div>
+                        <strong>Die Erkenntnis:</strong>
+                        <p>All die <a href="geo-maschinenlesbarkeit-guide" title="Praxis-Guide: JSON-LD und Schema.org">GEO-Optimierungen</a> sind nach wie vor wichtig &ndash; sie sind die Basis. Aber sie arbeiten reaktiv: Du ver&auml;nderst deine Seite und wartest, dass die KI es merkt. MCP dreht das Verh&auml;ltnis um: Du lieferst proaktiv. Die KI muss nicht mehr raten &ndash; sie fragt dich direkt.</p>
+                    </div>
+                </aside>
+            </section>
+
+            <section aria-labelledby="solution-heading">
+                <h2 id="solution-heading">Die L&ouml;sung: <span class="article-white">Ein MCP Server f&uuml;r deine Knowledge Base</span></h2>
+                
+                <div class="tech-box">
+                    <i aria-hidden="true" class="fa-solid fa-server"></i>
+                    <div>
+                        <strong>Architektur:</strong>
+                        <p>Der MCP Server l&auml;uft als Vercel Serverless Function (<code>/api/mcp</code>) mit Streamable HTTP Transport &ndash; dem aktuellen Standard f&uuml;r Remote-MCP-Server.<sup><a href="#quelle-4">[4]</a></sup> Keine zus&auml;tzlichen npm-Packages, kein Next.js, reines JSON-RPC &uuml;ber HTTP.</p>
+                    </div>
+                </div>
+
+                <p>Der Server stellt zwei Tools bereit, die externe LLMs &uuml;ber das MCP-Protokoll aufrufen k&ouml;nnen:</p>
+
+                <dl class="feature-list">
+                    <dt><i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i> search_knowledge</dt>
+                    <dd>Semantische Suche in der gesamten designare.at Knowledge Base. Ein LLM fragt zum Beispiel: &bdquo;Was bietet designare.at im Bereich GEO an?&ldquo; &ndash; und bekommt strukturierte, relevante Textbl&ouml;cke zur&uuml;ck, inklusive Quellenlinks. Unter der Haube l&auml;uft exakt die gleiche Pipeline, die auch <a href="evita-ki-assistentin" title="Evita: KI-Assistentin mit RAG">Evita</a> nutzt: Gemini Embedding &rarr; Upstash Vector Query &rarr; Top-5-Chunks.</dd>
+                    
+                    <dt><i aria-hidden="true" class="fa-solid fa-briefcase"></i> get_services</dt>
+                    <dd>Ein strukturierter &Uuml;berblick aller Dienstleistungen, Spezialisierungen und Kernkompetenzen. Kein Parsing n&ouml;tig, keine Interpretation &ndash; das LLM bekommt JSON mit klaren Feldern: Name, Beschreibung, Kategorie.</dd>
+                </dl>
+            </section>
+
+            <section aria-labelledby="how-heading">
+                <h2 id="how-heading">Unter der Haube: <span class="article-white">So funktioniert der Datenfluss</span></h2>
+                
+                <p>Der Weg von der LLM-Frage zur Antwort in vier Schritten &ndash; ohne Crawler, ohne Verz&ouml;gerung:</p>
+
+                <div class="step-guide">
+                    <h3>Schritt 1: <span class="article-white">JSON-RPC Handshake</span></h3>
+                    <p>Ein MCP-Client (z.B. Claude Desktop) verbindet sich mit <code>https://designare.at/api/mcp</code>. Per <code>initialize</code>-Call identifiziert sich der Client, und der Server antwortet mit seinen Capabilities und der Liste verf&uuml;gbarer Tools. Alles &uuml;ber Standard-HTTP, kein WebSocket, keine persistente Verbindung.</p>
+                </div>
+
+                <div class="step-guide">
+                    <h3>Schritt 2: <span class="article-white">Tool-Aufruf</span></h3>
+                    <p>Das LLM entscheidet, dass es Informationen &uuml;ber designare.at braucht und ruft <code>search_knowledge</code> mit einer nat&uuml;rlichsprachigen Query auf. Der MCP Server empf&auml;ngt den JSON-RPC-Call und leitet ihn an die RAG-Pipeline weiter.</p>
+                </div>
+
+                <div class="step-guide">
+                    <h3>Schritt 3: <span class="article-white">RAG-Pipeline</span></h3>
+                    <p>Dieselbe Magie, die auch <a href="evita-ki-assistentin" title="Evita: KI-Assistentin mit RAG &amp; Vektor-Suche">Evita</a> antreibt: Die Query wird &uuml;ber die Gemini Embedding API in einen Vektor umgewandelt, Upstash Vector findet die semantisch &auml;hnlichsten Content-Sektionen, und die Top-Treffer werden als strukturiertes JSON aufbereitet.</p>
+                </div>
+
+                <div class="step-guide">
+                    <h3>Schritt 4: <span class="article-white">Antwort mit Quellenangabe</span></h3>
+                    <p>Das LLM erh&auml;lt die Daten, formuliert seine Antwort und &ndash; das ist der entscheidende Punkt &ndash; <strong>zitiert designare.at als Quelle</strong>. Nicht weil ein Crawler das HTML richtig geraten hat, sondern weil die Daten direkt und verifiziert vom Server kamen.</p>
+                </div>
+
+                <div class="info-box">
+                    <i aria-hidden="true" class="fa-solid fa-rotate"></i>
+                    <div>
+                        <strong>Automatisch aktuell:</strong>
+                        <p>Die Upstash Vector DB wird jede Nacht um 3:30 Uhr via Cron-Job synchronisiert. &Auml;nderst du heute einen Blogartikel, liefert der MCP Server morgen fr&uuml;h die aktualisierte Information &ndash; ohne manuellen Eingriff.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="implementation-heading">
+                <h2 id="implementation-heading">Die Umsetzung: <span class="article-white">Drei Dateien, null Dependencies</span></h2>
+                
+                <p>Das &Uuml;berraschende: Die gesamte MCP-Integration bestand aus drei neuen Dateien und einer dreizeiligen &Auml;nderung am bestehenden Rate Limiter. Kein Umbau, kein neues Framework, keine npm-Packages.</p>
+
+                <dl class="feature-list">
+                    <dt><code>api/mcp.js</code> &ndash; Der Endpoint</dt>
+                    <dd>JSON-RPC 2.0 Handler f&uuml;r MCP Streamable HTTP Transport. Unterst&uuml;tzt <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code> und <code>ping</code>. GET f&uuml;r Health-Check, POST f&uuml;r MCP-Kommunikation, DELETE f&uuml;r Session-Cleanup. Gleicher Pattern wie alle anderen Vercel Functions im Projekt.</dd>
+
+                    <dt><code>lib/mcp-config.js</code> &ndash; Konfiguration &amp; Tool-Logik</dt>
+                    <dd>Definiert die zwei Tools im MCP JSON Schema Format und die <code>executeToolCall()</code>-Funktion, die den Dispatch &uuml;bernimmt. Importiert <code>searchContext()</code> aus der bestehenden <code>rag-service.js</code> &ndash; die gesamte Vektor-Suche wird wiederverwendet, nicht dupliziert.</dd>
+
+                    <dt><code>.well-known/mcp.json</code> &ndash; Discovery</dt>
+                    <dd>Eine statische JSON-Datei im <code>public/</code>-Verzeichnis, die den Server f&uuml;r zuk&uuml;nftige MCP-Discovery-Systeme beschreibt. F&uuml;nf Zeilen JSON mit Server-URL, Transport-Typ und Tool-&Uuml;bersicht &ndash; das Pendant zu <code>robots.txt</code> f&uuml;r die KI-&Auml;ra.</dd>
+                </dl>
+
+                <aside class="expert-tip">
+                    <i aria-hidden="true" class="fa-solid fa-code"></i>
+                    <div>
+                        <strong>Entwickler-Tipp:</strong>
+                        <p>Viele MCP-Tutorials empfehlen den <code>@modelcontextprotocol/sdk</code> oder Vercels <code>mcp-handler</code> Package. F&uuml;r ein klassisches Vercel-Serverless-Projekt (ohne Next.js) ist reines JSON-RPC die schlankere L&ouml;sung: Kein zus&auml;tzliches Package, minimaler Cold Start, und die volle Kontrolle &uuml;ber das Protokoll-Handling in ~120 Zeilen Code.</p>
+                    </div>
+                </aside>
+            </section>
+
+            <section aria-labelledby="future-heading">
+                <h2 id="future-heading">Warum jetzt? <span class="article-white">Die Zukunft von MCP</span></h2>
+                
+                <p>Ehrliche Einsch&auml;tzung: Die MCP-Client-Unterst&uuml;tzung ist 2026 bereits breit &ndash; ChatGPT, Claude, Gemini, Cursor und VS Code k&ouml;nnen MCP Server ansprechen. Was fehlt, ist die automatische Discovery: Wer den Server nutzen will, muss die URL heute noch manuell eintragen. Drei Entwicklungen werden das &auml;ndern:</p>
+
+                <dl class="feature-list">
+                    <dt><i aria-hidden="true" class="fa-solid fa-book-open"></i> MCP-Registry</dt>
+                    <dd>Anthropic arbeitet an einem Verzeichnis, &uuml;ber das LLMs automatisch passende MCP Server finden k&ouml;nnen. Stell dir vor: Ein Nutzer fragt Claude &bdquo;Wer macht gutes Webdesign in Wien?&ldquo;, und Claude entdeckt selbstst&auml;ndig den designare.at MCP Server &ndash; ohne dass jemand die URL eingetragen hat.</dd>
+                    
+                    <dt><i aria-hidden="true" class="fa-solid fa-globe"></i> Breitere Adoption &ndash; bereits Realit&auml;t</dt>
+                    <dd>ChatGPT, Gemini, Microsoft Copilot, Cursor und VS Code unterst&uuml;tzen MCP bereits als Client.<sup><a href="#quelle-1">[1]</a></sup> OpenAI hat im M&auml;rz 2025 MCP im Agents SDK, der Responses API und ChatGPT Desktop &uuml;bernommen.<sup><a href="#quelle-2">[2]</a></sup> Im Dezember 2025 spendete Anthropic MCP an die Agentic AI Foundation unter der Linux Foundation &ndash; mit OpenAI, Block, AWS, Google und Microsoft als Mitglieder.<sup><a href="#quelle-3">[3]</a></sup> Die Infrastruktur steht &ndash; was fehlt, ist die automatische Discovery.</dd>
+                    
+                    <dt><i aria-hidden="true" class="fa-solid fa-arrows-rotate"></i> Runtime statt Training</dt>
+                    <dd>Der Trend geht von &bdquo;alles aus dem Training wissen&ldquo; zu &bdquo;zur Laufzeit die beste Quelle anfragen&ldquo;. MCP ist die Infrastruktur f&uuml;r genau diesen Wandel. Langfristig wird ein MCP-Endpoint so selbstverst&auml;ndlich sein wie heute eine Sitemap.</dd>
+                </dl>
+
+                <div class="info-box">
+                    <i aria-hidden="true" class="fa-solid fa-coins"></i>
+                    <div>
+                        <strong>Kosten: Exakt null.</strong>
+                        <p>Der Server l&auml;uft als Vercel Serverless Function im bestehenden Pro-Plan. Gemini Embeddings und Upstash Vector Queries sind im Free Tier. Rate Limiting sch&uuml;tzt vor Missbrauch. Bis signifikanter Traffic entsteht, zahlt man keinen Cent extra.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="faq-heading">
+                <h2 id="faq-heading">H&auml;ufig gestellte Fragen (FAQ)</h2>
+                
+                <div class="faq-accordion">
+                    <details name="faq-group" open>
+                        <summary>Was ist ein MCP Server?</summary>
+                        <div class="faq-content">
+                            <p>MCP (Model Context Protocol) ist ein offenes Protokoll von Anthropic, das standardisiert, wie KI-Systeme mit externen Datenquellen kommunizieren. Ein MCP Server stellt Tools und Daten bereit, die LLMs wie Claude oder ChatGPT zur Laufzeit abfragen k&ouml;nnen &ndash; statt sich auf ihren Trainings-Snapshot zu verlassen. Stell es dir wie USB f&uuml;r KI-Tools vor: Egal welches Ger&auml;t, der Stecker ist immer gleich.</p>
+                        </div>
+                    </details>
+
+                    <details name="faq-group">
+                        <summary>Warum braucht eine Website einen MCP Server?</summary>
+                        <div class="faq-content">
+                            <p>Weil Crawler unzuverl&auml;ssig sind. Ein Crawler interpretiert HTML nach eigenem Ermessen, oft mit Wochen Verz&ouml;gerung. Ein MCP Server liefert dem LLM strukturierte, aktuelle, kuratierte Daten &ndash; direkt aus der eigenen Knowledge Base. Das ist <a href="geo-seo" title="GEO vs. SEO: Der Guide f&uuml;r das KI-Zeitalter">GEO</a> auf dem n&auml;chsten Level: nicht hoffen, dass die KI dich findet, sondern ihr eine direkte Leitung geben.</p>
+                        </div>
+                    </details>
+
+                    <details name="faq-group">
+                        <summary>Kostet ein MCP Server auf Vercel etwas?</summary>
+                        <div class="faq-content">
+                            <p>Praktisch nichts. Der Endpoint l&auml;uft als Vercel Serverless Function im bestehenden Plan. Jede Anfrage triggert ein Gemini Embedding (~0.001 ct) und eine Upstash Vector Query (Free Tier: 500.000/Monat). Bei normalem Betrieb fallen null zus&auml;tzliche Kosten an. Rate Limiting sch&uuml;tzt vor Missbrauch.</p>
+                        </div>
+                    </details>
+
+                    <details name="faq-group">
+                        <summary>K&ouml;nnen Claude und ChatGPT den Server schon automatisch finden?</summary>
+                        <div class="faq-content">
+                            <p>Stand 2026 noch nicht automatisch. MCP-Clients wie Claude Desktop oder Cursor k&ouml;nnen den Server manuell einbinden.<sup><a href="#quelle-1">[1]</a></sup> Anthropic arbeitet an einer MCP-Registry f&uuml;r automatische Discovery.<sup><a href="#quelle-3">[3]</a></sup> Die <code>.well-known/mcp.json</code>-Datei bereitet genau darauf vor &ndash; wenn Discovery kommt, ist der Server sofort auffindbar.</p>
+                        </div>
+                    </details>
+
+                    <details name="faq-group">
+                        <summary>Wie h&auml;ngt MCP mit GEO zusammen?</summary>
+                        <div class="faq-content">
+                            <p>GEO-Optimierungen (<a href="schema-org-meta-description" title="Schema.org f&uuml;r KI-Suche">Schema.org</a>, <a href="semantisches-markup" title="Semantisches HTML">semantisches Markup</a>, E-E-A-T) bleiben die Basis &ndash; sie sorgen daf&uuml;r, dass Crawler deine Inhalte verstehen. MCP geht einen Schritt weiter: Statt darauf zu warten, dass die KI deine optimierte Seite crawlt, gibst du ihr eine direkte, strukturierte Datenquelle. Die beiden Ans&auml;tze erg&auml;nzen sich perfekt.</p>
+                        </div>
+                    </details>
+
+                    <details name="faq-group">
+                        <summary>Welche Daten liefert der designare.at MCP Server?</summary>
+                        <div class="faq-content">
+                            <p>Zwei Tools: <code>search_knowledge</code> durchsucht die gesamte Knowledge Base semantisch &ndash; das ist dieselbe Upstash Vector Pipeline, die auch <a href="evita-ki-assistentin" title="Evita: KI-Assistentin mit RAG">Evita</a> nutzt. Und <code>get_services</code> liefert einen strukturierten &Uuml;berblick aller Dienstleistungen als JSON. Die Vector DB synchronisiert sich jede Nacht automatisch.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section aria-labelledby="conclusion-heading">
+                <h2 id="conclusion-heading">Fazit: <span class="article-white">Sei die Quelle, nicht das Suchergebnis</span></h2>
+                
+                <p>In meinem <a href="geo-seo" title="GEO vs. SEO: So landest du in der KI-Antwort">GEO-Artikel</a> habe ich geschrieben: Die neue W&auml;hrung ist nicht der Klick, sondern das Zitat. MCP macht daraus eine technische Realit&auml;t. Du lieferst nicht mehr passiv Content und hoffst auf Crawler &ndash; du gibst LLMs eine direkte, verifizierte Leitung zu deinem Wissen.</p>
+
+                <div class="key-points">
+                    <h3>Takeaway:</h3>
+                    <ul>
+                        <li><strong>GEO bleibt die Basis:</strong> <a href="schema-org-meta-description" title="Schema.org Guide">Strukturierte Daten</a>, <a href="semantisches-markup" title="Semantisches HTML">semantisches Markup</a> und E-E-A-T sind weiterhin Pflicht. MCP ersetzt GEO nicht &ndash; es erweitert es um eine proaktive Komponente.</li>
+                        <li><strong>Die Infrastruktur existiert:</strong> Wenn du bereits eine RAG-Pipeline betreibst (f&uuml;r einen Chatbot, ein FAQ-System, eine Wissensdatenbank), ist ein MCP Server ein Nachmittagsprojekt &ndash; nicht ein Quartals-Ticket.</li>
+                        <li><strong>Timing:</strong> 2026 ist MCP client-seitig bereits Standard (ChatGPT, Claude, Gemini).<sup><a href="#quelle-1">[1]</a></sup> Der fehlende Baustein ist Discovery &ndash; wenn KIs MCP Server automatisch finden k&ouml;nnen, wird es zum echten Wettbewerbsvorteil.</li>
+                    </ul>
+                </div>
+
+                <p>Probier es aus: Wenn du Claude Desktop nutzt, kannst du den designare.at MCP Server schon heute einbinden und meine Knowledge Base direkt abfragen.</p>
+            </section>
+
+            <section aria-labelledby="sources-heading">
+                <h2 id="sources-heading">Quellen</h2>
+                
+                <ol class="source-list">
+                    <li id="quelle-1">Pento: <a href="https://www.pento.ai/blog/a-year-of-mcp-2025-review" target="_blank" rel="noopener">A Year of MCP: From Internal Experiment to Industry Standard</a> &ndash; &Uuml;berblick &uuml;ber die MCP-Adoption inkl. Client-Support in Claude, ChatGPT, Cursor, Gemini, Copilot und VS Code.</li>
+                    <li id="quelle-2">InfoQ: <a href="https://www.infoq.com/news/2025/10/chat-gpt-mcp/" target="_blank" rel="noopener">OpenAI Adds Full MCP Support to ChatGPT Developer Mode</a> (Oktober 2025) &ndash; OpenAIs MCP-Integration mit Lese- und Schreibzugriff auf externe Tools.</li>
+                    <li id="quelle-3">PulseMCP: <a href="https://www.pulsemcp.com/posts/openai-agent-skills-anthropic-donates-mcp-gpt-5-2-image-1-5" target="_blank" rel="noopener">Anthropic donates MCP to the Linux Foundation</a> (Dezember 2025) &ndash; Gr&uuml;ndung der Agentic AI Foundation mit OpenAI, Block, AWS, Google und Microsoft.</li>
+                    <li id="quelle-4">Vercel: <a href="https://vercel.com/blog/building-efficient-mcp-servers" target="_blank" rel="noopener">Building efficient MCP servers</a> &ndash; Streamable HTTP Transport als empfohlener Standard f&uuml;r Remote-MCP-Server.</li>
+                    <li id="quelle-5">Anthropic: <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol &ndash; Offizielle Spezifikation</a> (Spec 2025-03-26) &ndash; Das Protokoll, auf dem dieser Server basiert.</li>
+                    <li id="quelle-6">VentureBeat: <a href="https://venturebeat.com/programming-development/openai-updates-its-new-responses-api-rapidly-with-mcp-support-gpt-4o-native-image-gen-and-more-enterprise-features/" target="_blank" rel="noopener">OpenAI updates Responses API with MCP support</a> (Dezember 2025) &ndash; Integration von Remote-MCP-Servern in die OpenAI API.</li>
+                </ol>
+            </section>
+
+<section class="blog-cta-wrapper">
+    <h2>MCP Server f&uuml;r deine Website?</h2>
+    <p>Ob du deine bestehende RAG-Pipeline nach au&szlig;en &ouml;ffnen willst oder einen MCP Server von Grund auf brauchst &ndash; lass uns reden.</p>
+    
+    <button onclick="document.getElementById('contact-modal').classList.add('visible')" class="cta-button-blog">
+        <i aria-hidden="true" class="fa-solid fa-plug"></i> Projekt anfragen
+    </button>
+</section>
+            <div id="feedback-placeholder"></div>
+            <div id="related-placeholder"></div>
+        </article>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="js/feedback.js"></script>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- MCP FLOW ANIMATION                                -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <script>
+    // ── MCP FLOW TOGGLE ──
+    (function(){
+        var w=document.getElementById('mcp-flow-demo');if(!w)return;
+        var btns=w.querySelectorAll('.mcp-toggle-btn');
+        var userClicked=false,timer;
+        function set(isMcp){
+            btns.forEach(function(b){b.classList.remove('is-active');});
+            if(isMcp){w.classList.add('is-mcp');btns[1].classList.add('is-active');}
+            else{w.classList.remove('is-mcp');btns[0].classList.add('is-active');}
+        }
+        btns.forEach(function(b){b.addEventListener('click',function(){
+            userClicked=true;if(timer)clearInterval(timer);
+            set(b.dataset.state==='mcp');
+        });});
+        var isMcp=false;
+        timer=setInterval(function(){if(userClicked)return;isMcp=!isMcp;set(isMcp);},4000);
+    })();
+    </script>
+</body>
+</html>
