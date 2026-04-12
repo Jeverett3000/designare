@@ -224,3 +224,206 @@ sup a {
         margin-left: 1.5rem;
     }
 }
+
+/* ===================
+   MCP LIVE DEMO
+   Chat + Protokoll Split
+   =================== */
+
+.mcp-live-demo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 2rem 0;
+    min-height: 320px;
+    background: rgba(0,0,0,0.2);
+}
+
+/* Chat Side */
+.mcpd-chat {
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.mcpd-chat-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(0,0,0,0.15);
+    font-size: 0.8rem;
+}
+
+.mcpd-chat-icon {
+    color: var(--accent-color);
+    font-size: 0.9rem;
+}
+
+.mcpd-chat-name {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.mcpd-chat-badge {
+    margin-left: auto;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgba(80,200,120,0.12);
+    color: #50c878;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+.mcpd-chat-body {
+    flex: 1;
+    padding: 0.8rem;
+    overflow-y: auto;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* Chat Bubbles */
+.mcpd-msg {
+    margin-bottom: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 6px;
+    max-width: 92%;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: mcpd-fadein 0.35s ease forwards;
+}
+
+.mcpd-msg-user {
+    background: rgba(196,163,90,0.12);
+    color: var(--text-color);
+    margin-left: auto;
+    text-align: right;
+    border-bottom-right-radius: 2px;
+}
+
+.mcpd-msg-ai {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-bottom-left-radius: 2px;
+}
+
+.mcpd-msg-ai .mcpd-cite {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.7rem;
+    color: var(--accent-color);
+    opacity: 0.8;
+}
+
+.mcpd-typing {
+    color: var(--text-color-muted);
+    font-style: italic;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+}
+
+.mcpd-typing::after {
+    content: '';
+    animation: mcpd-dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes mcpd-dots {
+    0% { content: ''; }
+    25% { content: '.'; }
+    50% { content: '..'; }
+    75% { content: '...'; }
+}
+
+@keyframes mcpd-fadein {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Protocol Side */
+.mcpd-log {
+    display: flex;
+    flex-direction: column;
+    background: rgba(0,0,0,0.1);
+}
+
+.mcpd-log-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(0,0,0,0.15);
+    font-size: 0.75rem;
+    color: var(--text-color-muted);
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.mcpd-log-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #50c878;
+    animation: mcpd-pulse 2s ease infinite;
+}
+
+@keyframes mcpd-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.mcpd-log-body {
+    flex: 1;
+    padding: 0.6rem 0.8rem;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 0.68rem;
+    line-height: 1.6;
+    color: var(--text-color-muted);
+}
+
+.mcpd-log-line {
+    margin-bottom: 0.25rem;
+    opacity: 0;
+    animation: mcpd-fadein 0.25s ease forwards;
+}
+
+.mcpd-log-line .mcpd-l-method {
+    color: var(--accent-color);
+}
+
+.mcpd-log-line .mcpd-l-ok {
+    color: #50c878;
+}
+
+.mcpd-log-line .mcpd-l-data {
+    color: #7eb8da;
+}
+
+.mcpd-log-line .mcpd-l-dim {
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .mcp-live-demo {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    .mcpd-chat {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .mcpd-chat-body,
+    .mcpd-log-body {
+        min-height: 140px;
+    }
+}
