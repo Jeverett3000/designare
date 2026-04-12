@@ -28,12 +28,13 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ success: false, message: 'Method not allowed' });
 
   try {
-    const { email, domain, brandName, standort, industry } = req.body || {};
+    const { email, brandName, standort, industry } = req.body || {};
+    const rawDomain = req.body?.domain;
 
     if (!isValidEmail(email)) {
       return res.status(400).json({ success: false, message: 'Ungültige E-Mail-Adresse' });
     }
-    if (!domain && !brandName) {
+    if (!rawDomain && !brandName) {
       return res.status(400).json({ success: false, message: 'Fehlende Auswertungsdaten' });
     }
 
@@ -41,13 +42,13 @@ export default async function handler(req, res) {
     const cleanBrand = brandName?.trim() || null;
     const cleanStandort = standort?.trim() || null;
     const cleanIndustry = industry?.trim() || null;
-    const cleanDomain = domain?.trim()?.toLowerCase() || null;
-    
+    const cleanDomain = rawDomain?.trim()?.toLowerCase() || null;
+
     const brandSuffix = cleanBrand ? `:${cleanBrand.toLowerCase().replace(/\s+/g, '-')}` : '';
     const locationSuffix = cleanStandort ? `:${cleanStandort.toLowerCase().replace(/\s+/g, '-')}` : '';
     const industrySuffix = cleanIndustry ? `:${cleanIndustry.toLowerCase().replace(/\s+/g, '-')}` : '';
     const cacheKey = `visibility_${CACHE_VERSION}:${cleanDomain || 'brand'}${brandSuffix}${locationSuffix}${industrySuffix}`;
-    
+
     const cachedResult = await redis.get(cacheKey);
     if (!cachedResult) {
       return res.status(404).json({ success: false, message: 'Keine Auswertung gefunden. Bitte führe zuerst einen Check durch.' });
