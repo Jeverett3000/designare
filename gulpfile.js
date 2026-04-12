@@ -53,6 +53,7 @@ const articleFiles = [
     'css/ai-visibility-dual-ki.css',
     'css/crawl-anim.css',
     'css/wetter-ads-anim.css',
+    'css/mcp-server.css',
     'css/ki-traffic-anim.css'
 ];
 
