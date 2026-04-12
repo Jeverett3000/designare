@@ -412,6 +412,12 @@ sup a {
     opacity: 0.5;
 }
 
+/* Scene Fade-out */
+.mcpd-fade-out {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
 /* Responsive */
 @media (max-width: 700px) {
     .mcp-live-demo {
