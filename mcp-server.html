@@ -18,7 +18,6 @@
     
     <link rel="stylesheet" href="css/core.min.css">
     <link rel="stylesheet" href="css/article.min.css">
-    <link rel="stylesheet" href="css/mcp-server.css">
     
     <link rel="canonical" href="https://designare.at/mcp-server" />
 
@@ -332,7 +331,7 @@
             <section aria-labelledby="implementation-heading">
                 <h2 id="implementation-heading">Die Umsetzung: <span class="article-white">Drei Dateien, null Dependencies</span></h2>
                 
-                <p>Das &Uuml;berraschende: Die gesamte MCP-Integration bestand aus drei neuen Dateien und einer dreizeiligen &Auml;nderung am bestehenden Rate Limiter. Kein Umbau, kein neues Framework, keine npm-Packages.</p>
+                <p>Das &Uuml;berraschende: Die gesamte MCP-Integration bestand aus drei neuen Dateien und einer dreizeiligen &Auml;nderung am bestehenden Rate Limiter. Kein Umbau, kein neues Framework, keine npm-Packages. Fairerweise: Das funktioniert so schlank, weil die RAG-Pipeline (Upstash Vector, Gemini Embeddings, n&auml;chtlicher Cron-Sync) bereits stand. Ohne diese Basis w&auml;re der erste Schritt nicht der MCP Server, sondern die Knowledge Base &ndash; ein eigenes Projekt.</p>
 
                 <dl class="feature-list">
                     <dt><code>api/mcp.js</code> &ndash; Der Endpoint</dt>
@@ -437,6 +436,7 @@
                     <ul>
                         <li><strong>GEO bleibt die Basis:</strong> <a href="schema-org-meta-description" title="Schema.org Guide">Strukturierte Daten</a>, <a href="semantisches-markup" title="Semantisches HTML">semantisches Markup</a> und E-E-A-T sind weiterhin Pflicht. MCP ersetzt GEO nicht &ndash; es erweitert es um eine proaktive Komponente.</li>
                         <li><strong>Die Infrastruktur existiert:</strong> Wenn du bereits eine RAG-Pipeline betreibst (f&uuml;r einen Chatbot, ein FAQ-System, eine Wissensdatenbank), ist ein MCP Server ein Nachmittagsprojekt &ndash; nicht ein Quartals-Ticket.</li>
+                        <li><strong>Noch keine RAG-Pipeline?</strong> Dann ist der MCP Server das Ziel, nicht der erste Schritt. Fang mit einer Knowledge Base und Vektor-Suche an &ndash; der MCP-Endpoint kommt dann fast von allein.</li>
                         <li><strong>Timing:</strong> 2026 ist MCP client-seitig bereits Standard (ChatGPT, Claude, Gemini).<sup><a href="#quelle-1">[1]</a></sup> Der fehlende Baustein ist Discovery &ndash; wenn KIs MCP Server automatisch finden k&ouml;nnen, wird es zum echten Wettbewerbsvorteil.</li>
                     </ul>
                 </div>
@@ -613,14 +613,12 @@
             // Hold
             await wait(5000);
 
-            // Fade out
-            chatBody.style.transition='opacity 0.4s';
-            logBody.style.transition='opacity 0.4s';
-            chatBody.style.opacity='0';
-            logBody.style.opacity='0';
+            // Fade out via CSS class
+            chatBody.classList.add('mcpd-fade-out');
+            logBody.classList.add('mcpd-fade-out');
             await wait(500);
-            chatBody.style.opacity='1';
-            logBody.style.opacity='1';
+            chatBody.classList.remove('mcpd-fade-out');
+            logBody.classList.remove('mcpd-fade-out');
         }
 
         async function loop(){
