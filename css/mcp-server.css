@@ -54,6 +54,7 @@ sup a {
     flex-direction: column;
     height: 100%;
     box-sizing: border-box;
+    min-width: 0;
 }
 
 /* --- Pfad-Umschaltung (Toggle-Animation) --- */
@@ -62,6 +63,8 @@ sup a {
     display: flex;
     flex-direction: column;
     transition: opacity 0.5s ease, transform 0.4s ease;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .mcp-path-crawler {
@@ -110,6 +113,7 @@ sup a {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    max-width: 100%;
 }
 
 /* --- Nodes --- */
@@ -166,6 +170,8 @@ sup a {
     align-items: center;
     gap: 6px;
     font-size: 12px;
+    box-sizing: border-box;
+    max-width: 100%;
 }
 
 .mcp-result-bad {
@@ -185,6 +191,10 @@ sup a {
     flex-shrink: 0;
 }
 
+.mcp-result-text {
+    min-width: 0;
+}
+
 /* --- Toggle --- */
 .mcp-toggle {
     display: flex;
@@ -193,6 +203,8 @@ sup a {
     border-radius: 6px;
     overflow: hidden;
     flex-shrink: 0;
+    box-sizing: border-box;
+    max-width: 100%;
 }
 
 .mcp-toggle-btn {
