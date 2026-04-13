@@ -98,6 +98,9 @@ sup a {
     opacity: 1;
     transform: translateY(0);
     position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
     flex: 1;
     display: flex;
     flex-direction: column;
