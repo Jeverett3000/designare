@@ -152,8 +152,7 @@
                 <li><strong>Zukunftsinvestment:</strong> Wenn MCP-Discovery kommt (voraussichtlich 2027), sind Websites mit bestehendem Server sofort angebunden.</li>
             </ul>
         </div>
-
-        <!-- ══════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════ -->
         <!-- MCP DATA FLOW ANIMATION                    -->
         <!-- Zeigt Crawler vs. MCP Datenfluss            -->
         <!-- ══════════════════════════════════════════ -->
@@ -162,9 +161,11 @@
                 <!-- Crawler Path (alt) -->
                 <div class="mcp-path mcp-path-crawler" id="mcp-path-crawler">
                     <div class="mcp-path-label">Ohne MCP</div>
-                    <div class="mcp-node mcp-node-llm"><i class="fa-solid fa-robot"></i><span>LLM</span></div>
-                    <div class="mcp-arrow mcp-arrow-slow"><span class="mcp-arrow-line"></span><span class="mcp-arrow-tag">Crawl</span></div>
-                    <div class="mcp-node mcp-node-html"><i class="fa-solid fa-code"></i><span>HTML</span></div>
+                    <div class="mcp-nodes-col">
+                        <div class="mcp-node"><i class="fa-solid fa-robot"></i><span>LLM</span></div>
+                        <div class="mcp-connector"></div>
+                        <div class="mcp-node"><i class="fa-solid fa-code"></i><span>HTML</span><span class="mcp-node-tag">Crawl</span></div>
+                    </div>
                     <div class="mcp-result mcp-result-bad">
                         <span class="mcp-result-icon">&#x26A0;</span>
                         <span class="mcp-result-text">Veraltet, unstrukturiert, unkontrolliert</span>
@@ -173,11 +174,13 @@
                 <!-- MCP Path (neu) -->
                 <div class="mcp-path mcp-path-mcp" id="mcp-path-mcp">
                     <div class="mcp-path-label">Mit MCP</div>
-                    <div class="mcp-node mcp-node-llm"><i class="fa-solid fa-robot"></i><span>LLM</span></div>
-                    <div class="mcp-arrow mcp-arrow-fast"><span class="mcp-arrow-line"></span><span class="mcp-arrow-tag">MCP</span></div>
-                    <div class="mcp-node mcp-node-api"><i class="fa-solid fa-plug"></i><span>Server</span></div>
-                    <div class="mcp-arrow mcp-arrow-fast"><span class="mcp-arrow-line"></span><span class="mcp-arrow-tag">RAG</span></div>
-                    <div class="mcp-node mcp-node-db"><i class="fa-solid fa-database"></i><span>Vector DB</span></div>
+                    <div class="mcp-nodes-col">
+                        <div class="mcp-node"><i class="fa-solid fa-robot"></i><span>LLM</span></div>
+                        <div class="mcp-connector mcp-connector-accent"></div>
+                        <div class="mcp-node"><i class="fa-solid fa-plug"></i><span>Server</span><span class="mcp-node-tag">MCP</span></div>
+                        <div class="mcp-connector mcp-connector-accent"></div>
+                        <div class="mcp-node"><i class="fa-solid fa-database"></i><span>Vector DB</span><span class="mcp-node-tag">RAG</span></div>
+                    </div>
                     <div class="mcp-result mcp-result-good">
                         <span class="mcp-result-icon">&#x2713;</span>
                         <span class="mcp-result-text">Aktuell, strukturiert, kontrolliert</span>
