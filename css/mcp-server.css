@@ -38,15 +38,16 @@ sup a {
 
 /* ===================
    MCP DATA FLOW DEMO
+   1:1 aus Preview-HTML
    =================== */
 
 .mcp-flow-demo {
     width: 100%;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid var(--border-color);
+    background: rgba(15,15,15,0.95);
+    border: 1px solid rgba(255,255,255,0.1);
     border-radius: 8px;
-    padding: 1.4rem 1.5rem;
-    font-size: 0.82rem;
+    padding: 1.2rem;
+    font-size: 13px;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -55,7 +56,7 @@ sup a {
     box-sizing: border-box;
 }
 
-/* Paths: toggle animation */
+/* --- Pfad-Umschaltung (Toggle-Animation) --- */
 .mcp-path {
     flex: 1;
     display: flex;
@@ -71,18 +72,18 @@ sup a {
     opacity: 0;
     transform: translateY(8px);
     position: absolute;
-    top: 1.4rem;
-    left: 1.5rem;
-    right: 1.5rem;
+    top: 1.2rem;
+    left: 1.2rem;
+    right: 1.2rem;
 }
 
 .mcp-flow-demo.is-mcp .mcp-path-crawler {
     opacity: 0;
     transform: translateY(-8px);
     position: absolute;
-    top: 1.4rem;
-    left: 1.5rem;
-    right: 1.5rem;
+    top: 1.2rem;
+    left: 1.2rem;
+    right: 1.2rem;
 }
 
 .mcp-flow-demo.is-mcp .mcp-path-mcp {
@@ -94,51 +95,49 @@ sup a {
     flex-direction: column;
 }
 
-/* Path Label */
+/* --- Pfad-Label --- */
 .mcp-path-label {
-    font-size: 0.7rem;
+    font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--text-color-muted);
-    margin-bottom: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 12px;
     font-weight: 600;
 }
 
-/* Node Column - vertical stack */
+/* --- Node-Spalte --- */
 .mcp-nodes-col {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    flex: 1;
-    gap: 0.5rem;
 }
 
-/* Nodes */
+/* --- Nodes --- */
 .mcp-node {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 6px;
     background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border-color);
+    border: 1px solid rgba(255,255,255,0.1);
     border-radius: 6px;
-    padding: 0.55rem 0.9rem;
-    font-weight: 400;
-    color: var(--text-color);
+    padding: 6px 10px;
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
 }
 
 .mcp-node i {
-    color: var(--accent-color);
-    font-size: 0.85rem;
+    color: #c4a35a;
+    font-size: 13px;
 }
 
-/* Inline Tag inside Node (MCP, RAG, Crawl) */
+/* --- Inline-Tag (· MCP, · RAG, · Crawl) --- */
 .mcp-node-tag {
-    font-size: 0.6rem;
+    font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--accent-color);
+    color: #c4a35a;
     opacity: 0.55;
-    margin-left: 0.1rem;
+    margin-left: 2px;
     font-weight: 600;
 }
 
@@ -146,28 +145,27 @@ sup a {
     content: '\00B7\00A0';
 }
 
-/* Connector - elegant dashed line */
+/* --- Connector (gestrichelte Linie) --- */
 .mcp-connector {
     width: 0;
-    height: 32px;
-    margin-left: 1.4rem;
-    border-left: 1px dashed rgba(255,255,255,0.12);
+    height: 18px;
+    margin-left: 18px;
+    border-left: 1px dashed rgba(255,255,255,0.1);
 }
 
 .mcp-connector-accent {
     border-left-color: rgba(196,163,90,0.25);
 }
 
-/* Results */
+/* --- Ergebnis-Box --- */
 .mcp-result {
-    margin-top: auto;
-    padding: 0.6rem 0.8rem;
+    margin-top: 16px;
+    padding: 8px 10px;
     border-radius: 6px;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.78rem;
-    min-height: 2rem;
+    gap: 6px;
+    font-size: 12px;
 }
 
 .mcp-result-bad {
@@ -183,16 +181,15 @@ sup a {
 }
 
 .mcp-result-icon {
-    font-size: 1rem;
+    font-size: 14px;
     flex-shrink: 0;
 }
 
-/* Toggle */
+/* --- Toggle --- */
 .mcp-toggle {
     display: flex;
-    gap: 0;
-    margin-top: 1.2rem;
-    border: 1px solid var(--border-color);
+    margin-top: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
     border-radius: 6px;
     overflow: hidden;
     flex-shrink: 0;
@@ -200,11 +197,12 @@ sup a {
 
 .mcp-toggle-btn {
     flex: 1;
-    padding: 0.5rem;
+    padding: 6px;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
     background: transparent;
     border: none;
-    color: var(--text-color-muted);
-    font-size: 0.75rem;
     font-family: inherit;
     cursor: pointer;
     transition: all 0.25s ease;
@@ -213,7 +211,7 @@ sup a {
 
 .mcp-toggle-btn.is-active {
     background: rgba(196,163,90,0.12);
-    color: var(--accent-color);
+    color: #c4a35a;
     font-weight: 600;
 }
 
@@ -244,7 +242,6 @@ sup a {
     background: rgba(0,0,0,0.2);
 }
 
-/* Chat Side */
 .mcpd-chat {
     border-right: 1px solid var(--border-color);
     display: flex;
@@ -291,7 +288,6 @@ sup a {
     line-height: 1.5;
 }
 
-/* Chat Bubbles */
 .mcpd-msg {
     margin-bottom: 0.6rem;
     padding: 0.5rem 0.7rem;
@@ -348,7 +344,6 @@ sup a {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Protocol Side */
 .mcpd-log {
     display: flex;
     flex-direction: column;
@@ -414,13 +409,11 @@ sup a {
     opacity: 0.5;
 }
 
-/* Scene Fade-out */
 .mcpd-fade-out {
     opacity: 0;
     transition: opacity 0.4s ease;
 }
 
-/* Responsive */
 @media (max-width: 700px) {
     .mcp-live-demo {
         grid-template-columns: 1fr;
