@@ -42,7 +42,6 @@ sup a {
 
 .mcp-flow-demo {
     width: 100%;
-    max-width: 420px;
     background: rgba(0,0,0,0.3);
     border: 1px solid var(--border-color);
     border-radius: 8px;
@@ -50,9 +49,17 @@ sup a {
     font-size: 0.82rem;
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
 }
 
+/* Paths: toggle animation */
 .mcp-path {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     transition: opacity 0.5s ease, transform 0.4s ease;
 }
 
@@ -73,14 +80,21 @@ sup a {
     opacity: 0;
     transform: translateY(-8px);
     position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    right: 1.2rem;
 }
 
 .mcp-flow-demo.is-mcp .mcp-path-mcp {
     opacity: 1;
     transform: translateY(0);
     position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
+/* Path Label */
 .mcp-path-label {
     font-size: 0.7rem;
     text-transform: uppercase;
@@ -88,6 +102,14 @@ sup a {
     color: var(--text-color-muted);
     margin-bottom: 0.8rem;
     font-weight: 600;
+}
+
+/* Node Column - vertical stack */
+.mcp-nodes-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
 }
 
 /* Nodes */
@@ -98,7 +120,7 @@ sup a {
     background: rgba(255,255,255,0.05);
     border: 1px solid var(--border-color);
     border-radius: 6px;
-    padding: 0.4rem 0.7rem;
+    padding: 0.45rem 0.75rem;
     font-weight: 400;
     color: var(--text-color);
 }
@@ -108,50 +130,36 @@ sup a {
     font-size: 0.85rem;
 }
 
-/* Arrows */
-.mcp-arrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    margin: 0 0.3rem;
-    color: var(--text-color-muted);
-}
-
-.mcp-arrow-line {
-    display: inline-block;
-    width: 24px;
-    height: 1px;
-    background: var(--border-color);
-    position: relative;
-}
-
-.mcp-arrow-line::after {
-    content: '\25B6';
-    position: absolute;
-    right: -6px;
-    top: -6px;
-    font-size: 0.55rem;
-    color: var(--text-color-muted);
-}
-
-.mcp-arrow-fast .mcp-arrow-line {
-    background: var(--accent-color);
-}
-
-.mcp-arrow-fast .mcp-arrow-line::after {
-    color: var(--accent-color);
-}
-
-.mcp-arrow-tag {
+/* Inline Tag inside Node (MCP, RAG, Crawl) */
+.mcp-node-tag {
     font-size: 0.6rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    opacity: 0.7;
+    color: var(--accent-color);
+    opacity: 0.55;
+    margin-left: 0.1rem;
+    font-weight: 600;
+}
+
+.mcp-node-tag::before {
+    content: '\00B7\00A0';
+}
+
+/* Connector - elegant dashed line */
+.mcp-connector {
+    width: 0;
+    height: 18px;
+    margin-left: 1.3rem;
+    border-left: 1px dashed rgba(255,255,255,0.1);
+}
+
+.mcp-connector-accent {
+    border-left-color: rgba(196,163,90,0.25);
 }
 
 /* Results */
 .mcp-result {
-    margin-top: 1rem;
+    margin-top: auto;
     padding: 0.6rem 0.8rem;
     border-radius: 6px;
     display: flex;
@@ -185,6 +193,7 @@ sup a {
     border: 1px solid var(--border-color);
     border-radius: 6px;
     overflow: hidden;
+    flex-shrink: 0;
 }
 
 .mcp-toggle-btn {
@@ -212,63 +221,7 @@ sup a {
 
 @media (max-width: 480px) {
     .mcp-flow-demo {
-        max-width: 100%;
-    }
-
-    .mcp-path {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-    }
-
-    .mcp-arrow {
-        position: relative;
-        margin: 0;
-        flex-direction: column;
-        align-items: center;
-        margin-left: 1.2rem;
-        height: 24px;
-    }
-
-    .mcp-arrow-line {
-        width: 1px;
-        height: 20px;
-    }
-
-    .mcp-arrow-line::after {
-        content: '\25BC';
-        right: -5px;
-        top: auto;
-        bottom: -6px;
-    }
-
-    .mcp-arrow-tag {
-        position: absolute;
-        left: 14px;
-        top: 2px;
-    }
-
-    /* Fix absolute positioning for toggle animation on mobile */
-    .mcp-path-mcp {
-        top: 1.2rem;
-        left: 1.2rem;
-        right: 1.2rem;
-        bottom: auto;
-    }
-
-    .mcp-flow-demo.is-mcp .mcp-path-crawler {
-        position: absolute;
-        top: 1.2rem;
-        left: 1.2rem;
-        right: 1.2rem;
-    }
-
-    .mcp-flow-demo.is-mcp .mcp-path-mcp {
-        position: relative;
-        top: auto;
-        left: auto;
-        right: auto;
+        height: auto;
     }
 }
 
