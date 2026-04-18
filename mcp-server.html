@@ -45,7 +45,7 @@
       ],
       "proficiencyLevel": "Expert",
       "datePublished": "2026-04-12",
-      "dateModified": "2026-04-12",
+      "dateModified": "2026-04-18",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://designare.at/mcp-server"
@@ -91,10 +91,10 @@
         },
         {
           "@type": "Question",
-          "name": "Können Claude und ChatGPT den MCP Server schon automatisch finden?",
+          "name": "Können Claude und ChatGPT den MCP Server automatisch finden?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Stand 2026 noch nicht automatisch. MCP-Clients wie Claude Desktop oder Cursor können den Server manuell einbinden. Anthropic arbeitet an einer MCP-Registry für automatische Discovery – wenn die kommt, sind Websites mit bestehendem MCP Server sofort angebunden."
+            "text": "Die offizielle MCP Registry läuft seit September 2025 unter registry.modelcontextprotocol.io – getragen von Anthropic, GitHub, PulseMCP und Microsoft. Server können dort eingetragen werden und sind damit für alle Client-Registries (Claude Directory, Smithery, Glama, MCPMarket) sichtbar. Die automatische Empfehlung durch LLMs auf Basis der Registry-Metadaten ist 2026 noch in Entwicklung, aber die Infrastruktur steht."
           }
         },
         {
@@ -357,19 +357,25 @@
             </section>
 
             <section aria-labelledby="future-heading">
-                <h2 id="future-heading">Warum jetzt? <span class="article-white">Die Zukunft von MCP</span></h2>
+                <h2 id="future-heading">Wo wir stehen: <span class="article-white">Ecosystem, Registry und was noch kommt</span></h2>
                 
-                <p>Ehrliche Einsch&auml;tzung: Die MCP-Client-Unterst&uuml;tzung ist 2026 bereits breit &ndash; ChatGPT, Claude, Gemini, Cursor und VS Code k&ouml;nnen MCP Server ansprechen. Was fehlt, ist die automatische Discovery: Wer den Server nutzen will, muss die URL heute noch manuell eintragen. Drei Entwicklungen werden das &auml;ndern:</p>
+                <p>Seit MCP Ende 2024 ver&ouml;ffentlicht wurde, ist das &Ouml;kosystem explodiert. 2026 ist nicht mehr die Frage &bdquo;Wird MCP sich durchsetzen?&ldquo;, sondern &bdquo;Wie tief integrierst du es?&ldquo;. Hier ein ehrlicher Status-Check:</p>
 
                 <dl class="feature-list">
-                    <dt><i aria-hidden="true" class="fa-solid fa-book-open"></i> MCP-Registry</dt>
-                    <dd>Anthropic arbeitet an einem Verzeichnis, &uuml;ber das LLMs automatisch passende MCP Server finden k&ouml;nnen. Stell dir vor: Ein Nutzer fragt Claude &bdquo;Wer macht gutes Webdesign in Wien?&ldquo;, und Claude entdeckt selbstst&auml;ndig den designare.at MCP Server &ndash; ohne dass jemand die URL eingetragen hat.</dd>
+                    <dt><i aria-hidden="true" class="fa-solid fa-book-open"></i> MCP Registry &ndash; seit September 2025 live</dt>
+                    <dd>Unter <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">registry.modelcontextprotocol.io</a> l&auml;uft die offizielle Registry &ndash; community-getragen von Anthropic, GitHub, PulseMCP und Microsoft.<sup><a href="#quelle-7">[7]</a></sup> Sie ist der kanonische Katalog f&uuml;r MCP-Server; andere Discovery-Plattformen wie Smithery, Glama oder MCPMarket bauen darauf auf. Server-Betreiber publizieren einmal, und der Eintrag ist f&uuml;r alle kompatiblen Clients sichtbar. Die automatische LLM-Empfehlung auf Basis dieser Metadaten ist noch in Entwicklung &ndash; aber das Fundament steht.</dd>
                     
-                    <dt><i aria-hidden="true" class="fa-solid fa-globe"></i> Breitere Adoption &ndash; bereits Realit&auml;t</dt>
-                    <dd>ChatGPT, Gemini, Microsoft Copilot, Cursor und VS Code unterst&uuml;tzen MCP bereits als Client.<sup><a href="#quelle-1">[1]</a></sup> OpenAI hat im M&auml;rz 2025 MCP im Agents SDK, der Responses API und ChatGPT Desktop &uuml;bernommen.<sup><a href="#quelle-2">[2]</a></sup> Im Dezember 2025 spendete Anthropic MCP an die Agentic AI Foundation unter der Linux Foundation &ndash; mit OpenAI, Block, AWS, Google und Microsoft als Mitglieder.<sup><a href="#quelle-3">[3]</a></sup> Die Infrastruktur steht &ndash; was fehlt, ist die automatische Discovery.</dd>
+                    <dt><i aria-hidden="true" class="fa-solid fa-sitemap"></i> Linux Foundation &ndash; MCP als echter Industriestandard</dt>
+                    <dd>Im Dezember 2025 spendete Anthropic MCP an die neu gegr&uuml;ndete <strong>Agentic AI Foundation</strong> unter der Linux Foundation.<sup><a href="#quelle-3">[3]</a></sup> Mitglieder: OpenAI, Block, AWS, Google, Microsoft, Cloudflare und Bloomberg. MCP ist jetzt vendor-neutral &ndash; kein Hersteller kann einseitig die Spielregeln &auml;ndern. F&uuml;r Website-Betreiber hei&szlig;t das: Die Investition in einen eigenen MCP Server ist auf Jahre hinaus zukunftssicher.</dd>
+                    
+                    <dt><i aria-hidden="true" class="fa-solid fa-code-branch"></i> Spec 2025-11-25 &ndash; async Tasks, neue OAuth, Extensions</dt>
+                    <dd>Zum ersten Geburtstag des Protokolls (25. November 2025) kam ein gro&szlig;es Spec-Update mit async Tasks, Client ID Metadata Documents, Enterprise-Managed Auth (SSO) und einem Extensions-Framework.<sup><a href="#quelle-8">[8]</a></sup> Alles abw&auml;rtskompatibel &ndash; mein Server l&auml;uft gerade auf <code>2025-03-26</code>/<code>2024-11-05</code> und wird schrittweise auf die neue Spec migriert.</dd>
+                    
+                    <dt><i aria-hidden="true" class="fa-solid fa-id-card"></i> MCP Server Cards &ndash; kommender Standard f&uuml;r <code>.well-known/mcp.json</code></dt>
+                    <dd>Die 2026-er Roadmap plant einen offiziellen Standard f&uuml;r Server-Metadaten via <code>.well-known</code>-URL.<sup><a href="#quelle-9">[9]</a></sup> Damit k&ouml;nnen Registries, Crawler und Browser die Capabilities eines Servers erkennen, ohne eine Verbindung aufzubauen. Mein <code>.well-known/mcp.json</code> liegt bereits am richtigen Pfad &ndash; das Format werde ich anpassen, sobald der Standard final ist.</dd>
                     
                     <dt><i aria-hidden="true" class="fa-solid fa-arrows-rotate"></i> Runtime statt Training</dt>
-                    <dd>Der Trend geht von &bdquo;alles aus dem Training wissen&ldquo; zu &bdquo;zur Laufzeit die beste Quelle anfragen&ldquo;. MCP ist die Infrastruktur f&uuml;r genau diesen Wandel. Langfristig wird ein MCP-Endpoint so selbstverst&auml;ndlich sein wie heute eine Sitemap.</dd>
+                    <dd>Der Trend geht von &bdquo;alles aus dem Training wissen&ldquo; zu &bdquo;zur Laufzeit die beste Quelle anfragen&ldquo;. MCP ist die Infrastruktur f&uuml;r genau diesen Wandel. Mittelfristig wird ein MCP-Endpoint so selbstverst&auml;ndlich sein wie heute eine Sitemap.</dd>
                 </dl>
 
                 <div class="info-box">
@@ -407,9 +413,9 @@
                     </details>
 
                     <details name="faq-group">
-                        <summary>K&ouml;nnen Claude und ChatGPT den Server schon automatisch finden?</summary>
+                        <summary>K&ouml;nnen Claude und ChatGPT den Server automatisch finden?</summary>
                         <div class="faq-content">
-                            <p>Stand 2026 noch nicht automatisch. MCP-Clients wie Claude Desktop oder Cursor k&ouml;nnen den Server manuell einbinden.<sup><a href="#quelle-1">[1]</a></sup> Anthropic arbeitet an einer MCP-Registry f&uuml;r automatische Discovery.<sup><a href="#quelle-3">[3]</a></sup> Die <code>.well-known/mcp.json</code>-Datei bereitet genau darauf vor &ndash; wenn Discovery kommt, ist der Server sofort auffindbar.</p>
+                            <p>Seit September 2025 l&auml;uft die offizielle <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">MCP Registry</a> unter <code>registry.modelcontextprotocol.io</code> &ndash; getragen von Anthropic, GitHub, PulseMCP und Microsoft.<sup><a href="#quelle-7">[7]</a></sup> Server k&ouml;nnen dort eingetragen werden und sind f&uuml;r alle Client-Registries (Claude Directory, Smithery, Glama, MCPMarket) referenzierbar. Die <em>automatische</em> LLM-Empfehlung auf Basis dieser Metadaten ist 2026 noch in Entwicklung, aber die Discovery-Infrastruktur steht. Meine <code>.well-known/mcp.json</code> ist vorbereitet f&uuml;r den kommenden &bdquo;MCP Server Cards&ldquo;-Standard.<sup><a href="#quelle-9">[9]</a></sup></p>
                         </div>
                     </details>
 
@@ -440,7 +446,7 @@
                         <li><strong>GEO bleibt die Basis:</strong> <a href="schema-org-meta-description" title="Schema.org Guide">Strukturierte Daten</a>, <a href="semantisches-markup" title="Semantisches HTML">semantisches Markup</a> und E-E-A-T sind weiterhin Pflicht. MCP ersetzt GEO nicht &ndash; es erweitert es um eine proaktive Komponente.</li>
                         <li><strong>Die Infrastruktur existiert:</strong> Wenn du bereits eine RAG-Pipeline betreibst (f&uuml;r einen Chatbot, ein FAQ-System, eine Wissensdatenbank), ist ein MCP Server ein Nachmittagsprojekt &ndash; nicht ein Quartals-Ticket.</li>
                         <li><strong>Noch keine RAG-Pipeline?</strong> Dann ist der MCP Server das Ziel, nicht der erste Schritt. Fang mit einer Knowledge Base und Vektor-Suche an &ndash; der MCP-Endpoint kommt dann fast von allein.</li>
-                        <li><strong>Timing:</strong> 2026 ist MCP client-seitig bereits Standard (ChatGPT, Claude, Gemini).<sup><a href="#quelle-1">[1]</a></sup> Der fehlende Baustein ist Discovery &ndash; wenn KIs MCP Server automatisch finden k&ouml;nnen, wird es zum echten Wettbewerbsvorteil.</li>
+                        <li><strong>Timing:</strong> 2026 ist MCP client-seitig bereits Standard (ChatGPT, Claude, Gemini, Cursor, VS Code, Copilot).<sup><a href="#quelle-1">[1]</a></sup> Die offizielle Registry l&auml;uft seit September 2025<sup><a href="#quelle-7">[7]</a></sup>, die Linux Foundation tr&auml;gt das Protokoll.<sup><a href="#quelle-3">[3]</a></sup> Wer <em>jetzt</em> einen Server publiziert, ist in der ersten Welle &ndash; Vorteil Early Mover, wenn LLMs anfangen, Registry-Eintr&auml;ge automatisch zu ber&uuml;cksichtigen.</li>
                     </ul>
                 </div>
 
@@ -457,6 +463,9 @@
                     <li id="quelle-4">Vercel: <a href="https://vercel.com/blog/building-efficient-mcp-servers" target="_blank" rel="noopener">Building efficient MCP servers</a> &ndash; Streamable HTTP Transport als empfohlener Standard f&uuml;r Remote-MCP-Server.</li>
                     <li id="quelle-5">Anthropic: <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol &ndash; Offizielle Spezifikation</a> (Spec 2025-03-26) &ndash; Das Protokoll, auf dem dieser Server basiert.</li>
                     <li id="quelle-6">VentureBeat: <a href="https://venturebeat.com/programming-development/openai-updates-its-new-responses-api-rapidly-with-mcp-support-gpt-4o-native-image-gen-and-more-enterprise-features/" target="_blank" rel="noopener">OpenAI updates Responses API with MCP support</a> (Dezember 2025) &ndash; Integration von Remote-MCP-Servern in die OpenAI API.</li>
+                    <li id="quelle-7">Model Context Protocol Blog: <a href="https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/" target="_blank" rel="noopener">Introducing the MCP Registry</a> (September 2025) &ndash; Launch der offiziellen Registry unter registry.modelcontextprotocol.io, getragen von Anthropic, GitHub, PulseMCP und Microsoft.</li>
+                    <li id="quelle-8">Model Context Protocol: <a href="https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/" target="_blank" rel="noopener">One Year of MCP &ndash; November 2025 Spec Release</a> &ndash; Async Tasks, Enterprise-Managed Auth, Extensions-Framework. Aktuelle Spec-Version: 2025-11-25.</li>
+                    <li id="quelle-9">Model Context Protocol Blog: <a href="https://blog.modelcontextprotocol.io/posts/2026-mcp-roadmap/" target="_blank" rel="noopener">The 2026 MCP Roadmap</a> (M&auml;rz 2026) &ndash; Priority-Areas f&uuml;r 2026 inkl. MCP Server Cards (.well-known Metadaten-Standard) und horizontal skalierbares Streamable HTTP.</li>
                 </ol>
             </section>
 
