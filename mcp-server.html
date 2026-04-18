@@ -94,7 +94,7 @@
           "name": "Können Claude und ChatGPT den MCP Server automatisch finden?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die offizielle MCP Registry läuft seit September 2025 unter registry.modelcontextprotocol.io – getragen von Anthropic, GitHub, PulseMCP und Microsoft. Server können dort eingetragen werden und sind damit für alle Client-Registries (Claude Directory, Smithery, Glama, MCPMarket) sichtbar. Die automatische Empfehlung durch LLMs auf Basis der Registry-Metadaten ist 2026 noch in Entwicklung, aber die Infrastruktur steht."
+            "text": "Ja – die offizielle MCP Registry läuft seit September 2025 unter registry.modelcontextprotocol.io, getragen von Anthropic, GitHub, PulseMCP und Microsoft. Mein Server ist dort seit 18. April 2026 als at.designare/knowledge eingetragen – mit DNS-verifizierter Domain-Ownership. Der Eintrag fließt automatisch in Sub-Registries wie Smithery, Glama und MCPMarket. Die automatische LLM-Empfehlung auf Basis der Registry-Metadaten ist 2026 noch in Entwicklung, aber die Infrastruktur steht."
           }
         },
         {
@@ -149,6 +149,7 @@
                 <li><strong>Direkte Leitung statt Crawler:</strong> designare.at hat einen eigenen MCP Server. KI-Systeme bekommen strukturierte Daten direkt aus der Knowledge Base &ndash; nicht aus veraltetem, gecrawltem HTML.</li>
                 <li><strong>Null neue Dependencies:</strong> Der Server nutzt die bestehende RAG-Pipeline (Upstash Vector + Gemini Embeddings), die auch Evita versorgt. Drei neue Dateien, null neue Packages.</li>
                 <li><strong>GEO auf dem n&auml;chsten Level:</strong> Statt zu hoffen, dass ein Crawler deine Seite richtig interpretiert, kontrollierst du selbst, was KIs &uuml;ber dich wissen.</li>
+                <li><strong>Offiziell verifiziert:</strong> Seit 18. April 2026 ist der Server in der offiziellen <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">MCP Registry</a> als <code>at.designare/knowledge</code> eingetragen &ndash; mit DNS-verifizierter Domain-Ownership.</li>
                 <li><strong>Zukunftsinvestment:</strong> Wenn MCP-Discovery kommt (voraussichtlich 2027), sind Websites mit bestehendem Server sofort angebunden.</li>
             </ul>
         </div>
@@ -362,8 +363,8 @@
                 <p>Seit MCP Ende 2024 ver&ouml;ffentlicht wurde, ist das &Ouml;kosystem explodiert. 2026 ist nicht mehr die Frage &bdquo;Wird MCP sich durchsetzen?&ldquo;, sondern &bdquo;Wie tief integrierst du es?&ldquo;. Hier ein ehrlicher Status-Check:</p>
 
                 <dl class="feature-list">
-                    <dt><i aria-hidden="true" class="fa-solid fa-book-open"></i> MCP Registry &ndash; seit September 2025 live</dt>
-                    <dd>Unter <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">registry.modelcontextprotocol.io</a> l&auml;uft die offizielle Registry &ndash; community-getragen von Anthropic, GitHub, PulseMCP und Microsoft.<sup><a href="#quelle-7">[7]</a></sup> Sie ist der kanonische Katalog f&uuml;r MCP-Server; andere Discovery-Plattformen wie Smithery, Glama oder MCPMarket bauen darauf auf. Server-Betreiber publizieren einmal, und der Eintrag ist f&uuml;r alle kompatiblen Clients sichtbar. Die automatische LLM-Empfehlung auf Basis dieser Metadaten ist noch in Entwicklung &ndash; aber das Fundament steht.</dd>
+                    <dt><i aria-hidden="true" class="fa-solid fa-circle-check"></i> MCP Registry &ndash; eingetragen seit 18. April 2026</dt>
+                    <dd>Unter <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">registry.modelcontextprotocol.io</a> l&auml;uft die offizielle Registry seit September 2025 &ndash; community-getragen von Anthropic, GitHub, PulseMCP und Microsoft.<sup><a href="#quelle-7">[7]</a></sup> Mein Server ist dort seit <strong>18. April 2026 als <code>at.designare/knowledge</code></strong> gelistet &ndash; authentifiziert &uuml;ber DNS-Ownership via Ed25519-Signatur am Root-TXT-Record von designare.at. Der Eintrag fliesst automatisch in Sub-Registries wie Smithery, Glama und MCPMarket. Die automatische LLM-Empfehlung auf Basis dieser Metadaten ist noch in Entwicklung &ndash; aber das Fundament steht.</dd>
                     
                     <dt><i aria-hidden="true" class="fa-solid fa-sitemap"></i> Linux Foundation &ndash; MCP als echter Industriestandard</dt>
                     <dd>Im Dezember 2025 spendete Anthropic MCP an die neu gegr&uuml;ndete <strong>Agentic AI Foundation</strong> unter der Linux Foundation.<sup><a href="#quelle-3">[3]</a></sup> Mitglieder: OpenAI, Block, AWS, Google, Microsoft, Cloudflare und Bloomberg. MCP ist jetzt vendor-neutral &ndash; kein Hersteller kann einseitig die Spielregeln &auml;ndern. F&uuml;r Website-Betreiber hei&szlig;t das: Die Investition in einen eigenen MCP Server ist auf Jahre hinaus zukunftssicher.</dd>
@@ -415,7 +416,7 @@
                     <details name="faq-group">
                         <summary>K&ouml;nnen Claude und ChatGPT den Server automatisch finden?</summary>
                         <div class="faq-content">
-                            <p>Seit September 2025 l&auml;uft die offizielle <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">MCP Registry</a> unter <code>registry.modelcontextprotocol.io</code> &ndash; getragen von Anthropic, GitHub, PulseMCP und Microsoft.<sup><a href="#quelle-7">[7]</a></sup> Server k&ouml;nnen dort eingetragen werden und sind f&uuml;r alle Client-Registries (Claude Directory, Smithery, Glama, MCPMarket) referenzierbar. Die <em>automatische</em> LLM-Empfehlung auf Basis dieser Metadaten ist 2026 noch in Entwicklung, aber die Discovery-Infrastruktur steht. Meine <code>.well-known/mcp.json</code> ist vorbereitet f&uuml;r den kommenden &bdquo;MCP Server Cards&ldquo;-Standard.<sup><a href="#quelle-9">[9]</a></sup></p>
+                            <p>Die offizielle <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">MCP Registry</a> l&auml;uft seit September 2025 &ndash; getragen von Anthropic, GitHub, PulseMCP und Microsoft.<sup><a href="#quelle-7">[7]</a></sup> Mein Server ist dort seit <strong>18. April 2026 als <code>at.designare/knowledge</code></strong> eingetragen, authentifiziert &uuml;ber DNS-Ownership der Domain designare.at. Der Eintrag flie&szlig;t automatisch in Sub-Registries wie Smithery, Glama und MCPMarket. Die <em>automatische</em> LLM-Empfehlung auf Basis dieser Metadaten ist 2026 noch in Entwicklung &ndash; aber die Infrastruktur steht, und mein Server ist in der ersten Welle dabei.</p>
                         </div>
                     </details>
 
@@ -446,7 +447,7 @@
                         <li><strong>GEO bleibt die Basis:</strong> <a href="schema-org-meta-description" title="Schema.org Guide">Strukturierte Daten</a>, <a href="semantisches-markup" title="Semantisches HTML">semantisches Markup</a> und E-E-A-T sind weiterhin Pflicht. MCP ersetzt GEO nicht &ndash; es erweitert es um eine proaktive Komponente.</li>
                         <li><strong>Die Infrastruktur existiert:</strong> Wenn du bereits eine RAG-Pipeline betreibst (f&uuml;r einen Chatbot, ein FAQ-System, eine Wissensdatenbank), ist ein MCP Server ein Nachmittagsprojekt &ndash; nicht ein Quartals-Ticket.</li>
                         <li><strong>Noch keine RAG-Pipeline?</strong> Dann ist der MCP Server das Ziel, nicht der erste Schritt. Fang mit einer Knowledge Base und Vektor-Suche an &ndash; der MCP-Endpoint kommt dann fast von allein.</li>
-                        <li><strong>Timing:</strong> 2026 ist MCP client-seitig bereits Standard (ChatGPT, Claude, Gemini, Cursor, VS Code, Copilot).<sup><a href="#quelle-1">[1]</a></sup> Die offizielle Registry l&auml;uft seit September 2025<sup><a href="#quelle-7">[7]</a></sup>, die Linux Foundation tr&auml;gt das Protokoll.<sup><a href="#quelle-3">[3]</a></sup> Wer <em>jetzt</em> einen Server publiziert, ist in der ersten Welle &ndash; Vorteil Early Mover, wenn LLMs anfangen, Registry-Eintr&auml;ge automatisch zu ber&uuml;cksichtigen.</li>
+                        <li><strong>Timing:</strong> 2026 ist MCP client-seitig bereits Standard (ChatGPT, Claude, Gemini, Cursor, VS Code, Copilot).<sup><a href="#quelle-1">[1]</a></sup> Die offizielle Registry l&auml;uft seit September 2025<sup><a href="#quelle-7">[7]</a></sup>, die Linux Foundation tr&auml;gt das Protokoll.<sup><a href="#quelle-3">[3]</a></sup> Mein Server ist seit 18. April 2026 eingetragen &ndash; in der ersten Welle der &ouml;sterreichischen MCP-Server. Wenn LLMs anfangen, Registry-Eintr&auml;ge automatisch zu ber&uuml;cksichtigen, ist designare.at von Anfang an dabei.</li>
                     </ul>
                 </div>
 
@@ -466,6 +467,7 @@
                     <li id="quelle-7">Model Context Protocol Blog: <a href="https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/" target="_blank" rel="noopener">Introducing the MCP Registry</a> (September 2025) &ndash; Launch der offiziellen Registry unter registry.modelcontextprotocol.io, getragen von Anthropic, GitHub, PulseMCP und Microsoft.</li>
                     <li id="quelle-8">Model Context Protocol: <a href="https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/" target="_blank" rel="noopener">One Year of MCP &ndash; November 2025 Spec Release</a> &ndash; Async Tasks, Enterprise-Managed Auth, Extensions-Framework. Aktuelle Spec-Version: 2025-11-25.</li>
                     <li id="quelle-9">Model Context Protocol Blog: <a href="https://blog.modelcontextprotocol.io/posts/2026-mcp-roadmap/" target="_blank" rel="noopener">The 2026 MCP Roadmap</a> (M&auml;rz 2026) &ndash; Priority-Areas f&uuml;r 2026 inkl. MCP Server Cards (.well-known Metadaten-Standard) und horizontal skalierbares Streamable HTTP.</li>
+                    <li id="quelle-10">MCP Registry &ndash; Eigener Eintrag: <a href="https://registry.modelcontextprotocol.io/v0/servers?search=at.designare" target="_blank" rel="noopener">at.designare/knowledge</a> in der offiziellen Registry. Publiziert am 18. April 2026 mit DNS-verifizierter Ed25519-Signatur.</li>
                 </ol>
             </section>
 
