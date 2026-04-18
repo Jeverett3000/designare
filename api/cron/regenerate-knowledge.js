@@ -1,6 +1,7 @@
 // api/cron/regenerate-knowledge.js
 // Vektor-DB Sync: Holt die bereits gebaute knowledge.json und lädt Sektionen in Upstash Vector
-// Läuft täglich um 3:10 Uhr nachts (Europe/Vienna) ODER manuell via Dashboard-Button
+// Läuft täglich um 03:30 UTC (≈ 05:30 Wien Sommerzeit / 04:30 Winterzeit) ODER manuell via Dashboard-Button
+// Vercel Crons laufen immer in UTC – Zeitzone lässt sich dort nicht konfigurieren.
 //
 // ARCHITEKTUR:
 //   Build-Time:  generate-knowledge.js → crawlt HTML → erzeugt knowledge.json (mit Sektionen + Einleitungen)
